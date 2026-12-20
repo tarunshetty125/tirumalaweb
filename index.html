@@ -665,16 +665,15 @@
         position: static;
         transform: none;
       }
-      .hdr-control { height: 34px; }
-      #mobileSearchBtn, #drawerBtn { width: 34px; padding: 0; }
-      .hdr-brand-sub { display: none; }
+      .hdr-control { height: 36px; }
+      #mobileSearchBtn, #drawerBtn { width: 36px; padding: 0; }
       #brandTitleText {
-        font-size: 12px;
-        line-height: 1.12;
-        white-space: normal;
+        font-size: 13px;
+        line-height: 1.15;
+        white-space: nowrap;
         letter-spacing: 0.05em;
-        max-width: 122px;
       }
+      .hdr-brand-sub { display: block; font-size: 10.5px; }
     }
 
     /* Live Booking Availability Banner */
@@ -1089,7 +1088,7 @@
         </button>
 
         <!-- Language Selector (compact EN ▾ chip on small phones, full label on wider screens) -->
-        <div class="hdr-lang-wrap">
+        <div class="hdr-lang-wrap hidden lg:block">
           <span id="langShortCode" class="hdr-lang-short" aria-hidden="true">EN</span>
           <select id="langSelect" aria-label="Choose language" class="hdr-select">
             <option value="en" style="color:#1F1410;background:#FCF9F2;">English</option>
@@ -1176,15 +1175,15 @@
   <!-- Live Booking Availability Banner -->
   <div id="bookingAlertBanner" class="booking-alert-bar relative z-20" role="status" aria-live="polite">
     <div class="booking-alert-inner max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
+      <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
         <span class="relative inline-flex w-2.5 h-2.5 shrink-0 items-center justify-center" aria-hidden="true">
           <span class="open-dot-ring absolute inset-0 rounded-full" style="background: #4ADE80;"></span>
           <span class="relative w-2 h-2 rounded-full" style="background: #86EFAC;"></span>
         </span>
-        <span class="text-xs leading-snug">
-          <strong id="bannerOpenLabel" class="font-semibold tracking-wide" style="color: #F6DD93;">BOOKING OPEN</strong>
-          <span class="mx-1.5" style="color: rgba(236, 253, 245, 0.45);">·</span>
-          <span id="bannerBodyText">Arjitha Seva (March) &amp; SED ₹300</span>
+        <span class="flex items-center gap-1.5 min-w-0 text-[11px] sm:text-xs leading-none whitespace-nowrap overflow-hidden">
+          <strong id="bannerOpenLabel" class="font-semibold tracking-wide whitespace-nowrap shrink-0" style="color: #F6DD93;">BOOKING OPEN</strong>
+          <span class="shrink-0" style="color: rgba(236, 253, 245, 0.45);">·</span>
+          <span id="bannerBodyText" class="truncate">Arjitha Seva (March) &amp; SED ₹300</span>
         </span>
       </div>
       <div class="booking-alert-actions flex items-center gap-1.5 shrink-0 ml-auto">
@@ -1306,17 +1305,30 @@
         </div>
         <nav id="mobileChapterNav" class="space-y-1"></nav>
       </div>
-      <div class="pt-4 border-t grid grid-cols-2 gap-2" style="border-color: var(--gold-line);">
-        <button id="mobileThemeBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
-          <span id="mobileThemeIconHost" class="inline-flex items-center" aria-hidden="true"></span>
-          <span id="mobileThemeBtnText">Sanctum</span>
-        </button>
-        <button id="mobileDoorsBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12" stroke-linecap="round"/>
-          </svg>
-          <span id="mobileDoorsBtnText">Doors</span>
-        </button>
+      <div class="pt-4 border-t space-y-3.5" style="border-color: var(--gold-line);">
+        <div class="space-y-2">
+          <div id="drawerLangHeading" class="text-[11px] uppercase tracking-[0.18em] font-semibold" style="color: var(--gold);">Language</div>
+          <div id="mobileLangGrid" class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-lang-pick="en" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">English</button>
+            <button type="button" data-lang-pick="kn" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">ಕನ್ನಡ</button>
+            <button type="button" data-lang-pick="te" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">తెలుగు</button>
+            <button type="button" data-lang-pick="hi" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">हिन्दी</button>
+            <button type="button" data-lang-pick="mr" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">मराठी</button>
+            <button type="button" data-lang-pick="ml" class="h-9 px-2 rounded-lg text-xs font-medium btn-outline-gold">മലയാളം</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="mobileThemeBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
+            <span id="mobileThemeIconHost" class="inline-flex items-center" aria-hidden="true"></span>
+            <span id="mobileThemeBtnText">Sanctum</span>
+          </button>
+          <button id="mobileDoorsBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12" stroke-linecap="round"/>
+            </svg>
+            <span id="mobileDoorsBtnText">Doors</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2640,13 +2652,30 @@
         const tLbl = curTheme === "ivory" ? u.themeSanctum : u.themeIvory;
         setT("themeBtnText", tLbl);
         setT("mobileThemeBtnText", tLbl);
+        const langHeadLabels = { en: "Language", kn: "ಭಾಷೆ", te: "భాష", hi: "भाषा", mr: "भाषा", ml: "ഭാഷ" };
+        setT("drawerLangHeading", langHeadLabels[activeLang] || "Language");
+        document.querySelectorAll("[data-lang-pick]").forEach((b) => {
+          const isCur = b.getAttribute("data-lang-pick") === activeLang;
+          b.classList.toggle("btn-oxblood", isCur);
+          b.classList.toggle("btn-outline-gold", !isCur);
+        });
       }
       document.getElementById("langSelect").value = activeLang;
-      document.getElementById("langSelect").addEventListener("change", (e) => {
-        activeLang = UI_PACK[e.target.value] ? e.target.value : "en";
+      const setLanguage = (code, closeDrawer = false) => {
+        activeLang = UI_PACK[code] ? code : "en";
+        const sel = document.getElementById("langSelect");
+        if (sel) sel.value = activeLang;
         try { localStorage.setItem("tg_lang", activeLang); } catch (_) {}
         applyLangChrome();
         renderChapter({ langSwitch: true });
+        if (closeDrawer) {
+          const dr = document.getElementById("mobileDrawer");
+          if (dr) dr.classList.add("hidden");
+        }
+      };
+      document.getElementById("langSelect").addEventListener("change", (e) => setLanguage(e.target.value, false));
+      document.querySelectorAll("[data-lang-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang-pick"), true));
       });
 
       function goTo(id) {
