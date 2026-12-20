@@ -1429,7 +1429,7 @@
         <div id="footerDesc" class="text-xs leading-relaxed max-w-xl mx-auto" style="color: var(--ink-mut);">
           No advance booking money is ever asked — pay directly on the official TTD payment page via the QR sent to your same WhatsApp number. Independent pilgrim reference handbook; live TTD rules &amp; tariffs apply.
         </div>
-        <div class="pt-1">
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
           <a
             id="footerWaLink"
             href="https://wa.me/918296974406?text=Hi%2C%20I%27m%20looking%20for%20TTD%20tickets"
@@ -1442,6 +1442,19 @@
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
             </svg>
             <span id="footerWaText">Chat on WhatsApp · +91 82969 74406</span>
+          </a>
+          <a
+            id="footerIgLink"
+            href="https://www.instagram.com/tarunshettyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition hover:opacity-90"
+            style="background: rgba(193, 53, 132, 0.12); border: 1px solid rgba(214, 70, 145, 0.46); color: #D64691;"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="footerIgText">Instagram · @tarunshettyy</span>
           </a>
         </div>
       </footer>
@@ -2113,7 +2126,7 @@
         });
         content.appendChild(langs);
 
-        const actions = el("div", "grid grid-cols-2 sm:flex sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-2 sm:gap-3 pt-1");
+        const actions = el("div", "grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap w-full sm:w-auto items-stretch sm:items-center justify-center gap-2 sm:gap-3 pt-1");
         const primary = el("button", "col-span-2 px-6 py-3 sm:py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
         primary.type = "button";
         primary.addEventListener("click", () => goTo("checker"));
@@ -2138,9 +2151,21 @@
         waIco.appendChild(svgEl("path", { d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" }));
         contactBtn.appendChild(waIco);
         contactBtn.appendChild(el("span", "", CONTACT_LABELS[activeLang] || CONTACT_LABELS.en));
+        const igBtn = el("a", "col-span-2 px-4 sm:px-5 py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-1.5 transition hover:opacity-90 whitespace-nowrap");
+        igBtn.href = "https://www.instagram.com/tarunshettyy/";
+        igBtn.target = "_blank";
+        igBtn.rel = "noopener noreferrer";
+        igBtn.style.cssText = "color: #FCE7F3; border: 1px solid rgba(244, 114, 182, 0.52); background: linear-gradient(180deg, rgba(162, 34, 96, 0.72) 0%, rgba(102, 20, 62, 0.84) 100%);";
+        const igIco = svgEl("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        igIco.appendChild(svgEl("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "5" }));
+        igIco.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4.2" }));
+        igIco.appendChild(svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.8", fill: "currentColor", stroke: "none" }));
+        igBtn.appendChild(igIco);
+        igBtn.appendChild(el("span", "", "Instagram · @tarunshettyy"));
         actions.appendChild(primary);
         actions.appendChild(secondary);
         actions.appendChild(contactBtn);
+        actions.appendChild(igBtn);
         content.appendChild(actions);
 
         hero.appendChild(content);
@@ -2852,6 +2877,15 @@
           ml: "WhatsApp-ൽ ചാറ്റ് ചെയ്യൂ · +91 82969 74406",
         };
         setT("footerWaText", waFooterLabels[activeLang] || waFooterLabels.en);
+        const igFooterLabels = {
+          en: "Instagram · @tarunshettyy",
+          kn: "Instagram ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ · @tarunshettyy",
+          te: "Instagram లో ఫాలో చేయండి · @tarunshettyy",
+          hi: "Instagram पर फ़ॉलो करें · @tarunshettyy",
+          mr: "Instagram वर फॉलो करा · @tarunshettyy",
+          ml: "Instagram-ൽ ഫോളോ ചെയ്യൂ · @tarunshettyy",
+        };
+        setT("footerIgText", igFooterLabels[activeLang] || igFooterLabels.en);
         document.querySelectorAll("[data-lang-pick]").forEach((b) => {
           const isCur = b.getAttribute("data-lang-pick") === activeLang;
           b.classList.toggle("btn-oxblood", isCur);
