@@ -1861,7 +1861,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
             </svg>
-            <span id="footerIgText">Instagram · @tarunshettyy</span>
+            <span id="footerIgText">For tickets, DM @tarunshettyy</span>
           </a>
         </div>
       </footer>
@@ -2533,30 +2533,45 @@
         });
         content.appendChild(langs);
 
-        const actions = el("div", "grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap w-full sm:w-auto items-stretch sm:items-center justify-center gap-2 sm:gap-3 pt-1");
-        const primary = el("button", "col-span-2 px-6 py-3 sm:py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
+        const actions = el("div", "flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1");
+        const primary = el("button", "px-6 py-3 sm:py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
         primary.type = "button";
         primary.addEventListener("click", () => goTo("checker"));
-        const secondary = el("button", "px-4 sm:px-6 py-2.5 w-full sm:w-auto rounded-full text-xs font-medium tracking-wide transition hover:opacity-90 whitespace-nowrap", t("ctaRooms"));
+        const secondary = el("button", "px-6 py-2.5 w-full sm:w-auto rounded-full text-xs font-medium tracking-wide transition hover:opacity-90 whitespace-nowrap", t("ctaRooms"));
         secondary.type = "button";
         secondary.style.cssText = "color: #F5E6C1; border: 1px solid rgba(234, 208, 144, 0.45); background: rgba(255, 248, 224, 0.06);";
         secondary.addEventListener("click", () => goTo("rooms"));
-        const igBtn = el("a", "px-4 sm:px-5 py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-1.5 transition hover:opacity-90 whitespace-nowrap");
-        igBtn.href = "https://www.instagram.com/tarunshettyy/";
-        igBtn.target = "_blank";
-        igBtn.rel = "noopener noreferrer";
-        igBtn.style.cssText = "color: #FCE7F3; border: 1px solid rgba(244, 114, 182, 0.52); background: linear-gradient(180deg, rgba(162, 34, 96, 0.72) 0%, rgba(102, 20, 62, 0.84) 100%);";
-        const igIco = svgEl("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
-        igIco.appendChild(svgEl("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "5" }));
-        igIco.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4.2" }));
-        igIco.appendChild(svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.8", fill: "currentColor", stroke: "none" }));
-        igBtn.appendChild(igIco);
-        igBtn.appendChild(el("span", "sm:hidden", "@tarunshettyy"));
-        igBtn.appendChild(el("span", "hidden sm:inline", "Instagram · @tarunshettyy"));
         actions.appendChild(primary);
         actions.appendChild(secondary);
-        actions.appendChild(igBtn);
         content.appendChild(actions);
+
+        // Subtle heritage ticket-request label beneath the 2 hero buttons
+        const HERO_DM_PREFIX = {
+          en: "Need tickets? DM",
+          kn: "ಟಿಕೆಟ್ ಬೇಕೇ? DM ಮಾಡಿ",
+          te: "టికెట్లు కావాలా? DM చేయండి",
+          hi: "टिकट चाहिए? DM करें",
+          mr: "तिकीट हवे? DM करा",
+          ml: "ടിക്കറ്റ് വേണോ? DM ചെയ്യൂ",
+        };
+        const dmLabel = el("a", "inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full text-[11.5px] sm:text-xs tracking-wide transition hover:opacity-90");
+        dmLabel.href = "https://www.instagram.com/tarunshettyy/";
+        dmLabel.target = "_blank";
+        dmLabel.rel = "noopener noreferrer";
+        dmLabel.style.cssText = "color: rgba(245, 230, 193, 0.86); background: rgba(24, 6, 9, 0.54); border: 1px solid rgba(234, 208, 144, 0.34);";
+        const igIco = svgEl("svg", { width: "13", height: "13", viewBox: "0 0 24 24", fill: "none", stroke: "#F6DD93", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        igIco.appendChild(svgEl("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "5" }));
+        igIco.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4.2" }));
+        igIco.appendChild(svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.8", fill: "#F6DD93", stroke: "none" }));
+        dmLabel.appendChild(igIco);
+        dmLabel.appendChild(document.createTextNode((HERO_DM_PREFIX[activeLang] || HERO_DM_PREFIX.en) + " "));
+        const dmHandle = el("strong", "font-semibold underline underline-offset-2", "@tarunshettyy");
+        dmHandle.style.color = "#F8DF95";
+        dmLabel.appendChild(dmHandle);
+        const dmArr = el("span", "", "→");
+        dmArr.style.color = "#F6DD93";
+        dmLabel.appendChild(dmArr);
+        content.appendChild(dmLabel);
 
         hero.appendChild(content);
         return hero;
@@ -3004,18 +3019,33 @@
         const msgBox = el("pre", "p-4 rounded-xl border text-xs whitespace-pre-wrap font-mono overflow-x-auto leading-relaxed");
         msgBox.style.cssText = "background: var(--paper-soft); border-color: var(--gold-line); color: var(--ink);";
         const IG_BTN_LABELS = {
-          en: "DM on Instagram · @tarunshettyy →",
-          kn: "Instagram ನಲ್ಲಿ DM ಮಾಡಿ →",
-          te: "Instagram లో DM చేయండి →",
-          hi: "Instagram पर DM करें →",
-          mr: "Instagram वर DM करा →",
-          ml: "Instagram-ൽ DM ചെയ്യൂ →",
+          en: "Copy & DM for Tickets →",
+          kn: "ಕಾಪಿ ಮಾಡಿ & DM ಮಾಡಿ →",
+          te: "కాపీ చేసి DM చేయండి →",
+          hi: "कॉपी करें और DM करें →",
+          mr: "कॉपी करा आणि DM करा →",
+          ml: "കോപ്പി ചെയ്ത് DM ചെയ്യൂ →",
         };
-        const igCheckBtn = el("a", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full inline-flex items-center justify-center gap-2 transition hover:opacity-90", IG_BTN_LABELS[activeLang] || IG_BTN_LABELS.en);
+        const IG_COPIED_LABELS = {
+          en: "Copied — paste in DM",
+          kn: "ಕಾಪಿ ಆಯಿತು — DM ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ",
+          te: "కాపీ అయింది — DM లో పేస్ట్ చేయండి",
+          hi: "कॉपी हो गया — DM में पेस्ट करें",
+          mr: "कॉपी झाले — DM मध्ये पेस्ट करा",
+          ml: "കോപ്പി ചെയ്തു — DM-ൽ പേസ്റ്റ് ചെയ്യൂ",
+        };
+        const igCheckLabel = el("span", "", IG_BTN_LABELS[activeLang] || IG_BTN_LABELS.en);
+        const igCheckBtn = el("a", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full inline-flex items-center justify-center gap-2 transition hover:opacity-90");
         igCheckBtn.href = "https://www.instagram.com/tarunshettyy/";
         igCheckBtn.target = "_blank";
         igCheckBtn.rel = "noopener noreferrer";
         igCheckBtn.style.cssText = "background: linear-gradient(180deg, rgba(162, 34, 96, 0.88) 0%, rgba(102, 20, 62, 0.94) 100%); color: #FCE7F3; border: 1px solid rgba(244, 114, 182, 0.52);";
+        const igCheckIco = svgEl("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        igCheckIco.appendChild(svgEl("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "5" }));
+        igCheckIco.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4.2" }));
+        igCheckIco.appendChild(svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.8", fill: "currentColor", stroke: "none" }));
+        igCheckBtn.appendChild(igCheckIco);
+        igCheckBtn.appendChild(igCheckLabel);
         const copyBtn = el("button", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", ck.copyBtn);
         copyBtn.type = "button";
 
@@ -3091,6 +3121,13 @@
           }
           copyBtn.textContent = ck.copiedBtn;
           setTimeout(() => { copyBtn.textContent = ck.copyBtn; }, 1400);
+        });
+        igCheckBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msgBox.textContent).catch(() => {});
+          }
+          igCheckLabel.textContent = IG_COPIED_LABELS[activeLang] || IG_COPIED_LABELS.en;
+          setTimeout(() => { igCheckLabel.textContent = IG_BTN_LABELS[activeLang] || IG_BTN_LABELS.en; }, 1800);
         });
 
         evaluate();
@@ -3532,12 +3569,12 @@
         const langHeadLabels = { en: "Language", kn: "ಭಾಷೆ", te: "భాష", hi: "भाषा", mr: "भाषा", ml: "ഭാഷ" };
         setT("drawerLangHeading", langHeadLabels[activeLang] || "Language");
         const igFooterLabels = {
-          en: "Instagram · @tarunshettyy",
-          kn: "Instagram ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ · @tarunshettyy",
-          te: "Instagram లో ఫాలో చేయండి · @tarunshettyy",
-          hi: "Instagram पर फ़ॉलो करें · @tarunshettyy",
-          mr: "Instagram वर फॉलो करा · @tarunshettyy",
-          ml: "Instagram-ൽ ഫോളോ ചെയ്യൂ · @tarunshettyy",
+          en: "For tickets, DM @tarunshettyy",
+          kn: "ಟಿಕೆಟ್‌ಗಾಗಿ DM ಮಾಡಿ · @tarunshettyy",
+          te: "టికెట్ల కోసం DM చేయండి · @tarunshettyy",
+          hi: "टिकट के लिए DM करें · @tarunshettyy",
+          mr: "तिकिटासाठी DM करा · @tarunshettyy",
+          ml: "ടിക്കറ്റുകൾക്കായി DM ചെയ്യൂ · @tarunshettyy",
         };
         setT("footerIgText", igFooterLabels[activeLang] || igFooterLabels.en);
         document.querySelectorAll("[data-lang-pick]").forEach((b) => {
