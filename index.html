@@ -592,7 +592,7 @@
       background: rgba(234, 208, 144, 0.24);
       flex-shrink: 0;
     }
-    /* One-tap horizontal Folio Pill Rail for phones & tablets */
+    /* Clean Paper-Native Horizontal Folio Ribbon (sits softly inside <main>, zero header clutter) */
     .mobile-folio-rail {
       display: flex;
       align-items: center;
@@ -601,37 +601,80 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       scroll-snap-type: x proximity;
-      padding: 7px 12px;
-      border-top: 1px solid rgba(234, 208, 144, 0.12);
+      padding: 2px 2px 4px;
     }
     .mobile-folio-rail::-webkit-scrollbar { display: none; }
     .rail-pill {
       flex-shrink: 0;
       scroll-snap-align: start;
-      height: 30px;
+      height: 32px;
       padding: 0 12px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 500;
       white-space: nowrap;
-      color: rgba(245, 230, 193, 0.78);
-      background: rgba(255, 248, 224, 0.06);
-      border: 1px solid rgba(234, 208, 144, 0.20);
+      color: var(--ink-sec);
+      background: var(--paper-elev);
+      border: 1px solid var(--gold-line-hi);
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
       -webkit-tap-highlight-color: transparent;
     }
     .rail-pill.is-active {
-      color: #2A080A;
+      color: #F7E8C3;
       font-weight: 600;
-      background: linear-gradient(180deg, #F6DD93 0%, #D4A446 100%);
-      border-color: #FFF0C4;
+      background: linear-gradient(180deg, #6E151C 0%, #440B10 100%);
+      border-color: rgba(216, 174, 84, 0.65);
     }
+    /* Compact native-sheet language chip on small phones (EN ▾ instead of clunky English ▾) */
+    .hdr-lang-wrap { position: relative; flex-shrink: 0; }
+    .hdr-lang-short { display: none; }
     @media (max-width: 1023px) {
-      .hdr-search-input { font-size: 16px; } /* prevents iOS Safari auto-zoom on focus */
+      .hdr-search-input { font-size: 16px; }
     }
-    @media (max-width: 400px) {
-      .hdr-select { max-width: 82px; padding: 0 22px 0 9px; font-size: 11.5px; }
+    @media (max-width: 479px) {
+      .hdr-lang-wrap {
+        width: 54px;
+        height: 34px;
+        border-radius: 999px;
+        background: rgba(234, 208, 144, 0.12);
+        border: 1px solid rgba(234, 208, 144, 0.38);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #F5E6C1;
+      }
+      .hdr-lang-short {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+      }
+      .hdr-lang-wrap .hdr-select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        opacity: 0;
+        padding: 0;
+      }
+      .hdr-lang-wrap .hdr-lang-caret {
+        position: static;
+        transform: none;
+      }
+      .hdr-control { height: 34px; }
+      #mobileSearchBtn, #drawerBtn { width: 34px; padding: 0; }
       .hdr-brand-sub { display: none; }
+      #brandTitleText {
+        font-size: 12px;
+        line-height: 1.12;
+        white-space: normal;
+        letter-spacing: 0.05em;
+        max-width: 122px;
+      }
     }
 
     /* Live Booking Availability Banner */
@@ -784,27 +827,32 @@
         white-space: nowrap;
       }
 
-      /* Compact booking alert bar on narrow screens */
+      /* Slim compact booking ribbon on narrow screens (no bloated stacked pills) */
       .booking-alert-inner {
+        position: relative;
         flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+        align-items: flex-start;
+        gap: 5px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+        padding-right: 36px;
       }
       .booking-alert-actions {
-        width: 100%;
-        margin-left: 0;
+        margin-left: 16px;
+        gap: 10px;
       }
       .booking-alert-actions .booking-alert-pill {
-        flex: 1;
-        justify-content: center;
-        height: 32px;
+        height: 24px;
+        padding: 0 9px;
+        font-size: 11px;
       }
-    }
-
-    /* Non-sticky folio rail bar styling so header stays slim while scrolling */
-    .mobile-folio-rail-wrap {
-      background: var(--bar-bg);
-      border-bottom: 1px solid rgba(234, 208, 144, 0.16);
+      #closeBookingBannerBtn {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        width: 24px;
+        height: 24px;
+      }
     }
 
     /* FAQ smooth disclosure */
@@ -993,12 +1041,12 @@
   <header class="site-header sticky top-0 z-30 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 lg:h-16 flex items-center justify-between gap-2 sm:gap-4">
       <!-- Left: Emblem + Title -->
-      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink text-left group">
-        <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden shrink-0" style="background: #2A0508; border: 1.5px solid rgba(234, 208, 144, 0.78); box-shadow: 0 0 12px rgba(234, 196, 102, 0.22);">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink text-left group">
+        <div class="w-[34px] h-[34px] sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden shrink-0" style="background: #2A0508; border: 1.5px solid rgba(234, 208, 144, 0.78); box-shadow: 0 0 10px rgba(234, 196, 102, 0.20);">
           <img id="headerFaceImg" alt="Sri Venkateswara Swamy" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;" />
         </div>
         <div class="min-w-0">
-          <div class="font-display text-[13px] sm:text-[15px] tracking-[0.06em] font-semibold leading-tight truncate" style="color: #F7E8C3;">
+          <div id="brandTitleText" class="font-display text-[13px] sm:text-[15px] tracking-[0.06em] font-semibold leading-tight sm:truncate" style="color: #F7E8C3;">
             TIRUMALA GRANTHAM
           </div>
           <div class="hdr-brand-sub text-[11px] leading-tight truncate mt-0.5" id="brandSubText" style="color: var(--bar-mut);">
@@ -1040,8 +1088,9 @@
           </svg>
         </button>
 
-        <!-- Language Selector (native mobile sheet, compact styled pill) -->
-        <div class="relative shrink-0">
+        <!-- Language Selector (compact EN ▾ chip on small phones, full label on wider screens) -->
+        <div class="hdr-lang-wrap">
+          <span id="langShortCode" class="hdr-lang-short" aria-hidden="true">EN</span>
           <select id="langSelect" aria-label="Choose language" class="hdr-select">
             <option value="en" style="color:#1F1410;background:#FCF9F2;">English</option>
             <option value="kn" style="color:#1F1410;background:#FCF9F2;">ಕನ್ನಡ</option>
@@ -1050,7 +1099,7 @@
             <option value="mr" style="color:#1F1410;background:#FCF9F2;">मराठी</option>
             <option value="ml" style="color:#1F1410;background:#FCF9F2;">മലയാളം</option>
           </select>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: #E3C57E;" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hdr-lang-caret absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: #E3C57E;" aria-hidden="true">
             <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
@@ -1067,7 +1116,7 @@
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12M6.2 8v.1M9.8 8v.1" stroke-linecap="round"/>
             </svg>
-            <span>Doors</span>
+            <span id="doorsBtnText">Doors</span>
           </button>
           <span class="hdr-util-sep" aria-hidden="true"></span>
           <button
@@ -1091,7 +1140,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/>
           </svg>
-          <span class="hidden sm:inline">Folios</span>
+          <span id="foliosBtnText" class="hidden sm:inline">Folios</span>
         </button>
       </div>
     </div>
@@ -1124,11 +1173,6 @@
     </div>
   </header>
 
-  <!-- One-Tap Horizontal Folio Rail (non-sticky so scrolling stays spacious on phones) -->
-  <div class="lg:hidden mobile-folio-rail-wrap relative z-20">
-    <nav id="mobileFolioRail" class="mobile-folio-rail" aria-label="Quick folio navigation"></nav>
-  </div>
-
   <!-- Live Booking Availability Banner -->
   <div id="bookingAlertBanner" class="booking-alert-bar relative z-20" role="status" aria-live="polite">
     <div class="booking-alert-inner max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -1138,14 +1182,14 @@
           <span class="relative w-2 h-2 rounded-full" style="background: #86EFAC;"></span>
         </span>
         <span class="text-xs leading-snug">
-          <strong class="font-semibold tracking-wide" style="color: #F6DD93;">BOOKING OPEN</strong>
+          <strong id="bannerOpenLabel" class="font-semibold tracking-wide" style="color: #F6DD93;">BOOKING OPEN</strong>
           <span class="mx-1.5" style="color: rgba(236, 253, 245, 0.45);">·</span>
-          <span><strong>Arjitha Seva (March)</strong> &amp; <strong>SED ₹300</strong> available for bookings</span>
+          <span id="bannerBodyText">Arjitha Seva (March) &amp; SED ₹300</span>
         </span>
       </div>
       <div class="booking-alert-actions flex items-center gap-1.5 shrink-0 ml-auto">
-        <button type="button" data-banner-jump="arjitha" class="booking-alert-pill">Arjitha Seva →</button>
-        <button type="button" data-banner-jump="sed" class="booking-alert-pill booking-alert-pill-alt">SED ₹300 →</button>
+        <button id="bannerArjithaBtn" type="button" data-banner-jump="arjitha" class="booking-alert-pill">Arjitha Seva →</button>
+        <button id="bannerSedBtn" type="button" data-banner-jump="sed" class="booking-alert-pill booking-alert-pill-alt">SED ₹300 →</button>
         <button
           id="closeBookingBannerBtn"
           type="button"
@@ -1180,13 +1224,13 @@
         </div>
 
         <div class="rounded-2xl p-5 text-center space-y-3" style="background: var(--hero-bg); border: 1px solid rgba(234, 208, 144, 0.38); color: #F5E6C1; box-shadow: var(--shadow-book);">
-          <div class="text-xs uppercase tracking-[0.2em]" style="color: #D9B76B;">Concierge Tool</div>
-          <div class="font-display text-base leading-snug">Verify Party Eligibility</div>
+          <div id="conciergeKicker" class="text-xs uppercase tracking-[0.2em]" style="color: #D9B76B;">Concierge Tool</div>
+          <div id="conciergeTitle" class="font-display text-base leading-snug">Verify Party Eligibility</div>
           <div class="gold-rule"></div>
-          <button type="button" data-jump="checker" class="w-full py-2 px-4 rounded-full text-xs font-semibold tracking-wide btn-foil">
+          <button id="conciergeBtn" type="button" data-jump="checker" class="w-full py-2 px-4 rounded-full text-xs font-semibold tracking-wide btn-foil">
             Open Checker
           </button>
-          <p class="text-xs leading-relaxed" style="color: rgba(245, 230, 193, 0.72);">
+          <p id="conciergeNote" class="text-xs leading-relaxed" style="color: rgba(245, 230, 193, 0.72);">
             Runs privately on device. Zero Aadhaar collected.
           </p>
         </div>
@@ -1194,7 +1238,9 @@
     </aside>
 
     <!-- Active Folio Spread -->
-    <main class="flex-1 min-w-0 space-y-6">
+    <main class="flex-1 min-w-0 space-y-3 sm:space-y-6">
+      <!-- Clean Paper-Native Folio Quick-Jump Ribbon (phones & tablets) -->
+      <nav id="mobileFolioRail" class="lg:hidden mobile-folio-rail" aria-label="Quick folio navigation"></nav>
       <!-- Search Results Sheet -->
       <div id="searchResultsBox" class="hidden rounded-2xl p-5 folio-sheet space-y-3">
         <div class="flex items-center justify-between gap-2 relative z-10">
@@ -1240,10 +1286,10 @@
       <!-- Heritage Colophon Footer -->
       <footer class="pt-4 pb-8 text-center space-y-2">
         <div class="gold-rule-h mb-3"></div>
-        <div class="font-display text-xs uppercase tracking-[0.24em]" style="color: var(--gold);">
+        <div id="footerTitle" class="font-display text-xs uppercase tracking-[0.24em]" style="color: var(--gold);">
           Sri Srinivasa Sahayam · Zero Advance Guarantee
         </div>
-        <div class="text-xs leading-relaxed max-w-xl mx-auto" style="color: var(--ink-mut);">
+        <div id="footerDesc" class="text-xs leading-relaxed max-w-xl mx-auto" style="color: var(--ink-mut);">
           No advance booking money is ever asked — pay directly on the official TTD payment page via the QR sent to your same WhatsApp number. Independent pilgrim reference handbook; live TTD rules &amp; tariffs apply.
         </div>
       </footer>
@@ -1255,7 +1301,7 @@
     <div class="w-80 max-w-[86vw] p-5 flex flex-col justify-between gap-5 border-r drawer-panel" style="height: 100%; overflow-y: auto; background: var(--paper); border-color: var(--gold-line-hi); padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom));">
       <div class="space-y-4">
         <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--gold-line);">
-          <span class="font-display text-sm uppercase tracking-[0.18em] font-semibold" style="color: var(--crimson);">Table of Folios</span>
+          <span id="drawerIndexHeading" class="font-display text-sm uppercase tracking-[0.18em] font-semibold" style="color: var(--crimson);">Table of Folios</span>
           <button id="closeDrawerBtn" type="button" class="px-3 py-1.5 text-xs rounded-full btn-outline-gold">Close</button>
         </div>
         <nav id="mobileChapterNav" class="space-y-1"></nav>
@@ -1269,7 +1315,7 @@
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
             <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12" stroke-linecap="round"/>
           </svg>
-          <span>Doors</span>
+          <span id="mobileDoorsBtnText">Doors</span>
         </button>
       </div>
     </div>
@@ -1477,6 +1523,14 @@
 
       let activeLang = "en";
       const t = (key) => (I18N[activeLang] && I18N[activeLang][key]) || I18N.en[key];
+      const UI_PACK = {"en":{"brandTitle":"TIRUMALA GRANTHAM","mantra":"Om Namo Venkatesaya","searchPh":"Search folio, 12+, Talakona…","done":"Done","folios":"Folios","doors":"Doors","close":"Close","clear":"Clear","themeSanctum":"Sanctum","themeIvory":"Ivory","bannerOpen":"BOOKING OPEN","bannerText":"Arjitha Seva (March) & SED ₹300","bannerArjitha":"Arjitha Seva →","bannerSed":"SED ₹300 →","conciergeKicker":"Concierge Tool","conciergeTitle":"Verify Party Eligibility","conciergeBtn":"Open Checker","conciergeNote":"Runs privately on device. Zero Aadhaar collected.","footerTitle":"Sri Srinivasa Sahayam · Zero Advance Guarantee","footerDesc":"No advance booking money is ever asked — pay directly on the official TTD payment page via the QR sent to your same WhatsApp number. Independent pilgrim reference handbook; live TTD rules & tariffs apply.","folioWord":"Folio","ofWord":"of","matchSuffix":"matching folio(s) for","swipeTable":"Swipe table →","heroEyebrow":"Sri Srinivasa · Heritage Edition","scheduleTitle":"Daily TTD Release & Slot Rhythm (IST)","scheduleItems":[["01:00 AM","APD Slot"],["10:00 AM","Arjitha Drop"],["10:00 AM","SED ₹300 Drop"],["03:00 PM","Rooms Drop"],["Hourly","SPAT Slots"]],"overviewQuote":"“Venkatadri Samam Sthanam Brahmande Nasti Kinchana” — Select any service to read its complete folio.","kpisOverview":[["SED & SPAT","1–6","Single ticket"],["Seva & APD","1–2","Couple or solo"],["Rooms","2–4","2 linked · 2–4 free"],["Srivari Seva","1 / 10–15","Voluntary"]],"metaLabels":["CAPACITY","AGE","RELEASE"],"badgeMostPopular":"Most Popular","badgePopular":"Popular","feeFree":"Complimentary","rulesHeading":"Eligibility & Limits","checklistHeading":"Preparation Checklist","chapterTitles":{"overview":"Grand Overview","arjitha":"Arjitha Seva","sed":"SED ₹300 Darshan","spat":"SPAT · Padmavathi","apd":"Angapradakshinam","rooms":"Saptagiri Rooms","srivari":"Srivari Seva","checklist":"Pilgrim Standards","checker":"Eligibility Checker","payment":"QR Payment & FAQ"},"services":{"arjitha":["Arjitha Seva","13 temples incl. Tirumala, Tiruchanoor, Srinivasamangapuram & more"],"sed":["Special Entry Darshan","Tirumala · Single ticket · Extra laddus ₹50 each (0–10)"],"spat":["Padmavathi Ammavari","Tiruchanur · Gate No. 3 · Extra laddu ₹25 · Address optional"],"apd":["Angapradakshinam","Unique Aadhaar · Letters-only name · Email without +"],"rooms":["Accommodation","Tirumala linked only (2) · Tirupati / Talakona / Vontimitta standalone"],"srivari":["Srivari Seva","7-day voluntary seva · Navaneeta: Female only, age 35–50"]},"arjitha":{"title":"Arjitha Seva — 13 Temples","sub":"Browse all 13 TTD Arjitha Seva temples with exact seva fees, pilgrim counts (1 or 2), and reporting times.","pills":["Most Popular","13 Temples","10:00 AM Release"],"stats":[["Temples","13","Tirumala + 12 sub-temples"],["Capacity","1 or 2","Exact per seva"],["ID Type","Aadhaar","12-digit valid"],["Release","10:00 AM","IST"]],"selectOrn":"Select Temple","sevaCount":"seva(s)","headers":["Seva Name","Tag","Fee","Pilgrims","Reporting"]},"sed":{"title":"Special Entry Darshan (₹300)","sub":"Srivari Temple Darshan for families and groups up to six under one ticket.","pills":["₹300 / Pilgrim","Max 6"],"stats":[["Capacity","1–6","Single ticket"],["Ticket Fee","₹300","Per pilgrim"],["Extra Laddus","0–10","₹50 each"],["Release","10:00 AM","IST"]],"rules":["Book 1 to 6 pilgrims under one single ticket.","Hourly slots released across Morning, Afternoon & Evening.","Aadhaar only; valid Email, 6-digit Pincode, City & State required."],"checklist":["Up to 6 pilgrims: Name, Age, Gender & Aadhaar","Standard Email, City, State & Pincode","Optional Extra Laddus & Hundi amount","WhatsApp number for payment QR"]},"spat":{"title":"Padmavathi Ammavari Temple (SPAT)","sub":"Special Entry Darshan slots at Tiruchanur with relaxed address requirements.","pills":["₹200 / Pilgrim","1–6 Pilgrims","Gate No. 3"],"stats":[["Capacity","1–6","Per booking"],["Ticket Fee","₹200","Per pilgrim"],["Extra Laddu","₹25","Per laddu"],["Reporting","Gate No. 3","Tiruchanur"]],"rules":["Supports 1 to 6 pilgrims per ticket.","Aadhaar only (12-digit valid).","Email, Pincode, City & State are not mandatory for SPAT."],"checklist":["Pilgrim Names, Ages & Genders","12-digit Aadhaar per pilgrim","Preferred Date & Time Slot (07:00–22:00)","WhatsApp contact number"]},"apd":{"title":"General Angapradakshinam","sub":"Early-morning complimentary seva with strict age, name, email & unique Aadhaar rules.","pills":["Complimentary","Age 12+"],"stats":[["Capacity","1–2","Strict max"],["Min Age","12+","No children <12"],["Slot","01:00 AM","Early morning"],["Fee","₹0","Free seva"]],"rules":["Strictly 1–2 pilgrims, Age 12 or older.","Unique 12-digit Aadhaar per pilgrim (no duplicates).","Name: 2–81 letters and spaces only (no dots or digits).","Standard email without '+' and 2–4 letter TLD (.com/.in/.org)."],"checklist":["Exact Aadhaar-matching letters-only names","Standard email (e.g. name@gmail.com)","6-digit Indian pincode starting 1–9","City & State (letters/spaces only)"],"calloutTitle":"Frequent Rejection:","calloutText":"Emails containing '+', initials with a dot ('.'), digits in a name, or anyone under age 12."},"rooms":{"title":"Saptagiri Accommodation","sub":"Tirumala Hill Top requires a confirmed Darshan ticket. Tirupati, Talakona & Vontimitta welcome standalone bookings.","pills":["3:00 PM Release","17 Room Types"],"tmTitle":"Tirumala · Linked Only","tmRules":["Confirmed Darshan Ticket ID required (SED, Arjitha, Divyang/Sr. PLD, APD, Virtual Seva, or EDIP).","Strictly 2 pilgrims drawn from that confirmed booking.","30-day Aadhaar cooldown enforced by TTD."],"otherTitle":"Tirupati · Talakona · Vontimitta","otherRules":["Standalone booking without Darshan ticket for 2–4 pilgrims, Age 12+.","Tirupati also supports linked bookings (strictly 2 pilgrims).","Talakona check-in windows: 05:00–11:59 and 12:00–19:59."],"ornament":"Tariff & Deposit Ledger","allSites":"All Sites (17)","headers":["Code","Location","Tariff","GST","Deposit","Accommodation"],"footnote":"Reference tariff snapshot — live TTD rates and availability apply at booking time."},"srivari":{"title":"Srivari Seva (Voluntary)","sub":"Seven-day devotional service at Tirumala or Tirupati as an Individual (1) or Group (10–15).","pills":["Complimentary","7 Days"],"stats":[["Individual","1","Self profile"],["Group","10–15","Min 10 · Max 15"],["Srivari Age","18–60","Both F&M / Male"],["Navaneeta Age","35–50","Female only"]],"headers":["Preset","Location","Gender","Age","Days","Reporting"],"rows":[["Srivari Seva (Both F & M)","Tirumala / Tirupati","Both","18–60","7","12:00 PM"],["Srivari Seva (Male Only)","Tirumala / Tirupati","Male Only","18–60","7","12:00 PM"],["Navaneeta Seva","Tirumala","Female Only","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"Details Required & Validation Rules","sub":"Share these details once in the exact format below so every submission passes TTD checks cleanly. The official TTD payment QR arrives on the same WhatsApp number you share.","pills":["Same WhatsApp = Payment QR","First-Try Pass"],"stats":[["Contact","1 Number","Receives payment QR"],["Aadhaar","12 digits","Unique per pilgrim"],["Pincode","6 digits","Starts 1–9"],["Laddus","0–10","₹50 SED / ₹25 SPAT"]],"rules":["Contact Person & WhatsApp Number: Share the active 10-digit WhatsApp mobile — the official TTD payment QR/link is sent to this SAME number.","Booking Preference: Exact Service / Temple / Seva (or Room location & type; confirmed Darshan Ticket ID for Tirumala Rooms) plus Date & Slot (+ optional backup).","Address & Email (optional for SPAT): Standard email without '+' and 2–4 letter domain (e.g. name@gmail.com); City (2–50 letters), State (3–50 letters), 6-digit Pincode starting 1–9.","Pilgrim Names (APD & Rooms): 2–81 letters and spaces only — match Aadhaar, no dots or digits."],"checklist":["1. Contact Person Name + Active 10-digit WhatsApp Number","2. Service / Temple / Seva + Preferred Date & Slot (+ backup)","3. Email + City, State & 6-digit Pincode (optional for SPAT)","4. For each pilgrim: Full Name, Age, Gender (Male/Female/Transgender) & unique 12-digit Aadhaar","5. Optional Add-ons: Extra Laddus (₹50 SED/Srivari · ₹25 SPAT) & Hundi Offering (₹0+)"],"calloutTitle":"Payment Number Rule:","calloutText":"Always provide the WhatsApp number you will keep open at release time (10:00 AM / 3:00 PM IST) — the official TTD payment QR arrives on that same number, with zero advance asked."},"checker":{"title":"Eligibility Checker & Message Builder","sub":"Validate party size, youngest age, and laddu add-ons instantly, then copy a structured WhatsApp request. Zero Aadhaar collected here.","pills":["Live Validator","Private On-Device"],"fields":["Service","Pilgrims","Youngest Age","Extra Laddus (₹50)"],"options":[["sed","SED ₹300 Darshan (1–6)"],["spat","SPAT Padmavathi (1–6)"],["kalyan","Arjitha — Kalyanotsavam (2)"],["supra","Arjitha — Suprabhatham / Archana (1)"],["apd","Angapradakshinam APD (1–2, 12+)"],["room_tm","Room — Tirumala Linked (2)"],["room_free","Room — Tirupati / Talakona / Vontimitta (2–4, 12+)"],["srivari_grp","Srivari Seva — Group (10–15, 18–60)"],["navaneeta","Navaneeta Seva — Female (35–50)"]],"eligible":"ELIGIBLE","review":"REVIEW RULES","readyMsg":"Ready to prepare your booking details","issueSuffix":"requirement(s) to address","templateOrn":"WhatsApp Template","copyBtn":"Copy WhatsApp Request","copiedBtn":"Copied to Clipboard","summaryFmt":"Pilgrims: {c} · Youngest age: {a}","ladduFmt":" · Extra Laddus: {l} (+₹{p})","errs":{"sedCount":"Must be 1 to 6 pilgrims.","ageRange":"Age must be between 1 and 120.","kalyan":"Kalyanotsavam requires strictly 2 pilgrims (couple).","supra":"Suprabhatham / Archana / Thomala allows strictly 1 pilgrim.","apdCount":"APD supports 1 to 2 pilgrims only.","apdAge":"APD requires minimum age 12+.","roomTm":"Tirumala room requires strictly 2 pilgrims from a confirmed Darshan Ticket.","roomFreeCount":"Standalone room requires 2 to 4 pilgrims.","roomFreeAge":"Standalone room requires age 12+.","srivariCount":"Srivari Group Seva requires 10 to 15 sevaks.","srivariAge":"Age must be 18 to 60.","navCount":"Choose 1 (Individual) or 10–15 (Group).","navAge":"Navaneeta Seva requires Female age 35 to 50."}},"payment":{"pillSame":"Same WhatsApp Number","stats":[["01","Zero Advance","₹0 asked upfront"],["02","Same Number","QR sent to your WA"],["03","Pay Direct","Official TTD page"],["04","Confirm","Receipt saved"]],"checklist":["Keep the SAME WhatsApp number you provided open at 10:00 AM / 3:00 PM IST","Verify the official TTD merchant name & exact tariff before confirming UPI","Support in English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം"],"calloutTitle":"Zero Advance Guarantee:","calloutText":"Never pay an advance deposit to anyone. Pay the exact official TTD tariff directly on the official TTD payment page/QR sent to your same WhatsApp number once generated.","faqTitle":"Frequently Asked Questions","faqs":[["Do I need to pay any advance booking money?","No — ₹0 advance is ever asked. You pay only after your slot/ticket is generated, directly on the official TTD payment page / verified QR."],["Which WhatsApp number receives the payment QR?","The exact 10-digit WhatsApp number you shared with your details. Keep notifications ON during 10:00 AM / 3:00 PM IST so you don't miss the timer."],["What if my UPI app shows 'Pending'?","Do not pay a second time. Reply on WhatsApp immediately so status is checked before the payment timer ends."],["Can I book Tirumala accommodation without a Darshan ticket?","No — Tirumala Hill Top rooms strictly require a confirmed Darshan Ticket ID and strictly 2 pilgrims from that ticket. For standalone rooms (2–4 pilgrims, age 12+), choose Tirupati, Talakona, or Vontimitta."],["Which languages are supported?","Full guidance is available in English, ಕನ್ನಡ (Kannada), తెలుగు (Telugu), हिन्दी (Hindi), मराठी (Marathi), and മലയാളം (Malayalam)."]]}},"kn":{"brandTitle":"ತಿರುಮಲ ಗ್ರಂಥ","mantra":"ಓಂ ನಮೋ ವೇಂಕಟೇಶಾಯ","searchPh":"ಪುಟ, 12+, ತಲಕೋನ ಹುಡುಕಿ…","done":"ಮುಗಿಯಿತು","folios":"ಪುಟಗಳು","doors":"ಬಾಗಿಲು","close":"ಮುಚ್ಚಿ","clear":"ತೆರವುಗೊಳಿಸಿ","themeSanctum":"ಗರ್ಭಗುಡಿ","themeIvory":"ಹೊಳಪು","bannerOpen":"ಬುಕಿಂಗ್ ತೆರೆದಿದೆ","bannerText":"ಆರ್ಜಿತ ಸೇವೆ (ಮಾರ್ಚ್) ಮತ್ತು SED ₹300 ಬುಕಿಂಗ್‌ಗೆ ಲಭ್ಯವಿದೆ","bannerArjitha":"ಆರ್ಜಿತ ಸೇವೆ →","bannerSed":"SED ₹300 →","conciergeKicker":"ಸೇವಾ ಸಾಧನ","conciergeTitle":"ತಂಡದ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","conciergeBtn":"ಪರಿಶೀಲಕ ತೆರೆಯಿರಿ","conciergeNote":"ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಖಾಸಗಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಆಧಾರ್ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.","footerTitle":"ಶ್ರೀ ಶ್ರೀನಿವಾಸ ಸಹಾಯಂ · ಮುಂಗಡ ಹಣ ಬೇಡ","footerDesc":"ಯಾವುದೇ ಮುಂಗಡ ಬುಕಿಂಗ್ ಹಣ ಕೇಳುವುದಿಲ್ಲ — ನೀವು ನೀಡಿದ ಅದೇ WhatsApp ಸಂಖ್ಯೆಗೆ ಬರುವ ಅಧಿಕೃತ TTD QR ಮೂಲಕ ನೇರವಾಗಿ ಪಾವತಿಸಿ. ಸ್ವತಂತ್ರ ಯಾತ್ರಿ ಮಾರ್ಗದರ್ಶಿ; ಚಾಲ್ತಿಯಲ್ಲಿರುವ TTD ನಿಯಮಗಳು ಅನ್ವಯಿಸುತ್ತವೆ.","folioWord":"ಪುಟ","ofWord":"/","matchSuffix":"ಹೊಂದಾಣಿಕೆಯ ಪುಟಗಳು:","swipeTable":"ಕೋಷ್ಟಕ ಸ್ಲೈಡ್ ಮಾಡಿ →","heroEyebrow":"ಶ್ರೀ ಶ್ರೀನಿವಾಸ · ಪಾರಂಪರಿಕ ಆವೃತ್ತಿ","scheduleTitle":"ದೈನಂದಿನ TTD ಬಿಡುಗಡೆ ವೇಳಾಪಟ್ಟಿ (IST)","scheduleItems":[["01:00 AM","APD ಸ್ಲಾಟ್"],["10:00 AM","ಆರ್ಜಿತ ಸೇವೆ"],["10:00 AM","SED ₹300"],["03:00 PM","ಕೊಠಡಿಗಳು"],["ಪ್ರತಿ ಗಂಟೆ","SPAT ಸ್ಲಾಟ್"]],"overviewQuote":"“ವೇಂಕಟಾದ್ರಿ ಸಮಂ ಸ್ಥಾನಂ ಬ್ರಹ್ಮಾಂಡೇ ನಾಸ್ತಿ ಕಿಂಚನ” — ಪೂರ್ಣ ವಿವರಗಳಿಗೆ ಯಾವುದೇ ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.","kpisOverview":[["SED & SPAT","1–6","ಒಂದೇ ಟಿಕೆಟ್"],["ಸೇವೆ & APD","1–2","ಜೋಡಿ ಅಥವಾ ಒಬ್ಬರು"],["ಕೊಠಡಿಗಳು","2–4","2 ಲಿಂಕ್ · 2–4 ಸ್ವತಂತ್ರ"],["ಶ್ರೀವಾರಿ ಸೇವೆ","1 / 10–15","ಸ್ವಯಂಸೇವೆ"]],"metaLabels":["ಸಂಖ್ಯೆ","ವಯಸ್ಸು","ಬಿಡುಗಡೆ"],"badgeMostPopular":"ಅತ್ಯಂತ ಜನಪ್ರಿಯ","badgePopular":"ಜನಪ್ರಿಯ","feeFree":"ಉಚಿತ","rulesHeading":"ಅರ್ಹತೆ ಮತ್ತು ಮಿತಿಗಳು","checklistHeading":"ಸಿದ್ಧತಾ ಪಟ್ಟಿ","chapterTitles":{"overview":"ಮುಖ್ಯ ಪರಿಚಯ","arjitha":"ಆರ್ಜಿತ ಸೇವೆ","sed":"SED ₹300 ದರ್ಶನ","spat":"SPAT · ಪದ್ಮಾವತಿ","apd":"ಅಂಗಪ್ರದಕ್ಷಿಣೆ","rooms":"ಸಪ್ತಗಿರಿ ಕೊಠಡಿಗಳು","srivari":"ಶ್ರೀವಾರಿ ಸೇವೆ","checklist":"ಬೇಕಾದ ವಿವರಗಳು","checker":"ಅರ್ಹತೆ ಪರಿಶೀಲಕ","payment":"QR ಪಾವತಿ & FAQ"},"services":{"arjitha":["ಆರ್ಜಿತ ಸೇವೆ","ತಿರುಮಲ, ತಿರುಚಾನೂರು, ಶ್ರೀನಿವಾಸಮಂಗಾಪುರಂ ಸೇರಿದಂತೆ 13 ದೇವಾಲಯಗಳು"],"sed":["ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ","ತಿರುಮಲ · ಒಂದೇ ಟಿಕೆಟ್ · ಹೆಚ್ಚುವರಿ ಲಡ್ಡು ₹50 (0–10)"],"spat":["ಪದ್ಮಾವತಿ ಅಮ್ಮನವರ ದರ್ಶನ","ತಿರುಚಾನೂರು · ಗೇಟ್ ನಂ. 3 · ಹೆಚ್ಚುವರಿ ಲಡ್ಡು ₹25 · ವಿಳಾಸ ಐಚ್ಛಿಕ"],"apd":["ಅಂಗಪ್ರದಕ್ಷಿಣೆ","ವಿಭಿನ್ನ ಆಧಾರ್ · ಅಕ್ಷರಗಳ ಹೆಸರು ಮಾತ್ರ · '+' ಇಲ್ಲದ ಇಮೇಲ್"],"rooms":["ವಸತಿ ಕೊಠಡಿಗಳು","ತಿರುಮಲ ಲಿಂಕ್ ಮಾತ್ರ (2) · ತಿರುಪತಿ / ತಲಕೋನ / ವೊಂಟಿಮಿಟ್ಟ ಸ್ವತಂತ್ರ"],"srivari":["ಶ್ರೀವಾರಿ ಸೇವೆ","7 ದಿನಗಳ ಸ್ವಯಂಸೇವೆ · ನವನೀತ: ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ, 35–50 ವಯಸ್ಸು"]},"arjitha":{"title":"ಆರ್ಜಿತ ಸೇವೆ — 13 ದೇವಾಲಯಗಳು","sub":"ಎಲ್ಲಾ 13 TTD ಆರ್ಜಿತ ಸೇವಾ ದೇವಾಲಯಗಳ ನಿಖರ ಶುಲ್ಕ, ಯಾತ್ರಿಕರ ಸಂಖ್ಯೆ (1 ಅಥವಾ 2) ಮತ್ತು ವರದಿ ಸಮಯವನ್ನು ನೋಡಿ.","pills":["ಅತ್ಯಂತ ಜನಪ್ರಿಯ","13 ದೇವಾಲಯಗಳು","10:00 AM ಬಿಡುಗಡೆ"],"stats":[["ದೇವಾಲಯಗಳು","13","ತಿರುಮಲ + 12 ಉಪ ದೇವಾಲಯ"],["ಮಿತಿ","1 ಅಥವಾ 2","ಸೇವೆಗೆ ಅನುಗುಣ"],["ಗುರುತಿನ ಚೀಟಿ","ಆಧಾರ್","12 ಅಂಕಿ"],["ಬಿಡುಗಡೆ","10:00 AM","IST"]],"selectOrn":"ದೇವಾಲಯ ಆಯ್ಕೆಮಾಡಿ","sevaCount":"ಸೇವೆ(ಗಳು)","headers":["ಸೇವೆಯ ಹೆಸರು","ಗುರುತು","ಶುಲ್ಕ","ಯಾತ್ರಿಕರು","ಸಮಯ"]},"sed":{"title":"ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ (₹300)","sub":"ಒಂದೇ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ ಆರು ಭಕ್ತರಿಗೆ ಶ್ರೀವಾರಿ ದೇವಾಲಯ ದರ್ಶನ.","pills":["₹300 / ಭಕ್ತ","ಗರಿಷ್ಠ 6"],"stats":[["ಸಂಖ್ಯೆ","1–6","ಒಂದೇ ಟಿಕೆಟ್"],["ಟಿಕೆಟ್ ಶುಲ್ಕ","₹300","ಪ್ರತಿ ಭಕ್ತ"],["ಹೆಚ್ಚುವರಿ ಲಡ್ಡು","0–10","₹50 ಪ್ರತಿ"],["ಬಿಡುಗಡೆ","10:00 AM","IST"]],"rules":["ಒಂದೇ ಟಿಕೆಟ್‌ನಲ್ಲಿ 1 ರಿಂದ 6 ಭಕ್ತರನ್ನು ಬುಕ್ ಮಾಡಬಹುದು.","ಬೆಳಗ್ಗೆ, ಮಧ್ಯಾಹ್ನ ಮತ್ತು ಸಂಜೆ ಗಂಟೆಗೊಮ್ಮೆ ಸ್ಲಾಟ್‌ಗಳು ಬಿಡುಗಡೆಯಾಗುತ್ತವೆ.","ಆಧಾರ್ ಕಡ್ಡಾಯ; ಮಾನ್ಯ ಇಮೇಲ್, 6 ಅಂಕಿ ಪಿನ್‌ಕೋಡ್, ನಗರ ಮತ್ತು ರಾಜ್ಯ ಬೇಕು."],"checklist":["6 ಭಕ್ತರವರೆಗೆ: ಹೆಸರು, ವಯಸ್ಸು, ಲಿಂಗ ಮತ್ತು ಆಧಾರ್","ಸಾಮಾನ್ಯ ಇಮೇಲ್, ನಗರ, ರಾಜ್ಯ ಮತ್ತು ಪಿನ್‌ಕೋಡ್","ಐಚ್ಛಿಕ ಹೆಚ್ಚುವರಿ ಲಡ್ಡು ಮತ್ತು ಹುಂಡಿ ಮೊತ್ತ","ಪಾವತಿ QR ಗಾಗಿ WhatsApp ಸಂಖ್ಯೆ"]},"spat":{"title":"ಪದ್ಮಾವತಿ ಅಮ್ಮನವರ ದೇವಾಲಯ (SPAT)","sub":"ತಿರುಚಾನೂರಿನ ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ — ಸರಳ ವಿಳಾಸ ನಿಯಮಗಳೊಂದಿಗೆ.","pills":["₹200 / ಭಕ್ತ","1–6 ಭಕ್ತರು","ಗೇಟ್ ನಂ. 3"],"stats":[["ಸಂಖ್ಯೆ","1–6","ಪ್ರತಿ ಬುಕಿಂಗ್"],["ಟಿಕೆಟ್ ಶುಲ್ಕ","₹200","ಪ್ರತಿ ಭಕ್ತ"],["ಹೆಚ್ಚುವರಿ ಲಡ್ಡು","₹25","ಪ್ರತಿ ಲಡ್ಡು"],["ವರದಿ ಸ್ಥಳ","ಗೇಟ್ ನಂ. 3","ತಿರುಚಾನೂರು"]],"rules":["ಪ್ರತಿ ಟಿಕೆಟ್‌ನಲ್ಲಿ 1 ರಿಂದ 6 ಭಕ್ತರಿಗೆ ಅವಕಾಶ.","ಆಧಾರ್ ಮಾತ್ರ (12 ಅಂಕಿಯ ಮಾನ್ಯ ಸಂಖ್ಯೆ).","SPAT ಗೆ ಇಮೇಲ್, ಪಿನ್‌ಕೋಡ್, ನಗರ ಮತ್ತು ರಾಜ್ಯ ಕಡ್ಡಾಯವಲ್ಲ."],"checklist":["ಭಕ್ತರ ಹೆಸರು, ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗ","ಪ್ರತಿ ಭಕ್ತರಿಗೆ 12 ಅಂಕಿ ಆಧಾರ್","ಬಯಸಿದ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ (07:00–22:00)","WhatsApp ಸಂಪರ್ಕ ಸಂಖ್ಯೆ"]},"apd":{"title":"ಸಾಮಾನ್ಯ ಅಂಗಪ್ರದಕ್ಷಿಣೆ","sub":"ಬೆಳಗಿನ ಜಾವದ ಉಚಿತ ಸೇವೆ — ಕಟ್ಟುನಿಟ್ಟಿನ ವಯಸ್ಸು, ಹೆಸರು, ಇಮೇಲ್ ಮತ್ತು ಆಧಾರ್ ನಿಯಮಗಳು.","pills":["ಉಚಿತ","ವಯಸ್ಸು 12+"],"stats":[["ಸಂಖ್ಯೆ","1–2","ಕಟ್ಟುನಿಟ್ಟಿನ ಮಿತಿ"],["ಕನಿಷ್ಠ ವಯಸ್ಸು","12+","12ಕ್ಕಿಂತ ಕಡಿಮೆ ಇಲ್ಲ"],["ಸ್ಲಾಟ್","01:00 AM","ಬೆಳಗಿನ ಜಾವ"],["ಶುಲ್ಕ","₹0","ಉಚಿತ ಸೇವೆ"]],"rules":["ಕಟ್ಟುನಿಟ್ಟಾಗಿ 1–2 ಭಕ್ತರು, ವಯಸ್ಸು 12 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು.","ಪ್ರತಿ ಭಕ್ತರಿಗೆ ವಿಭಿನ್ನ 12 ಅಂಕಿ ಆಧಾರ್ (ಮರುಬಳಕೆ ಇಲ್ಲ).","ಹೆಸರು: 2–81 ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ ಮತ್ತು ಸ್ಪೇಸ್ ಮಾತ್ರ (ಚುಕ್ಕೆ/ಅಂಕಿ ಇಲ್ಲ).","'+' ಇಲ್ಲದ ಸಾಮಾನ್ಯ ಇಮೇಲ್ ಮತ್ತು 2–4 ಅಕ್ಷರದ ಡೊಮೇನ್ (.com/.in)."],"checklist":["ಆಧಾರ್‌ಗೆ ಹೊಂದುವ ಅಕ್ಷರಗಳ ಹೆಸರು ಮಾತ್ರ","ಸಾಮಾನ್ಯ ಇಮೇಲ್ (ಉದಾ: name@gmail.com)","1–9 ರಿಂದ ಆರಂಭವಾಗುವ 6 ಅಂಕಿ ಪಿನ್‌ಕೋಡ್","ನಗರ ಮತ್ತು ರಾಜ್ಯ (ಅಕ್ಷರಗಳು ಮಾತ್ರ)"],"calloutTitle":"ಸಾಮಾನ್ಯ ತಿರಸ್ಕಾರ ಕಾರಣ:","calloutText":"ಇಮೇಲ್‌ನಲ್ಲಿ '+', ಹೆಸರಿನಲ್ಲಿ ಚುಕ್ಕೆ ('.') ಅಥವಾ ಅಂಕಿಗಳು, ಅಥವಾ 12 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ವಯಸ್ಸಿನವರು."},"rooms":{"title":"ಸಪ್ತಗಿರಿ ವಸತಿ ಕೊಠಡಿಗಳು","sub":"ತಿರುಮಲ ಬೆಟ್ಟಕ್ಕೆ ಖಚಿತ ದರ್ಶನ ಟಿಕೆಟ್ ಕಡ್ಡಾಯ. ತಿರುಪತಿ, ತಲಕೋನ ಮತ್ತು ವೊಂಟಿಮಿಟ್ಟ ಸ್ವತಂತ್ರ ಬುಕಿಂಗ್‌ಗೆ ಲಭ್ಯ.","pills":["3:00 PM ಬಿಡುಗಡೆ","17 ಕೊಠಡಿ ವಿಧಗಳು"],"tmTitle":"ತಿರುಮಲ · ಲಿಂಕ್ ಮಾತ್ರ","tmRules":["ಖಚಿತ ದರ್ಶನ ಟಿಕೆಟ್ ID ಕಡ್ಡಾಯ (SED, Arjitha, PLD, APD, Virtual Seva, EDIP).","ಆ ಟಿಕೆಟ್‌ನಿಂದ ಕಟ್ಟುನಿಟ್ಟಾಗಿ 2 ಭಕ್ತರು ಮಾತ್ರ.","TTD ಯ 30 ದಿನಗಳ ಆಧಾರ್ ವಿರಾಮ ನಿಯಮ ಅನ್ವಯಿಸುತ್ತದೆ."],"otherTitle":"ತಿರುಪತಿ · ತಲಕೋನ · ವೊಂಟಿಮಿಟ್ಟ","otherRules":["ದರ್ಶನ ಟಿಕೆಟ್ ಇಲ್ಲದೆಯೇ 2–4 ಭಕ್ತರು (ವಯಸ್ಸು 12+) ಸ್ವತಂತ್ರ ಬುಕಿಂಗ್.","ತಿರುಪತಿಯಲ್ಲಿ ಲಿಂಕ್ ಬುಕಿಂಗ್ (2 ಭಕ್ತರು) ಕೂಡ ಲಭ್ಯ.","ತಲಕೋನ ಚೆಕ್-ಇನ್ ಸಮಯ: 05:00–11:59 ಮತ್ತು 12:00–19:59."],"ornament":"ದರ ಮತ್ತು ಠೇವಣಿ ಪಟ್ಟಿ","allSites":"ಎಲ್ಲಾ ಸ್ಥಳಗಳು (17)","headers":["ಕೋಡ್","ಸ್ಥಳ","ಬಾಡಿಗೆ","GST","ಠೇವಣಿ","ವಸತಿ ವಿವರ"],"footnote":"ಉಲ್ಲೇಖ ದರ ಪಟ್ಟಿ — ಬುಕಿಂಗ್ ಸಮಯದಲ್ಲಿನ ಚಾಲ್ತಿ TTD ದರ ಮತ್ತು ಲಭ್ಯತೆ ಅನ್ವಯಿಸುತ್ತದೆ."},"srivari":{"title":"ಶ್ರೀವಾರಿ ಸೇವೆ (ಸ್ವಯಂಸೇವೆ)","sub":"ತಿರುಮಲ ಅಥವಾ ತಿರುಪತಿಯಲ್ಲಿ ಒಬ್ಬರು (1) ಅಥವಾ ಗುಂಪಾಗಿ (10–15) ಏಳು ದಿನಗಳ ಸೇವೆ.","pills":["ಉಚಿತ","7 ದಿನಗಳು"],"stats":[["ಒಬ್ಬರು","1","ವೈಯಕ್ತಿಕ"],["ಗುಂಪು","10–15","ಕನಿಷ್ಠ 10 · ಗರಿಷ್ಠ 15"],["ಶ್ರೀವಾರಿ ವಯಸ್ಸು","18–60","ಮಹಿಳೆ/ಪುರುಷ"],["ನವನೀತ ವಯಸ್ಸು","35–50","ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ"]],"headers":["ಪ್ರಕಾರ","ಸ್ಥಳ","ಲಿಂಗ","ವಯಸ್ಸು","ದಿನಗಳು","ಸಮಯ"],"rows":[["ಶ್ರೀವಾರಿ ಸೇವೆ (ಮಹಿಳೆ & ಪುರುಷ)","ತಿರುಮಲ / ತಿರುಪತಿ","ಇಬ್ಬರೂ","18–60","7","12:00 PM"],["ಶ್ರೀವಾರಿ ಸೇವೆ (ಪುರುಷರಿಗೆ ಮಾತ್ರ)","ತಿರುಮಲ / ತಿರುಪತಿ","ಪುರುಷರು","18–60","7","12:00 PM"],["ನವನೀತ ಸೇವೆ","ತಿರುಮಲ","ಮಹಿಳೆಯರು","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"ಬೇಕಾದ ವಿವರಗಳು ಮತ್ತು ನಿಯಮಗಳು","sub":"ಕೆಳಗಿನ ಮಾದರಿಯಲ್ಲಿ ಒಮ್ಮೆ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಅಧಿಕೃತ TTD ಪಾವತಿ QR ನೀವು ನೀಡಿದ ಅದೇ WhatsApp ಸಂಖ್ಯೆಗೆ ಬರುತ್ತದೆ.","pills":["ಅದೇ WhatsApp = ಪಾವತಿ QR","ಮೊದಲ ಪ್ರಯತ್ನದಲ್ಲೇ ಪಾಸ್"],"stats":[["ಸಂಪರ್ಕ","1 ಸಂಖ್ಯೆ","ಪಾವತಿ QR ಬರುತ್ತದೆ"],["ಆಧಾರ್","12 ಅಂಕಿ","ಪ್ರತಿ ಭಕ್ತರಿಗೆ ವಿಭಿನ್ನ"],["ಪಿನ್‌ಕೋಡ್","6 ಅಂಕಿ","1–9 ಆರಂಭ"],["ಲಡ್ಡು","0–10","₹50 SED / ₹25 SPAT"]],"rules":["ಸಂಪರ್ಕ ವ್ಯಕ್ತಿ ಮತ್ತು WhatsApp ಸಂಖ್ಯೆ: ಚಾಲ್ತಿಯಲ್ಲಿರುವ 10 ಅಂಕಿಯ WhatsApp ಸಂಖ್ಯೆ ನೀಡಿ — ಅಧಿಕೃತ TTD ಪಾವತಿ QR/ಲಿಂಕ್ ಇದೇ ಸಂಖ್ಯೆಗೆ ಬರುತ್ತದೆ.","ಬುಕಿಂಗ್ ಆಯ್ಕೆ: ಸೇವೆ / ದೇವಾಲಯ (ಅಥವಾ ಕೊಠಡಿ ಸ್ಥಳ; ತಿರುಮಲ ಕೊಠಡಿಗೆ ದರ್ಶನ ಟಿಕೆಟ್ ID) ಹಾಗೂ ದಿನಾಂಕ ಮತ್ತು ಸ್ಲಾಟ್.","ವಿಳಾಸ ಮತ್ತು ಇಮೇಲ್ (SPAT ಗೆ ಐಚ್ಛಿಕ): '+' ಇಲ್ಲದ ಇಮೇಲ್; ನಗರ, ರಾಜ್ಯ ಮತ್ತು 6 ಅಂಕಿ ಪಿನ್‌ಕೋಡ್.","ಭಕ್ತರ ಹೆಸರುಗಳು (APD ಮತ್ತು ಕೊಠಡಿಗಳು): ಆಧಾರ್ ಪ್ರಕಾರ ಅಕ್ಷರ ಮತ್ತು ಸ್ಪೇಸ್ ಮಾತ್ರ (ಚುಕ್ಕೆ/ಅಂಕಿ ಇಲ್ಲ)."],"checklist":["1. ಸಂಪರ್ಕ ವ್ಯಕ್ತಿಯ ಹೆಸರು + ಚಾಲ್ತಿಯಲ್ಲಿರುವ 10 ಅಂಕಿ WhatsApp ಸಂಖ್ಯೆ","2. ಸೇವೆ / ದೇವಾಲಯ + ಬಯಸಿದ ದಿನಾಂಕ ಮತ್ತು ಸ್ಲಾಟ್","3. ಇಮೇಲ್ + ನಗರ, ರಾಜ್ಯ ಮತ್ತು 6 ಅಂಕಿ ಪಿನ್‌ಕೋಡ್ (SPAT ಗೆ ಐಚ್ಛಿಕ)","4. ಪ್ರತಿ ಭಕ್ತರಿಗೆ: ಪೂರ್ಣ ಹೆಸರು, ವಯಸ್ಸು, ಲಿಂಗ ಮತ್ತು 12 ಅಂಕಿ ಆಧಾರ್","5. ಐಚ್ಛಿಕ: ಹೆಚ್ಚುವರಿ ಲಡ್ಡು (₹50 SED / ₹25 SPAT) ಮತ್ತು ಹುಂಡಿ ಮೊತ್ತ"],"calloutTitle":"ಪಾವತಿ ಸಂಖ್ಯೆ ನಿಯಮ:","calloutText":"ಬಿಡುಗಡೆ ಸಮಯದಲ್ಲಿ (10:00 AM / 3:00 PM IST) ತೆರೆದಿರುವ WhatsApp ಸಂಖ್ಯೆಯನ್ನೇ ನೀಡಿ — ಅಧಿಕೃತ TTD ಪಾವತಿ QR ಅದೇ ಸಂಖ್ಯೆಗೆ ಬರುತ್ತದೆ, ಮುಂಗಡ ಹಣ ಬೇಡ."},"checker":{"title":"ಅರ್ಹತೆ ಪರಿಶೀಲಕ ಮತ್ತು ಸಂದೇಶ ರಚಕ","sub":"ತಂಡದ ಸಂಖ್ಯೆ, ಕಿರಿಯ ವಯಸ್ಸು ಮತ್ತು ಲಡ್ಡು ಆಯ್ಕೆಯನ್ನು ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ, WhatsApp ಸಂದೇಶ ಕಾಪಿ ಮಾಡಿ. ಆಧಾರ್ ಇಲ್ಲಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.","pills":["ಲೈವ್ ಪರಿಶೀಲನೆ","ಫೋನ್‌ನಲ್ಲೇ ಖಾಸಗಿ"],"fields":["ಸೇವೆ","ಭಕ್ತರು","ಕಿರಿಯ ವಯಸ್ಸು","ಹೆಚ್ಚುವರಿ ಲಡ್ಡು (₹50)"],"options":[["sed","SED ₹300 ದರ್ಶನ (1–6)"],["spat","SPAT ಪದ್ಮಾವತಿ (1–6)"],["kalyan","ಆರ್ಜಿತ — ಕಲ್ಯಾಣೋತ್ಸವ (2)"],["supra","ಆರ್ಜಿತ — ಸುಪ್ರಭಾತ / ಅರ್ಚನೆ (1)"],["apd","ಅಂಗಪ್ರದಕ್ಷಿಣೆ APD (1–2, 12+)"],["room_tm","ಕೊಠಡಿ — ತಿರುಮಲ ಲಿಂಕ್ (2)"],["room_free","ಕೊಠಡಿ — ತಿರುಪತಿ / ತಲಕೋನ / ವೊಂಟಿಮಿಟ್ಟ (2–4, 12+)"],["srivari_grp","ಶ್ರೀವಾರಿ ಸೇವೆ — ಗುಂಪು (10–15, 18–60)"],["navaneeta","ನವನೀತ ಸೇವೆ — ಮಹಿಳೆಯರು (35–50)"]],"eligible":"ಅರ್ಹವಾಗಿದೆ","review":"ನಿಯಮ ಪರಿಶೀಲಿಸಿ","readyMsg":"ನಿಮ್ಮ ಬುಕಿಂಗ್ ವಿವರಗಳು ಸಿದ್ಧವಾಗಿವೆ","issueSuffix":"ನಿಯಮ(ಗಳನ್ನು) ಸರಿಪಡಿಸಿ","templateOrn":"WhatsApp ಸಂದೇಶ ಮಾದರಿ","copyBtn":"WhatsApp ವಿನಂತಿ ಕಾಪಿ ಮಾಡಿ","copiedBtn":"ಕಾಪಿ ಮಾಡಲಾಗಿದೆ","summaryFmt":"ಭಕ್ತರು: {c} · ಕಿರಿಯ ವಯಸ್ಸು: {a}","ladduFmt":" · ಹೆಚ್ಚುವರಿ ಲಡ್ಡು: {l} (+₹{p})","errs":{"sedCount":"1 ರಿಂದ 6 ಭಕ್ತರಿರಬೇಕು.","ageRange":"ವಯಸ್ಸು 1 ರಿಂದ 120 ರ ನಡುವೆ ಇರಬೇಕು.","kalyan":"ಕಲ್ಯಾಣೋತ್ಸವಕ್ಕೆ ಕಟ್ಟುನಿಟ್ಟಾಗಿ 2 ಭಕ್ತರು (ಜೋಡಿ) ಬೇಕು.","supra":"ಸುಪ್ರಭಾತ / ಅರ್ಚನೆ / ತೋಮಾಲಗೆ 1 ಭಕ್ತ ಮಾತ್ರ.","apdCount":"APD ಗೆ 1 ರಿಂದ 2 ಭಕ್ತರು ಮಾತ್ರ.","apdAge":"APD ಗೆ ಕನಿಷ್ಠ ವಯಸ್ಸು 12+ ಬೇಕು.","roomTm":"ತಿರುಮಲ ಕೊಠಡಿಗೆ ದರ್ಶನ ಟಿಕೆಟ್‌ನ 2 ಭಕ್ತರು ಕಡ್ಡಾಯ.","roomFreeCount":"ಸ್ವತಂತ್ರ ಕೊಠಡಿಗೆ 2 ರಿಂದ 4 ಭಕ್ತರು ಬೇಕು.","roomFreeAge":"ಸ್ವತಂತ್ರ ಕೊಠಡಿಗೆ ವಯಸ್ಸು 12+ ಬೇಕು.","srivariCount":"ಶ್ರೀವಾರಿ ಗುಂಪು ಸೇವೆಗೆ 10 ರಿಂದ 15 ಸೇವಕರು ಬೇಕು.","srivariAge":"ವಯಸ್ಸು 18 ರಿಂದ 60 ರ ನಡುವೆ ಇರಬೇಕು.","navCount":"1 (ಒಬ್ಬರು) ಅಥವಾ 10–15 (ಗುಂಪು) ಆಯ್ಕೆಮಾಡಿ.","navAge":"ನವನೀತ ಸೇವೆಗೆ ಮಹಿಳೆಯರ ವಯಸ್ಸು 35 ರಿಂದ 50 ಇರಬೇಕು."}},"payment":{"pillSame":"ಅದೇ WhatsApp ಸಂಖ್ಯೆ","stats":[["01","ಮುಂಗಡ ಬೇಡ","₹0 ಮುಂಗಡ"],["02","ಅದೇ ಸಂಖ್ಯೆ","QR ನಿಮ್ಮ WA ಗೆ"],["03","ನೇರ ಪಾವತಿ","ಅಧಿಕೃತ TTD ಪುಟ"],["04","ದೃಢೀಕರಣ","ರಸೀದಿ ಸುರಕ್ಷಿತ"]],"checklist":["10:00 AM / 3:00 PM IST ಸಮಯದಲ್ಲಿ ಅದೇ WhatsApp ಸಂಖ್ಯೆಯನ್ನು ತೆರೆದಿಡಿ","UPI ಪಾವತಿಗೂ ಮೊದಲು ಅಧಿಕೃತ TTD ಹೆಸರು ಮತ್ತು ನಿಖರ ಮೊತ್ತ ಪರಿಶೀಲಿಸಿ","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം ಭಾಷೆಗಳಲ್ಲಿ ಬೆಂಬಲ"],"calloutTitle":"ಮುಂಗಡ ಹಣ ಬೇಡ ಭರವಸೆ:","calloutText":"ಯಾರಿಗೂ ಮುಂಗಡ ಹಣ ನೀಡಬೇಡಿ. ಟಿಕೆಟ್ ರಚನೆಯಾದ ನಂತರ ನಿಮ್ಮ ಅದೇ WhatsApp ಸಂಖ್ಯೆಗೆ ಬರುವ ಅಧಿಕೃತ TTD ಪಾವತಿ ಪುಟ/QR ನಲ್ಲೇ ನಿಖರ ಮೊತ್ತ ಪಾವತಿಸಿ.","faqTitle":"ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು","faqs":[["ನಾನು ಯಾವುದೇ ಮುಂಗಡ ಬುಕಿಂಗ್ ಹಣ ಕೊಡಬೇಕೇ?","ಇಲ್ಲ — ₹0 ಮುಂಗಡ. ಸ್ಲಾಟ್/ಟಿಕೆಟ್ ರಚನೆಯಾದ ನಂತರವೇ ನೇರವಾಗಿ ಅಧಿಕೃತ TTD ಪಾವತಿ ಪುಟ / QR ನಲ್ಲಿ ಪಾವತಿಸಿ."],["ಪಾವತಿ QR ಯಾವ WhatsApp ಸಂಖ್ಯೆಗೆ ಬರುತ್ತದೆ?","ನೀವು ವಿವರಗಳೊಂದಿಗೆ ನೀಡಿದ ಅದೇ 10 ಅಂಕಿಯ WhatsApp ಸಂಖ್ಯೆಗೆ ಬರುತ್ತದೆ. 10:00 AM / 3:00 PM IST ಸಮಯದಲ್ಲಿ ನೋಟಿಫಿಕೇಶನ್ ಆನ್ ಇಡಿ."],["UPI ನಲ್ಲಿ 'Pending' ತೋರಿಸಿದರೆ ಏನು ಮಾಡಬೇಕು?","ಎರಡನೇ ಬಾರಿ ಪಾವತಿಸಬೇಡಿ. ತಕ್ಷಣ WhatsApp ನಲ್ಲಿ ಉತ್ತರಿಸಿ."],["ದರ್ಶನ ಟಿಕೆಟ್ ಇಲ್ಲದೆ ತಿರುಮಲ ಕೊಠಡಿ ಬುಕ್ ಮಾಡಬಹುದೇ?","ಇಲ್ಲ — ತಿರುಮಲ ಕೊಠಡಿಗೆ ಖಚಿತ ದರ್ಶನ ಟಿಕೆಟ್ ID ಮತ್ತು 2 ಭಕ್ತರು ಕಡ್ಡಾಯ. ಸ್ವತಂತ್ರ ಕೊಠಡಿಗೆ (2–4, ವಯಸ್ಸು 12+) ತಿರುಪತಿ, ತಲಕೋನ ಅಥವಾ ವೊಂಟಿಮಿಟ್ಟ ಆಯ್ಕೆಮಾಡಿ."],["ಯಾವ ಭಾಷೆಗಳಲ್ಲಿ ಬೆಂಬಲ ಲಭ್ಯವಿದೆ?","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी ಮತ್ತು മലയാളം ಭಾಷೆಗಳಲ್ಲಿ ಪೂರ್ಣ ಮಾರ್ಗದರ್ಶನ ಲಭ್ಯವಿದೆ."]]}},"te":{"brandTitle":"తిరుమల గ్రంథం","mantra":"ఓం నమో వేంకటేశాయ","searchPh":"పేజీ, 12+, తలకోన వెతకండి…","done":"పూర్తి","folios":"పేజీలు","doors":"తలుపులు","close":"మూసివేయి","clear":"క్లియర్","themeSanctum":"గర్భగుడి","themeIvory":"కాంతి","bannerOpen":"బుకింగ్ ప్రారంభం","bannerText":"ఆర్జిత సేవ (మార్చి) & SED ₹300 బుకింగ్‌కు అందుబాటులో ఉన్నాయి","bannerArjitha":"ఆర్జిత సేవ →","bannerSed":"SED ₹300 →","conciergeKicker":"సేవా సాధనం","conciergeTitle":"అర్హత తనిఖీ చేయండి","conciergeBtn":"చెకర్ తెరవండి","conciergeNote":"మీ ఫోన్‌లోనే సురక్షితంగా పనిచేస్తుంది. ఆధార్ సేకరించబడదు.","footerTitle":"శ్రీ శ్రీనివాస సహాయం · ముందస్తు డబ్బు లేదు","footerDesc":"ముందస్తు బుకింగ్ డబ్బు ఎప్పుడూ అడగము — మీరు ఇచ్చిన అదే WhatsApp నంబర్‌కు వచ్చే అధికారిక TTD QR ద్వారా నేరుగా చెల్లించండి. స్వతంత్ర యాత్రికుల మార్గదర్శి; ప్రస్తుత TTD నియమాలు వర్తిస్తాయి.","folioWord":"పేజీ","ofWord":"/","matchSuffix":"సరిపోలే పేజీలు:","swipeTable":"పట్టికను స్లైడ్ చేయండి →","heroEyebrow":"శ్రీ శ్రీనివాస · వారసత్వ సంచిక","scheduleTitle":"రోజువారీ TTD విడుదల సమయాలు (IST)","scheduleItems":[["01:00 AM","APD స్లాట్"],["10:00 AM","ఆర్జిత సేవ"],["10:00 AM","SED ₹300"],["03:00 PM","గదులు"],["ప్రతి గంట","SPAT స్లాట్లు"]],"overviewQuote":"“వేంకటాద్రి సమం స్థానం బ్రహ్మాండే నాస్తి కించన” — పూర్తి వివరాల కోసం ఏదైనా సేవను ఎంచుకోండి.","kpisOverview":[["SED & SPAT","1–6","ఒకే టికెట్"],["సేవ & APD","1–2","జంట / ఒక్కరు"],["గదులు","2–4","2 లింక్ · 2–4 స్వతంత్రం"],["శ్రీవారి సేవ","1 / 10–15","స్వచ్ఛంద సేవ"]],"metaLabels":["పరిమితి","వయస్సు","విడుదల"],"badgeMostPopular":"అత్యంత ప్రజాదరణ","badgePopular":"ప్రజాదరణ","feeFree":"ఉచితం","rulesHeading":"అర్హత & పరిమితులు","checklistHeading":"సిద్ధతా జాబితా","chapterTitles":{"overview":"ముఖ్య పరిచయం","arjitha":"ఆర్జిత సేవ","sed":"SED ₹300 దర్శనం","spat":"SPAT · పద్మావతి","apd":"అంగప్రదక్షిణం","rooms":"సప్తగిరి గదులు","srivari":"శ్రీవారి సేవ","checklist":"కావలసిన వివరాలు","checker":"అర్హత చెకర్","payment":"QR చెల్లింపు & FAQ"},"services":{"arjitha":["ఆర్జిత సేవ","తిరుమల, తిరుచానూరు, శ్రీనివాసమంగాపురంతో సహా 13 దేవాలయాలు"],"sed":["ప్రత్యేక ప్రవేశ దర్శనం","తిరుమల · ఒకే టికెట్ · అదనపు లడ్డూ ₹50 (0–10)"],"spat":["పద్మావతి అమ్మవారి దర్శనం","తిరుచానూరు · గేట్ నం. 3 · లడ్డూ ₹25 · చిరునామా ఐచ్ఛికం"],"apd":["అంగప్రదక్షిణం","ప్రత్యేక ఆధార్ · అక్షరాల పేరు మాత్రమే · '+' లేని ఇమెయిల్"],"rooms":["వసతి గదులు","తిరుమల లింక్ మాత్రమే (2) · తిరుపతి / తలకోన / ఒంటిమిట్ట స్వతంత్రం"],"srivari":["శ్రీవారి సేవ","7 రోజుల స్వచ్ఛంద సేవ · నవనీత: మహిళలకు మాత్రమే, 35–50 ఏళ్లు"]},"arjitha":{"title":"ఆర్జిత సేవ — 13 దేవాలయాలు","sub":"మొత్తం 13 TTD ఆర్జిత సేవా దేవాలయాల రుసుములు, భక్తుల సంఖ్య (1 లేదా 2), రిపోర్టింగ్ సమయాలు చూడండి.","pills":["అత్యంత ప్రజాదరణ","13 దేవాలయాలు","10:00 AM విడుదల"],"stats":[["దేవాలయాలు","13","తిరుమల + 12 ఉపాలయాలు"],["పరిమితి","1 లేదా 2","సేవ ప్రకారం"],["గుర్తింపు","ఆధార్","12 అంకెలు"],["విడుదల","10:00 AM","IST"]],"selectOrn":"దేవాలయం ఎంచుకోండి","sevaCount":"సేవ(లు)","headers":["సేవ పేరు","ట్యాగ్","రుసుము","భక్తులు","సమయం"]},"sed":{"title":"ప్రత్యేక ప్రవేశ దర్శనం (₹300)","sub":"ఒకే టికెట్ కింద గరిష్టంగా ఆరుగురు భక్తులకు శ్రీవారి దర్శనం.","pills":["₹300 / భక్తుడు","గరిష్టం 6"],"stats":[["పరిమితి","1–6","ఒకే టికెట్"],["టికెట్ రుసుము","₹300","ప్రతి భక్తుడు"],["అదనపు లడ్డూలు","0–10","₹50 చొప్పున"],["విడుదల","10:00 AM","IST"]],"rules":["ఒకే టికెట్ కింద 1 నుండి 6 మంది భక్తులను బుక్ చేయవచ్చు.","ఉదయం, మధ్యాహ్నం, సాయంత్రం గంటవారీ స్లాట్లు విడుదలవుతాయి.","ఆధార్ మాత్రమే; సరైన ఇమెయిల్, 6 అంకెల పిన్‌కోడ్, నగరం & రాష్ట్రం అవసరం."],"checklist":["6 మంది వరకు: పేరు, వయస్సు, లింగం & ఆధార్","సాధారణ ఇమెయిల్, నగరం, రాష్ట్రం & పిన్‌కోడ్","ఐచ్ఛిక అదనపు లడ్డూలు & హుండీ మొత్తం","పేమెంట్ QR కోసం WhatsApp నంబర్"]},"spat":{"title":"పద్మావతి అమ్మవారి ఆలయం (SPAT)","sub":"తిరుచానూరులో ప్రత్యేక ప్రవేశ దర్శనం — సులభ చిరునామా నియమాలతో.","pills":["₹200 / భక్తుడు","1–6 భక్తులు","గేట్ నం. 3"],"stats":[["పరిమితి","1–6","ప్రతి బుకింగ్"],["టికెట్ రుసుము","₹200","ప్రతి భక్తుడు"],["అదనపు లడ్డూ","₹25","ప్రతి లడ్డూ"],["రిపోర్టింగ్","గేట్ నం. 3","తిరుచానూరు"]],"rules":["ఒక్కో టికెట్‌కు 1 నుండి 6 మంది భక్తులు.","ఆధార్ మాత్రమే (12 అంకెల సరైన సంఖ్య).","SPAT కోసం ఇమెయిల్, పిన్‌కోడ్, నగరం & రాష్ట్రం తప్పనిసరి కాదు."],"checklist":["భక్తుల పేర్లు, వయస్సులు & లింగాలు","ప్రతి భక్తుడికి 12 అంకెల ఆధార్","కోరుకున్న తేదీ & స్లాట్ (07:00–22:00)","WhatsApp సంప్రదింపు నంబర్"]},"apd":{"title":"సాధారణ అంగప్రదక్షిణం","sub":"తెల్లవారుజామున ఉచిత సేవ — కఠిన వయస్సు, పేరు, ఇమెయిల్ & ఆధార్ నియమాలు.","pills":["ఉచితం","వయస్సు 12+"],"stats":[["పరిమితి","1–2","కఠిన గరిష్టం"],["కనీస వయస్సు","12+","12 లోపు కాదు"],["స్లాట్","01:00 AM","తెల్లవారుజామున"],["రుసుము","₹0","ఉచిత సేవ"]],"rules":["ఖచ్చితంగా 1–2 మంది భక్తులు, వయస్సు 12 లేదా అంతకంటే ఎక్కువ.","ప్రతి భక్తుడికి ప్రత్యేక 12 అంకెల ఆధార్ (డూప్లికేట్ వద్దు).","పేరు: 2–81 అక్షరాలు & స్పేస్ మాత్రమే (చుక్కలు/అంకెలు వద్దు).","'+' లేని సాధారణ ఇమెయిల్ (.com/.in/.org)."],"checklist":["ఆధార్ ప్రకారం అక్షరాల పేర్లు మాత్రమే","సాధారణ ఇమెయిల్ (name@gmail.com)","1–9 తో మొదలయ్యే 6 అంకెల పిన్‌కోడ్","నగరం & రాష్ట్రం (అక్షరాలు మాత్రమే)"],"calloutTitle":"తరచుగా తిరస్కరణకు కారణం:","calloutText":"ఇమెయిల్‌లో '+', పేరులో చుక్క ('.') లేదా అంకెలు, లేదా 12 ఏళ్ల లోపు వయస్సు."},"rooms":{"title":"సప్తగిరి వసతి గదులు","sub":"తిరుమల కొండపై గదికి ఖచ్చిత దర్శన టికెట్ అవసరం. తిరుపతి, తలకోన, ఒంటిమిట్ట స్వతంత్రంగా బుక్ చేసుకోవచ్చు.","pills":["3:00 PM విడుదల","17 గదుల రకాలు"],"tmTitle":"తిరుమల · లింక్ మాత్రమే","tmRules":["నిర్ధారిత దర్శన టికెట్ ID అవసరం (SED, Arjitha, PLD, APD, Virtual Seva, EDIP).","ఆ టికెట్ నుండి ఖచ్చితంగా 2 భక్తులు మాత్రమే.","TTD 30 రోజుల ఆధార్ విరామం నియమం వర్తిస్తుంది."],"otherTitle":"తిరుపతి · తలకోన · ఒంటిమిట్ట","otherRules":["దర్శన టికెట్ లేకుండా 2–4 భక్తులకు (వయస్సు 12+) స్వతంత్ర బుకింగ్.","తిరుపతిలో లింక్ బుకింగ్ (2 భక్తులు) కూడా అందుబాటులో ఉంది.","తలకోన చెక్-ఇన్ సమయాలు: 05:00–11:59 మరియు 12:00–19:59."],"ornament":"ధరలు & డిపాజిట్ పట్టిక","allSites":"అన్ని ప్రదేశాలు (17)","headers":["కోడ్","ప్రదేశం","అద్దె","GST","డిపాజిట్","గది వివరం"],"footnote":"సూచన ధరలు — బుకింగ్ సమయానికి ప్రస్తుత TTD ధరలు & లభ్యత వర్తిస్తాయి."},"srivari":{"title":"శ్రీవారి సేవ (స్వచ్ఛంద సేవ)","sub":"తిరుమల లేదా తిరుపతిలో వ్యక్తిగతంగా (1) లేదా గ్రూప్‌గా (10–15) ఏడు రోజుల సేవ.","pills":["ఉచితం","7 రోజులు"],"stats":[["వ్యక్తిగతం","1","ఒక్కరి ప్రొఫైల్"],["గ్రూప్","10–15","కనిష్టం 10 · గరిష్టం 15"],["శ్రీవారి వయస్సు","18–60","మహిళ/పురుష"],["నవనీత వయస్సు","35–50","మహిళలకు మాత్రమే"]],"headers":["రకం","ప్రదేశం","లింగం","వయస్సు","రోజులు","సమయం"],"rows":[["శ్రీవారి సేవ (స్త్రీ & పురుష)","తిరుమల / తిరుపతి","ఇద్దరూ","18–60","7","12:00 PM"],["శ్రీవారి సేవ (పురుషులు మాత్రమే)","తిరుమల / తిరుపతి","పురుషులు","18–60","7","12:00 PM"],["నవనీత సేవ","తిరుమల","మహిళలు","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"కావలసిన వివరాలు & నియమాలు","sub":"క్రింది ఫార్మాట్‌లో వివరాలను ఒకసారి పంపండి. అధికారిక TTD పేమెంట్ QR మీరు ఇచ్చిన అదే WhatsApp నంబర్‌కు వస్తుంది.","pills":["అదే WhatsApp = పేమెంట్ QR","మొదటి ప్రయత్నంలోనే పాస్"],"stats":[["సంప్రదింపు","1 నంబర్","పేమెంట్ QR వస్తుంది"],["ఆధార్","12 అంకెలు","ప్రత్యేకం"],["పిన్‌కోడ్","6 అంకెలు","1–9 ప్రారంభం"],["లడ్డూలు","0–10","₹50 SED / ₹25 SPAT"]],"rules":["సంప్రదింపు వ్యక్తి & WhatsApp నంబర్: ఆక్టివ్‌గా ఉండే 10 అంకెల WhatsApp నంబర్ ఇవ్వండి — అధికారిక TTD పేమెంట్ QR అదే నంబర్‌కు వస్తుంది.","బుకింగ్ ఎంపిక: సేవ / దేవాలయం (లేదా గది ప్రదేశం; తిరుమల గదికి దర్శన టికెట్ ID) మరియు తేదీ & స్లాట్.","చిరునామా & ఇమెయిల్ (SPAT కు ఐచ్ఛికం): '+' లేని ఇమెయిల్; నగరం, రాష్ట్రం & 6 అంకెల పిన్‌కోడ్.","భక్తుల పేర్లు (APD & గదులు): ఆధార్ ప్రకారం అక్షరాలు & స్పేస్ మాత్రమే."],"checklist":["1. సంప్రదింపు వ్యక్తి పేరు + ఆక్టివ్ 10 అంకెల WhatsApp నంబర్","2. సేవ / దేవాలయం + తేదీ & స్లాట్","3. ఇమెయిల్ + నగరం, రాష్ట్రం & 6 అంకెల పిన్‌కోడ్ (SPAT కు ఐచ్ఛికం)","4. ప్రతి భక్తునికి: పూర్తి పేరు, వయస్సు, లింగం & 12 అంకెల ఆధార్","5. ఐచ్ఛికం: అదనపు లడ్డూలు (₹50 SED / ₹25 SPAT) & హుండీ మొత్తం"],"calloutTitle":"పేమెంట్ నంబర్ నియమం:","calloutText":"విడుదల సమయంలో (10:00 AM / 3:00 PM IST) తెరిచి ఉండే WhatsApp నంబర్‌నే ఇవ్వండి — అధికారిక TTD పేమెంట్ QR అదే నంబర్‌కు వస్తుంది, ముందస్తు డబ్బు అడగము."},"checker":{"title":"అర్హత చెకర్ & మెసేజ్ బిల్డర్","sub":"భక్తుల సంఖ్య, చిన్న వయస్సు & లడ్డూలను వెంటనే తనిఖీ చేసి WhatsApp మెసేజ్ కాపీ చేయండి. ఇక్కడ ఆధార్ సేకరించము.","pills":["లైవ్ చెక్","ఫోన్‌లోనే సురక్షితం"],"fields":["సేవ","భక్తులు","కనిష్ట వయస్సు","అదనపు లడ్డూలు (₹50)"],"options":[["sed","SED ₹300 దర్శనం (1–6)"],["spat","SPAT పద్మావతి (1–6)"],["kalyan","ఆర్జిత — కల్యాణోత్సవం (2)"],["supra","ఆర్జిత — సుప్రభాతం / అర్చన (1)"],["apd","అంగప్రదక్షిణం APD (1–2, 12+)"],["room_tm","గది — తిరుమల లింక్ (2)"],["room_free","గది — తిరుపతి / తలకోన / ఒంటిమిట్ట (2–4, 12+)"],["srivari_grp","శ్రీవారి సేవ — గ్రూప్ (10–15, 18–60)"],["navaneeta","నవనీత సేవ — మహిళలు (35–50)"]],"eligible":"అర్హమైనది","review":"నియమాలు చూడండి","readyMsg":"మీ బుకింగ్ వివరాలు సిద్ధంగా ఉన్నాయి","issueSuffix":"అంశాలు సరిదిద్దాలి","templateOrn":"WhatsApp మెసేజ్ నమూనా","copyBtn":"WhatsApp రిక్వెస్ట్ కాపీ చేయండి","copiedBtn":"కాపీ చేయబడింది","summaryFmt":"భక్తులు: {c} · కనిష్ట వయస్సు: {a}","ladduFmt":" · అదనపు లడ్డూలు: {l} (+₹{p})","errs":{"sedCount":"1 నుండి 6 మంది భక్తులు ఉండాలి.","ageRange":"వయస్సు 1 నుండి 120 మధ్య ఉండాలి.","kalyan":"కల్యాణోత్సవానికి ఖచ్చితంగా 2 భక్తులు (జంట) అవసరం.","supra":"సుప్రభాతం / అర్చన / తోమాలకు 1 భక్తుడు మాత్రమే.","apdCount":"APD కి 1–2 భక్తులు మాత్రమే.","apdAge":"APD కి కనీస వయస్సు 12+ అవసరం.","roomTm":"తిరుమల గదికి నిర్ధారిత టికెట్ నుండి 2 భక్తులు అవసరం.","roomFreeCount":"స్వతంత్ర గదికి 2 నుండి 4 భక్తులు అవసరం.","roomFreeAge":"స్వతంత్ర గదికి వయస్సు 12+ అవసరం.","srivariCount":"శ్రీవారి గ్రూప్ సేవకు 10 నుండి 15 సేవకులు అవసరం.","srivariAge":"వయస్సు 18 నుండి 60 మధ్య ఉండాలి.","navCount":"1 (వ్యక్తిగతం) లేదా 10–15 (గ్రూప్) ఎంచుకోండి.","navAge":"నవనీత సేవకు మహిళల వయస్సు 35–50 ఉండాలి."}},"payment":{"pillSame":"అదే WhatsApp నంబర్","stats":[["01","ముందస్తు లేదు","₹0 ముందస్తు"],["02","అదే నంబర్","మీ WA కే QR"],["03","నేరుగా చెల్లింపు","అధికారిక TTD పేజీ"],["04","నిర్ధారణ","రసీదు భద్రం"]],"checklist":["10:00 AM / 3:00 PM IST వద్ద అదే WhatsApp నంబర్‌ను తెరిచి ఉంచండి","UPI చేసే ముందు అధికారిక TTD పేరు & సరైన మొత్తాన్ని నిర్ధారించండి","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം భాషలలో సహాయం"],"calloutTitle":"ముందస్తు లేదు హామీ:","calloutText":"ఎవరికీ ముందస్తు డిపాజిట్ చెల్లించవద్దు. టికెట్ వచ్చిన తర్వాత మీ అదే WhatsApp నంబర్‌కు వచ్చే అధికారిక TTD పేమెంట్ పేజీ/QR ద్వారానే చెల్లించండి.","faqTitle":"తరచుగా అడిగే ప్రశ్నలు","faqs":[["ముందస్తు బుకింగ్ డబ్బు చెల్లించాలా?","లేదు — ₹0 ముందస్తు. స్లాట్/టికెట్ వచ్చిన తర్వాతే నేరుగా అధికారిక TTD పేమెంట్ పేజీ / QR లో చెల్లించండి."],["పేమెంట్ QR ఏ WhatsApp నంబర్‌కు వస్తుంది?","మీరు వివరాలతో ఇచ్చిన అదే 10 అంకెల WhatsApp నంబర్‌కు వస్తుంది. 10:00 AM / 3:00 PM IST సమయాల్లో నోటిఫికేషన్స్ ఆన్ ఉంచండి."],["UPI 'Pending' చూపితే ఏం చేయాలి?","రెండోసారి చెల్లించవద్దు. వెంటనే WhatsApp లో తెలియజేయండి."],["దర్శన టికెట్ లేకుండా తిరుమల గది బుక్ చేయవచ్చా?","లేదు — తిరుమల గదికి నిర్ధారిత దర్శన టికెట్ ID మరియు 2 భక్తులు తప్పనిసరి. స్వతంత్ర గదుల కోసం (2–4, వయస్సు 12+) తిరుపతి, తలకోన లేదా ఒంటిమిట్ట ఎంచుకోండి."],["ఏ భాషల్లో సహాయం లభిస్తుంది?","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी మరియు മലയാളം భాషలలో పూర్తి మార్గదర్శనం అందుబాటులో ఉంది."]]}},"hi":{"brandTitle":"तिरुमला ग्रंथ","mantra":"ॐ नमो वेंकटेशाय","searchPh":"पृष्ठ, 12+, तलाकोना खोजें…","done":"पूर्ण","folios":"पृष्ठ","doors":"द्वार","close":"बंद करें","clear":"साफ़ करें","themeSanctum":"गर्भगृह","themeIvory":"उजला","bannerOpen":"बुकिंग शुरू","bannerText":"अर्जित सेवा (मार्च) और SED ₹300 बुकिंग के लिए उपलब्ध हैं","bannerArjitha":"अर्जित सेवा →","bannerSed":"SED ₹300 →","conciergeKicker":"सेवा उपकरण","conciergeTitle":"पात्रता जांचें","conciergeBtn":"चेकर खोलें","conciergeNote":"आपके फ़ोन पर निजी रूप से चलता है। कोई आधार संग्रहित नहीं।","footerTitle":"श्री श्रीनिवास सहायम · कोई अग्रिम राशि नहीं","footerDesc":"कोई अग्रिम बुकिंग राशि नहीं मांगी जाती — आपके दिए उसी WhatsApp नंबर पर प्राप्त आधिकारिक TTD QR से सीधे भुगतान करें। स्वतंत्र यात्री मार्गदर्शिका; वर्तमान TTD नियम व शुल्क लागू हैं।","folioWord":"पृष्ठ","ofWord":"/","matchSuffix":"मिलते पृष्ठ:","swipeTable":"तालिका स्वाइप करें →","heroEyebrow":"श्री श्रीनिवास · धरोहर संस्करण","scheduleTitle":"दैनिक TTD स्लॉट समय (IST)","scheduleItems":[["01:00 AM","APD स्लॉट"],["10:00 AM","अर्जित सेवा"],["10:00 AM","SED ₹300"],["03:00 PM","कमरे"],["प्रति घंटा","SPAT स्लॉट"]],"overviewQuote":"“वेंकटाद्रि समं स्थानं ब्रह्मांडे नास्ति किंचन” — पूरी जानकारी के लिए कोई भी सेवा चुनें।","kpisOverview":[["SED & SPAT","1–6","एक टिकट"],["सेवा & APD","1–2","युगल या एकल"],["कमरे","2–4","2 लिंक · 2–4 स्वतंत्र"],["श्रीवारी सेवा","1 / 10–15","स्वयंसेवा"]],"metaLabels":["संख्या","आयु","समय"],"badgeMostPopular":"सर्वाधिक लोकप्रिय","badgePopular":"लोकप्रिय","feeFree":"निःशुल्क","rulesHeading":"पात्रता और सीमाएं","checklistHeading":"तैयारी सूची","chapterTitles":{"overview":"मुख्य परिचय","arjitha":"अर्जित सेवा","sed":"SED ₹300 दर्शन","spat":"SPAT · पद्मावती","apd":"अंगप्रदक्षिणम","rooms":"सप्तगिरी कमरे","srivari":"श्रीवारी सेवा","checklist":"आवश्यक विवरण","checker":"पात्रता चेकर","payment":"QR भुगतान & FAQ"},"services":{"arjitha":["अर्जित सेवा","तिरुमला, तिरुचनूर, श्रीनिवासमंगापुरम सहित 13 मंदिर"],"sed":["विशेष प्रवेश दर्शन","तिरुमला · एक टिकट · अतिरिक्त लड्डू ₹50 (0–10)"],"spat":["पद्मावती अम्मावरी दर्शन","तिरुचनूर · गेट नं. 3 · लड्डू ₹25 · पता वैकल्पिक"],"apd":["अंगप्रदक्षिणम","अद्वितीय आधार · केवल अक्षरों का नाम · '+' बिना ईमेल"],"rooms":["आवास / कमरे","तिरुमला लिंक मात्र (2) · तिरुपति / तलाकोना / वोंटिमिट्टा स्वतंत्र"],"srivari":["श्रीवारी सेवा","7 दिन की स्वयंसेवा · नवनीता: केवल महिलाएं, आयु 35–50"]},"arjitha":{"title":"अर्जित सेवा — 13 मंदिर","sub":"सभी 13 TTD अर्जित सेवा मंदिरों के शुल्क, यात्री संख्या (1 या 2) और रिपोर्टिंग समय देखें।","pills":["सर्वाधिक लोकप्रिय","13 मंदिर","10:00 AM रिलीज़"],"stats":[["मंदिर","13","तिरुमला + 12 उप-मंदिर"],["सीमा","1 या 2","सेवा अनुसार"],["पहचान","आधार","12 अंक"],["रिलीज़","10:00 AM","IST"]],"selectOrn":"मंदिर चुनें","sevaCount":"सेवा(एं)","headers":["सेवा नाम","टैग","शुल्क","यात्री","समय"]},"sed":{"title":"विशेष प्रवेश दर्शन (₹300)","sub":"एक ही टिकट पर अधिकतम छह यात्रियों के लिए श्रीवारी दर्शन।","pills":["₹300 / यात्री","अधिकतम 6"],"stats":[["सीमा","1–6","एक टिकट"],["टिकट शुल्क","₹300","प्रति यात्री"],["अतिरिक्त लड्डू","0–10","₹50 प्रति"],["रिलीज़","10:00 AM","IST"]],"rules":["एक टिकट में 1 से 6 यात्री बुक कर सकते हैं।","सुबह, दोपहर और शाम प्रति घंटे स्लॉट खुलते हैं।","केवल आधार; मान्य ईमेल, 6 अंक पिनकोड, शहर व राज्य आवश्यक।"],"checklist":["6 यात्रियों तक: नाम, आयु, लिंग व आधार","सामान्य ईमेल, शहर, राज्य व पिनकोड","वैकल्पिक अतिरिक्त लड्डू व हुंडी राशि","पेमेंट QR हेतु WhatsApp नंबर"]},"spat":{"title":"पद्मावती अम्मावरी मंदिर (SPAT)","sub":"तिरुचनूर में सरल पता नियमों के साथ विशेष प्रवेश दर्शन।","pills":["₹200 / यात्री","1–6 यात्री","गेट नं. 3"],"stats":[["सीमा","1–6","प्रति बुकिंग"],["टिकट शुल्क","₹200","प्रति यात्री"],["अतिरिक्त लड्डू","₹25","प्रति लड्डू"],["रिपोर्टिंग","गेट नं. 3","तिरुचनूर"]],"rules":["प्रति टिकट 1 से 6 यात्रियों की अनुमति।","केवल 12 अंकों का मान्य आधार।","SPAT के लिए ईमेल, पिनकोड, शहर व राज्य अनिवार्य नहीं।"],"checklist":["यात्रियों के नाम, आयु व लिंग","प्रति यात्री 12 अंक आधार","पसंदीदा तिथि व समय (07:00–22:00)","WhatsApp संपर्क नंबर"]},"apd":{"title":"सामान्य अंगप्रदक्षिणम","sub":"प्रातःकालीन निःशुल्क सेवा — सख्त आयु, नाम, ईमेल और अद्वितीय आधार नियम।","pills":["निःशुल्क","आयु 12+"],"stats":[["सीमा","1–2","सख्त अधिकतम"],["न्यूनतम आयु","12+","12 से कम नहीं"],["स्लॉट","01:00 AM","प्रातः"],["शुल्क","₹0","निःशुल्क"]],"rules":["केवल 1–2 यात्री, आयु 12 या अधिक।","प्रत्येक यात्री का अलग 12 अंक आधार अनिवार्य।","नाम: केवल 2–81 अक्षर व स्पेस (बिंदु या अंक नहीं)।","'+' बिना सामान्य ईमेल (.com/.in/.org)।"],"checklist":["आधार अनुसार केवल अक्षरों में नाम","सामान्य ईमेल (name@gmail.com)","1–9 से शुरू होने वाला 6 अंक पिनकोड","शहर व राज्य (केवल अक्षर)"],"calloutTitle":"अस्वीकृति के सामान्य कारण:","calloutText":"ईमेल में '+', नाम में बिंदु ('.') या अंक, या 12 वर्ष से कम आयु।"},"rooms":{"title":"सप्तगिरी आवास","sub":"तिरुमला पहाड़ी हेतु पुष्ट दर्शन टिकट अनिवार्य। तिरुपति, तलाकोना व वोंटिमिट्टा स्वतंत्र बुकिंग हेतु उपलब्ध।","pills":["3:00 PM रिलीज़","17 कमरा प्रकार"],"tmTitle":"तिरुमला · केवल लिंक","tmRules":["पुष्ट दर्शन टिकट ID अनिवार्य (SED, Arjitha, PLD, APD, Virtual Seva, EDIP)।","उस टिकट से केवल 2 यात्री।","TTD का 30 दिन का आधार कूलडाउन लागू।"],"otherTitle":"तिरुपति · तलाकोना · वोंटिमिट्टा","otherRules":["दर्शन टिकट बिना 2–4 यात्री (आयु 12+) स्वतंत्र बुकिंग।","तिरुपति में लिंक बुकिंग (2 यात्री) भी उपलब्ध।","तलाकोना चेक-इन: 05:00–11:59 और 12:00–19:59।"],"ornament":"शुल्क व जमा तालिका","allSites":"सभी स्थान (17)","headers":["कोड","स्थान","किराया","GST","जमा","कमरा विवरण"],"footnote":"संदर्भ शुल्क — बुकिंग समय के वास्तविक TTD शुल्क व उपलब्धता लागू।"},"srivari":{"title":"श्रीवारी सेवा (स्वयंसेवा)","sub":"तिरुमला या तिरुपति में एकल (1) या समूह (10–15) में सात दिन की सेवा।","pills":["निःशुल्क","7 दिन"],"stats":[["एकल","1","स्वयं प्रोफ़ाइल"],["समूह","10–15","न्यूनतम 10 · अधिकतम 15"],["श्रीवारी आयु","18–60","महिला/पुरुष"],["नवनीता आयु","35–50","केवल महिलाएं"]],"headers":["प्रकार","स्थान","लिंग","आयु","दिन","समय"],"rows":[["श्रीवारी सेवा (महिला व पुरुष)","तिरुमला / तिरुपति","दोनों","18–60","7","12:00 PM"],["श्रीवारी सेवा (केवल पुरुष)","तिरुमला / तिरुपति","पुरुष","18–60","7","12:00 PM"],["नवनीता सेवा","तिरुमला","महिलाएं","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"आवश्यक विवरण व नियम","sub":"नीचे दिए प्रारूप में एक बार विवरण भेजें। आधिकारिक TTD पेमेंट QR आपके उसी WhatsApp नंबर पर भेजा जाएगा।","pills":["वही WhatsApp = पेमेंट QR","पहली बार में पास"],"stats":[["संपर्क","1 नंबर","पेमेंट QR आएगा"],["आधार","12 अंक","प्रत्येक अलग"],["पिनकोड","6 अंक","1–9 से शुरू"],["लड्डू","0–10","₹50 SED / ₹25 SPAT"]],"rules":["संपर्क व्यक्ति व WhatsApp नंबर: सक्रिय 10 अंकों का WhatsApp नंबर दें — आधिकारिक TTD पेमेंट QR इसी नंबर पर आएगा।","बुकिंग विकल्प: सेवा / मंदिर (या कमरा; तिरुमला हेतु दर्शन टिकट ID) व तिथि एवं स्लॉट।","पता व ईमेल (SPAT हेतु वैकल्पिक): '+' बिना ईमेल; शहर, राज्य व 6 अंक पिनकोड।","यात्री नाम (APD व कमरे): आधार अनुसार केवल अक्षर व स्पेस।"],"checklist":["1. संपर्क व्यक्ति का नाम + सक्रिय 10 अंक WhatsApp नंबर","2. सेवा / मंदिर + पसंदीदा तिथि व स्लॉट","3. ईमेल + शहर, राज्य व 6 अंक पिनकोड (SPAT हेतु वैकल्पिक)","4. प्रत्येक यात्री हेतु: नाम, आयु, लिंग व 12 अंक आधार","5. वैकल्पिक: अतिरिक्त लड्डू (₹50 SED / ₹25 SPAT) व हुंडी राशि"],"calloutTitle":"भुगतान नंबर नियम:","calloutText":"रिलीज़ समय (10:00 AM / 3:00 PM IST) पर वही WhatsApp नंबर खुला रखें — आधिकारिक TTD पेमेंट QR उसी नंबर पर आएगा, कोई अग्रिम नहीं।"},"checker":{"title":"पात्रता चेकर व संदेश निर्माता","sub":"यात्री संख्या, न्यूनतम आयु व लड्डू तुरंत जांचें और WhatsApp अनुरोध कॉपी करें। यहां कोई आधार संग्रहित नहीं।","pills":["लाइव जांच","फ़ोन पर निजी"],"fields":["सेवा","यात्री","न्यूनतम आयु","अतिरिक्त लड्डू (₹50)"],"options":[["sed","SED ₹300 दर्शन (1–6)"],["spat","SPAT पद्मावती (1–6)"],["kalyan","अर्जित — कल्याणोत्सवम (2)"],["supra","अर्जित — सुप्रभातम / अर्चना (1)"],["apd","अंगप्रदक्षिणम APD (1–2, 12+)"],["room_tm","कमरा — तिरुमला लिंक (2)"],["room_free","कमरा — तिरुपति / तलाकोना / वोंटिमिट्टा (2–4, 12+)"],["srivari_grp","श्रीवारी सेवा — समूह (10–15, 18–60)"],["navaneeta","नवनीता सेवा — महिलाएं (35–50)"]],"eligible":"पात्र","review":"नियम जांचें","readyMsg":"आपका बुकिंग विवरण तैयार है","issueSuffix":"नियम ठीक करने होंगे","templateOrn":"WhatsApp टेम्पलेट","copyBtn":"WhatsApp अनुरोध कॉपी करें","copiedBtn":"कॉपी हो गया","summaryFmt":"यात्री: {c} · न्यूनतम आयु: {a}","ladduFmt":" · अतिरिक्त लड्डू: {l} (+₹{p})","errs":{"sedCount":"1 से 6 यात्री होने चाहिए।","ageRange":"आयु 1 से 120 के बीच होनी चाहिए।","kalyan":"कल्याणोत्सवम हेतु ठीक 2 यात्री (युगल) आवश्यक।","supra":"सुप्रभातम / अर्चना / तोमाला हेतु केवल 1 यात्री।","apdCount":"APD हेतु केवल 1–2 यात्री।","apdAge":"APD हेतु न्यूनतम आयु 12+ आवश्यक।","roomTm":"तिरुमला कमरे हेतु पुष्ट टिकट से ठीक 2 यात्री आवश्यक।","roomFreeCount":"स्वतंत्र कमरे हेतु 2 से 4 यात्री आवश्यक।","roomFreeAge":"स्वतंत्र कमरे हेतु आयु 12+ आवश्यक।","srivariCount":"श्रीवारी समूह सेवा हेतु 10 से 15 सेवक आवश्यक।","srivariAge":"आयु 18 से 60 के बीच होनी चाहिए।","navCount":"1 (एकल) या 10–15 (समूह) चुनें।","navAge":"नवनीता सेवा हेतु महिला आयु 35 से 50 होनी चाहिए।"}},"payment":{"pillSame":"वही WhatsApp नंबर","stats":[["01","कोई अग्रिम नहीं","₹0 पहले"],["02","वही नंबर","आपके WA पर QR"],["03","सीधे भुगतान","आधिकारिक TTD पेज"],["04","पुष्टि","रसीद सुरक्षित"]],"checklist":["10:00 AM / 3:00 PM IST पर अपना वही WhatsApp नंबर खुला रखें","UPI से पहले आधिकारिक TTD नाम व सटीक राशि जांचें","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം में सहायता"],"calloutTitle":"कोई अग्रिम नहीं गारंटी:","calloutText":"किसी को अग्रिम पैसे न दें। टिकट बनने के बाद आपके उसी WhatsApp नंबर पर प्राप्त आधिकारिक TTD पेज/QR से ही भुगतान करें।","faqTitle":"अक्सर पूछे जाने वाले प्रश्न","faqs":[["क्या कोई अग्रिम बुकिंग राशि देनी होगी?","नहीं — ₹0 अग्रिम। टिकट बनने के बाद सीधे आधिकारिक TTD भुगतान पेज / QR से भुगतान करें।"],["पेमेंट QR किस WhatsApp नंबर पर आएगा?","आपके द्वारा दिए गए उसी 10 अंकों के WhatsApp नंबर पर। 10:00 AM / 3:00 PM IST पर नोटिफिकेशन चालू रखें।"],["यदि UPI में 'Pending' दिखे तो क्या करें?","दोबारा भुगतान न करें। तुरंत WhatsApp पर बताएं।"],["क्या दर्शन टिकट बिना तिरुमला कमरा मिल सकता है?","नहीं — तिरुमला कमरे हेतु पुष्ट दर्शन टिकट ID व 2 यात्री अनिवार्य हैं। स्वतंत्र कमरों (2–4, आयु 12+) हेतु तिरुपति, तलाकोना या वोंटिमिट्टा चुनें।"],["कौन-सी भाषाओं में सहायता उपलब्ध है?","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी और മലയാളം में पूर्ण मार्गदर्शन उपलब्ध है।"]]}},"mr":{"brandTitle":"तिरुमला ग्रंथ","mantra":"ॐ नमो वेंकटेशाय","searchPh":"पान, 12+, तलाकोना शोधा…","done":"झाले","folios":"पाने","doors":"द्वार","close":"बंद करा","clear":"साफ करा","themeSanctum":"गर्भगृह","themeIvory":"उजेड","bannerOpen":"बुकिंग सुरू","bannerText":"अर्जित सेवा (मार्च) आणि SED ₹300 बुकिंगसाठी उपलब्ध आहेत","bannerArjitha":"अर्जित सेवा →","bannerSed":"SED ₹300 →","conciergeKicker":"सेवा साधन","conciergeTitle":"पात्रता तपासा","conciergeBtn":"चेकर उघडा","conciergeNote":"तुमच्या फोनवर खाजगीरित्या चालते. आधार गोळा केला जात नाही.","footerTitle":"श्री श्रीनिवास सहायम · आगाऊ रक्कम नाही","footerDesc":"बुकिंगसाठी कोणतीही आगाऊ रक्कम मागितली जात नाही — तुम्ही दिलेल्या त्याच WhatsApp नंबरवर येणाऱ्या अधिकृत TTD QR द्वारे थेट पैसे भरा. स्वतंत्र भाविक मार्गदर्शक; चालू TTD नियम लागू.","folioWord":"पान","ofWord":"/","matchSuffix":"जुळणारी पाने:","swipeTable":"तक्ता सरकवा →","heroEyebrow":"श्री श्रीनिवास · वारसा आवृत्ती","scheduleTitle":"दैनंदिन TTD वेळपत्रक (IST)","scheduleItems":[["01:00 AM","APD स्लॉट"],["10:00 AM","अर्जित सेवा"],["10:00 AM","SED ₹300"],["03:00 PM","खोल्या"],["दर तासाला","SPAT स्लॉट"]],"overviewQuote":"“वेंकटाद्रि समं स्थानं ब्रह्मांडे नास्ति किंचन” — संपूर्ण माहितीसाठी कोणतीही सेवा निवडा.","kpisOverview":[["SED & SPAT","1–6","एकच तिकीट"],["सेवा & APD","1–2","जोडपे / एकटे"],["खोल्या","2–4","2 लिंक · 2–4 स्वतंत्र"],["श्रीवारी सेवा","1 / 10–15","स्वयंसेवा"]],"metaLabels":["मर्यादा","वय","वेळ"],"badgeMostPopular":"सर्वाधिक लोकप्रिय","badgePopular":"लोकप्रिय","feeFree":"मोफत","rulesHeading":"पात्रता आणि मर्यादा","checklistHeading":"तयारी यादी","chapterTitles":{"overview":"मुख्य परिचय","arjitha":"अर्जित सेवा","sed":"SED ₹300 दर्शन","spat":"SPAT · पद्मावती","apd":"अंगप्रदक्षिणम","rooms":"सप्तगिरी खोल्या","srivari":"श्रीवारी सेवा","checklist":"आवश्यक माहिती","checker":"पात्रता चेकर","payment":"QR पेमेंट & FAQ"},"services":{"arjitha":["अर्जित सेवा","तिरुमला, तिरुचनूर, श्रीनिवासमंगापुरमसह 13 मंदिरे"],"sed":["विशेष प्रवेश दर्शन","तिरुमला · एक तिकीट · अतिरिक्त लाडू ₹50 (0–10)"],"spat":["पद्मावती अम्मावरी दर्शन","तिरुचनूर · गेट क्र. 3 · लाडू ₹25 · पत्ता ऐच्छिक"],"apd":["अंगप्रदक्षिणम","वेगळे आधार · फक्त अक्षरांचे नाव · '+' नसलेला ईमेल"],"rooms":["निवास व्यवस्था","तिरुमला फक्त लिंक (2) · तिरुपती / तलाकोना / वोंटिमिट्टा स्वतंत्र"],"srivari":["श्रीवारी सेवा","7 दिवसांची स्वयंसेवा · नवनीता: फक्त महिला, वय 35–50"]},"arjitha":{"title":"अर्जित सेवा — 13 मंदिरे","sub":"सर्व 13 TTD अर्जित सेवा मंदिरांचे शुल्क, भाविक संख्या (1 किंवा 2) आणि रिपोर्टिंग वेळा पहा.","pills":["सर्वाधिक लोकप्रिय","13 मंदिरे","10:00 AM वेळ"],"stats":[["मंदिरे","13","तिरुमला + 12 उपमंदिरे"],["मर्यादा","1 किंवा 2","सेवेनुसार"],["ओळख","आधार","12 अंक"],["वेळ","10:00 AM","IST"]],"selectOrn":"मंदिर निवडा","sevaCount":"सेवा","headers":["सेवेचे नाव","टॅग","शुल्क","भाविक","वेळ"]},"sed":{"title":"विशेष प्रवेश दर्शन (₹300)","sub":"एकाच तिकिटावर कमाल सहा भाविकांसाठी श्रीवारी दर्शन.","pills":["₹300 / भाविक","कमाल 6"],"stats":[["मर्यादा","1–6","एक तिकीट"],["तिकीट शुल्क","₹300","प्रती भाविक"],["अतिरिक्त लाडू","0–10","₹50 प्रती"],["वेळ","10:00 AM","IST"]],"rules":["एका तिकिटात 1 ते 6 भाविक बुक करता येतात.","सकाळ, दुपार व संध्याकाळ तासानुसार स्लॉट सुटतात.","फक्त आधार; वैध ईमेल, 6 अंकी पिनकोड, शहर व राज्य आवश्यक."],"checklist":["6 भाविकांपर्यंत: नाव, वय, लिंग व आधार","सामान्य ईमेल, शहर, राज्य व पिनकोड","ऐच्छिक अतिरिक्त लाडू व हुंडी रक्कम","पेमेंट QR साठी WhatsApp नंबर"]},"spat":{"title":"पद्मावती अम्मावरी मंदिर (SPAT)","sub":"तिरुचनूर येथे सोप्या पत्ता नियमांसह विशेष प्रवेश दर्शन.","pills":["₹200 / भाविक","1–6 भाविक","गेट क्र. 3"],"stats":[["मर्यादा","1–6","प्रती बुकिंग"],["तिकीट शुल्क","₹200","प्रती भाविक"],["अतिरिक्त लाडू","₹25","प्रती लाडू"],["रिपोर्टिंग","गेट क्र. 3","तिरुचनूर"]],"rules":["प्रती तिकीट 1 ते 6 भाविकांना परवानगी.","फक्त 12 अंकी वैध आधार.","SPAT साठी ईमेल, पिनकोड, शहर व राज्य बंधनकारक नाही."],"checklist":["भाविकांची नावे, वय व लिंग","प्रती भाविक 12 अंकी आधार","पसंतीची तारीख व वेळ (07:00–22:00)","WhatsApp संपर्क नंबर"]},"apd":{"title":"सामान्य अंगप्रदक्षिणम","sub":"पहाटेची मोफत सेवा — कडक वय, नाव, ईमेल आणि वेगळ्या आधारचे नियम.","pills":["मोफत","वय 12+"],"stats":[["मर्यादा","1–2","कडक कमाल"],["किमान वय","12+","12 पेक्षा कमी नाही"],["स्लॉट","01:00 AM","पहाटे"],["शुल्क","₹0","मोफत"]],"rules":["फक्त 1–2 भाविक, वय 12 किंवा अधिक.","प्रत्येक भाविकाचा वेगळा 12 अंकी आधार आवश्यक.","नाव: फक्त 2–81 अक्षरे व स्पेस (टिपके/अंक नाहीत).","'+' नसलेला सामान्य ईमेल (.com/.in/.org)."],"checklist":["आधारप्रमाणे फक्त अक्षरांत नावे","सामान्य ईमेल (name@gmail.com)","1–9 ने सुरू होणारा 6 अंकी पिनकोड","शहर व राज्य (फक्त अक्षरे)"],"calloutTitle":"अस्वीकाराची सामान्य कारणे:","calloutText":"ईमेलमध्ये '+', नावात टिपके ('.') किंवा अंक, किंवा 12 वर्षांपेक्षा कमी वय."},"rooms":{"title":"सप्तगिरी निवास","sub":"तिरुमला डोंगरासाठी निश्चित दर्शन तिकीट आवश्यक. तिरुपती, तलाकोना व वोंटिमिट्टा स्वतंत्र बुकिंगसाठी उपलब्ध.","pills":["3:00 PM वेळ","17 खोली प्रकार"],"tmTitle":"तिरुमला · फक्त लिंक","tmRules":["निश्चित दर्शन तिकीट ID आवश्यक (SED, Arjitha, PLD, APD, Virtual Seva, EDIP).","त्या तिकिटावरून फक्त 2 भाविक.","TTD चा 30 दिवसांचा आधार नियम लागू."],"otherTitle":"तिरुपती · तलाकोना · वोंटिमिट्टा","otherRules":["दर्शन तिकिटाशिवाय 2–4 भाविक (वय 12+) स्वतंत्र बुकिंग.","तिरुपतीमध्ये लिंक बुकिंग (2 भाविक) देखील उपलब्ध.","तलाकोना चेक-इन: 05:00–11:59 आणि 12:00–19:59."],"ornament":"दर व अनामत तक्ता","allSites":"सर्व ठिकाणे (17)","headers":["कोड","ठिकाण","भाडे","GST","अनामत","खोली तपशील"],"footnote":"संदर्भ दर — बुकिंगच्या वेळचे प्रत्यक्ष TTD दर व उपलब्धता लागू."},"srivari":{"title":"श्रीवारी सेवा (स्वयंसेवा)","sub":"तिरुमला किंवा तिरुपतीमध्ये एकटे (1) किंवा गट (10–15) म्हणून सात दिवसांची सेवा.","pills":["मोफत","7 दिवस"],"stats":[["एकटे","1","स्वतःचे प्रोफाईल"],["गट","10–15","किमान 10 · कमाल 15"],["श्रीवारी वय","18–60","महिला/पुरुष"],["नवनीता वय","35–50","फक्त महिला"]],"headers":["प्रकार","ठिकाण","लिंग","वय","दिवस","वेळ"],"rows":[["श्रीवारी सेवा (महिला व पुरुष)","तिरुमला / तिरुपती","दोन्ही","18–60","7","12:00 PM"],["श्रीवारी सेवा (फक्त पुरुष)","तिरुमला / तिरुपती","पुरुष","18–60","7","12:00 PM"],["नवनीता सेवा","तिरुमला","महिला","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"आवश्यक माहिती व नियम","sub":"खालील नमुन्यात एकदा माहिती पाठवा. अधिकृत TTD पेमेंट QR तुम्ही दिलेल्या त्याच WhatsApp नंबरवर येईल.","pills":["तोच WhatsApp = पेमेंट QR","पहिल्या प्रयत्नात पास"],"stats":[["संपर्क","1 नंबर","पेमेंट QR येतो"],["आधार","12 अंक","प्रत्येकाचा वेगळा"],["पिनकोड","6 अंक","1–9 सुरुवात"],["लाडू","0–10","₹50 SED / ₹25 SPAT"]],"rules":["संपर्क व्यक्ती व WhatsApp नंबर: सक्रिय 10 अंकी WhatsApp नंबर द्या — अधिकृत TTD पेमेंट QR याच नंबरवर येईल.","बुकिंग निवड: सेवा / मंदिर (किंवा खोली; तिरुमलासाठी दर्शन तिकीट ID) आणि तारीख व स्लॉट.","पत्ता व ईमेल (SPAT साठी ऐच्छिक): '+' नसलेला ईमेल; शहर, राज्य व 6 अंकी पिनकोड.","भाविक नावे (APD व खोल्या): आधारप्रमाणे फक्त अक्षरे व स्पेस."],"checklist":["1. संपर्क व्यक्तीचे नाव + सक्रिय 10 अंकी WhatsApp नंबर","2. सेवा / मंदिर + पसंतीची तारीख व स्लॉट","3. ईमेल + शहर, राज्य व 6 अंकी पिनकोड (SPAT साठी ऐच्छिक)","4. प्रत्येक भाविकासाठी: पूर्ण नाव, वय, लिंग व 12 अंकी आधार","5. ऐच्छिक: अतिरिक्त लाडू (₹50 SED / ₹25 SPAT) व हुंडी रक्कम"],"calloutTitle":"पेमेंट नंबर नियम:","calloutText":"वेळ सुरू असताना (10:00 AM / 3:00 PM IST) तोच WhatsApp नंबर चालू ठेवा — अधिकृत TTD पेमेंट QR त्याच नंबरवर येईल, आगाऊ पैसे नाहीत."},"checker":{"title":"पात्रता चेकर व संदेश तयारक","sub":"भाविक संख्या, किमान वय व लाडू लगेच तपासा आणि WhatsApp संदेश कॉपी करा. येथे आधार गोळा होत नाही.","pills":["थेट तपासणी","फोनवर खाजगी"],"fields":["सेवा","भाविक","किमान वय","अतिरिक्त लाडू (₹50)"],"options":[["sed","SED ₹300 दर्शन (1–6)"],["spat","SPAT पद्मावती (1–6)"],["kalyan","अर्जित — कल्याणोत्सवम (2)"],["supra","अर्जित — सुप्रभातम / अर्चना (1)"],["apd","अंगप्रदक्षिणम APD (1–2, 12+)"],["room_tm","खोली — तिरुमला लिंक (2)"],["room_free","खोली — तिरुपती / तलाकोना / वोंटिमिट्टा (2–4, 12+)"],["srivari_grp","श्रीवारी सेवा — गट (10–15, 18–60)"],["navaneeta","नवनीता सेवा — महिला (35–50)"]],"eligible":"पात्र","review":"नियम पहा","readyMsg":"तुमची बुकिंग माहिती तयार आहे","issueSuffix":"अटी दुरुस्त कराव्या लागतील","templateOrn":"WhatsApp नमुना","copyBtn":"WhatsApp विनंती कॉपी करा","copiedBtn":"कॉपी झाले","summaryFmt":"भाविक: {c} · किमान वय: {a}","ladduFmt":" · अतिरिक्त लाडू: {l} (+₹{p})","errs":{"sedCount":"1 ते 6 भाविक असले पाहिजेत.","ageRange":"वय 1 ते 120 दरम्यान असावे.","kalyan":"कल्याणोत्सवमसाठी फक्त 2 भाविक (जोडपे) आवश्यक.","supra":"सुप्रभातम / अर्चना / तोमालासाठी फक्त 1 भाविक.","apdCount":"APD साठी फक्त 1–2 भाविक.","apdAge":"APD साठी किमान वय 12+ आवश्यक.","roomTm":"तिरुमला खोलीसाठी निश्चित तिकिटावरील 2 भाविक आवश्यक.","roomFreeCount":"स्वतंत्र खोलीसाठी 2 ते 4 भाविक आवश्यक.","roomFreeAge":"स्वतंत्र खोलीसाठी वय 12+ आवश्यक.","srivariCount":"श्रीवारी गट सेवेसाठी 10 ते 15 सेवक आवश्यक.","srivariAge":"वय 18 ते 60 दरम्यान असावे.","navCount":"1 (एकटे) किंवा 10–15 (गट) निवडा.","navAge":"नवनीता सेवेसाठी महिला वय 35 ते 50 असावे."}},"payment":{"pillSame":"तोच WhatsApp नंबर","stats":[["01","आगाऊ नाही","₹0 आधी"],["02","तोच नंबर","तुमच्या WA वर QR"],["03","थेट पेमेंट","अधिकृत TTD पेज"],["04","निश्चिती","पावती सुरक्षित"]],"checklist":["10:00 AM / 3:00 PM IST वेळी तोच WhatsApp नंबर चालू ठेवा","UPI करण्यापूर्वी अधिकृत TTD नाव व अचूक रक्कम तपासा","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം मध्ये मदत"],"calloutTitle":"आगाऊ पैसे नाहीत हमी:","calloutText":"कोणालाही आगाऊ रक्कम देऊ नका. तिकीट तयार झाल्यावर त्याच WhatsApp नंबरवर येणाऱ्या अधिकृत TTD पेज/QR द्वारे पैसे भरा.","faqTitle":"नेहमी विचारले जाणारे प्रश्न","faqs":[["आगाऊ बुकिंग पैसे भरावे लागतात का?","नाही — ₹0 आगाऊ. तिकीट तयार झाल्यावर थेट अधिकृत TTD पेमेंट पेज / QR द्वारे भरा."],["पेमेंट QR कोणत्या WhatsApp नंबरवर येतो?","तुम्ही दिलेल्या त्याच 10 अंकी WhatsApp नंबरवर. 10:00 AM / 3:00 PM IST वेळी नोटिफिकेशन सुरू ठेवा."],["UPI मध्ये 'Pending' दिसल्यास काय करावे?","पुन्हा पैसे भरू नका. लगेच WhatsApp वर कळवा."],["दर्शन तिकिटाशिवाय तिरुमला खोली बुक करता येते का?","नाही — तिरुमला खोलीसाठी निश्चित दर्शन तिकीट ID व 2 भाविक बंधनकारक. स्वतंत्र खोल्यांसाठी (2–4, वय 12+) तिरुपती, तलाकोना किंवा वोंटिमिट्टा निवडा."],["कोणत्या भाषांमध्ये मदत उपलब्ध आहे?","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी आणि മലയാളം भाषांमध्ये संपूर्ण माहिती उपलब्ध आहे."]]}},"ml":{"brandTitle":"തിരുമല ഗ്രന്ഥം","mantra":"ഓം നമോ വെങ്കടേശായ","searchPh":"പേജ്, 12+, തലക്കോന തിരയുക…","done":"കഴിഞ്ഞു","folios":"പേജുകൾ","doors":"വാതിൽ","close":"അടയ്ക്കുക","clear":"മായ്ക്കുക","themeSanctum":"ഗർഭഗൃഹം","themeIvory":"വെളിച്ചം","bannerOpen":"ബുക്കിംഗ് തുറന്നു","bannerText":"ആർജിത സേവ (മാർച്ച്) & SED ₹300 ബുക്കിംഗിന് ലഭ്യമാണ്","bannerArjitha":"ആർജിത സേവ →","bannerSed":"SED ₹300 →","conciergeKicker":"സേവന ഉപകരണം","conciergeTitle":"യോഗ്യത പരിശോധിക്കുക","conciergeBtn":"ചെക്കർ തുറക്കുക","conciergeNote":"നിങ്ങളുടെ ഫോണിൽ സ്വകാര്യമായി പ്രവർത്തിക്കുന്നു. ആധാർ ശേഖരിക്കുന്നില്ല.","footerTitle":"ശ്രീ ശ്രീനിവാസ സഹായം · മുൻകൂർ പണം വേണ്ട","footerDesc":"യാതൊരു മുൻകൂർ ബുക്കിംഗ് തുകയും ചോദിക്കുന്നില്ല — നിങ്ങൾ നൽകിയ അതേ WhatsApp നമ്പറിലേക്ക് എത്തുന്ന ഔദ്യോഗിക TTD QR വഴി നേരിട്ട് അടയ്ക്കുക. സ്വതന്ത്ര തീർത്ഥാടന വഴികാട്ടി; നിലവിലുള്ള TTD നിയമങ്ങൾ ബാധകമാണ്.","folioWord":"പേജ്","ofWord":"/","matchSuffix":"പൊരുത്തപ്പെടുന്ന പേജുകൾ:","swipeTable":"പട്ടിക സ്ലൈഡ് ചെയ്യുക →","heroEyebrow":"ശ്രീ ശ്രീനിവാസ · പൈതൃക പതിപ്പ്","scheduleTitle":"ദിവസേനയുള്ള TTD റിലീസ് സമയങ്ങൾ (IST)","scheduleItems":[["01:00 AM","APD സ്ലോട്ട്"],["10:00 AM","ആർജിത സേവ"],["10:00 AM","SED ₹300"],["03:00 PM","മുറികൾ"],["മണിക്കൂറുകൾ","SPAT സ്ലോട്ട്"]],"overviewQuote":"“വേങ്കടാദ്രി സമം സ്ഥാനം ബ്രഹ്മാണ്ഡേ നാസ്തി കിഞ്ചന” — പൂർണ്ണ വിവരങ്ങൾക്ക് ഏതെങ്കിലും സേവ തിരഞ്ഞെടുക്കുക.","kpisOverview":[["SED & SPAT","1–6","ഒരു ടിക്കറ്റ്"],["സേവ & APD","1–2","ദമ്പതികൾ / ഒരാൾ"],["മുറികൾ","2–4","2 ലിങ്ക് · 2–4 സ്വതന്ത്രം"],["ശ്രീവാരി സേവ","1 / 10–15","സന്നദ്ധസേവ"]],"metaLabels":["എണ്ണം","പ്രായം","സമയം"],"badgeMostPopular":"ഏറ്റവും ജനപ്രിയം","badgePopular":"ജനപ്രിയം","feeFree":"സൗജന്യം","rulesHeading":"യോഗ്യതയും പരിധികളും","checklistHeading":"തയ്യാറെടുപ്പ് പട്ടിക","chapterTitles":{"overview":"മുഖ്യ വിവരം","arjitha":"ആർജിത സേവ","sed":"SED ₹300 ദർശനം","spat":"SPAT · പത്മാവതി","apd":"അംഗപ്രദക്ഷിണം","rooms":"സപ്തഗിരി മുറികൾ","srivari":"ശ്രീവാരി സേവ","checklist":"വേണ്ട വിവരങ്ങൾ","checker":"യോഗ്യതാ ചെക്കർ","payment":"QR പേയ്‌മെന്റ് & FAQ"},"services":{"arjitha":["ആർജിത സേവ","തിരുമല, തിരുച്ചാനൂർ, ശ്രീനിവാസമംഗാപുരം ഉൾപ്പെടെ 13 ക്ഷേത്രങ്ങൾ"],"sed":["പ്രത്യേക പ്രവേശന ദർശനം","തിരുമല · ഒരു ടിക്കറ്റ് · അധിക ലഡ്ഡു ₹50 (0–10)"],"spat":["പത്മാവതി അമ്മൻ ദർശനം","തിരുച്ചാനൂർ · ഗേറ്റ് നം. 3 · ലഡ്ഡു ₹25 · വിലാസം ഓപ്ഷണൽ"],"apd":["അംഗപ്രദക്ഷിണം","വ്യത്യസ്ത ആധാർ · അക്ഷര പേര് മാത്രം · '+' ഇല്ലാത്ത ഇമെയിൽ"],"rooms":["താമസ സൗകര്യം","തിരുമല ലിങ്ക് മാത്രം (2) · തിരുപ്പതി / തലക്കോന / വോണ്ടിമിട്ട സ്വതന്ത്രം"],"srivari":["ശ്രീവാരി സേവ","7 ദിവസ സന്നദ്ധസേവ · നവനീത: സ്ത്രീകൾക്ക് മാത്രം, 35–50 വയസ്സ്"]},"arjitha":{"title":"ആർജിത സേവ — 13 ക്ഷേത്രങ്ങൾ","sub":"എല്ലാ 13 TTD ആർജിത സേവാ ക്ഷേത്രങ്ങളുടെയും ഫീസ്, ഭക്തരുടെ എണ്ണം (1 അല്ലെങ്കിൽ 2), സമയങ്ങൾ കാണുക.","pills":["ഏറ്റവും ജനപ്രിയം","13 ക്ഷേത്രങ്ങൾ","10:00 AM റിലീസ്"],"stats":[["ക്ഷേത്രങ്ങൾ","13","തിരുമല + 12 ഉപക്ഷേത്രങ്ങൾ"],["പരിധി","1 അല്ലെങ്കിൽ 2","സേവ അനുസരിച്ച്"],["തിരിച്ചറിയൽ","ആധാർ","12 അക്കം"],["റിലീസ്","10:00 AM","IST"]],"selectOrn":"ക്ഷേത്രം തിരഞ്ഞെടുക്കുക","sevaCount":"സേവ(കൾ)","headers":["സേവയുടെ പേര്","ടാഗ്","ഫീസ്","ഭക്തർ","സമയം"]},"sed":{"title":"പ്രത്യേക പ്രവേശന ദർശനം (₹300)","sub":"ഒരു ടിക്കറ്റിൽ ആറ് തീർത്ഥാടകർക്ക് വരെ ശ്രീവാരി ദർശനം.","pills":["₹300 / ആൾ","പരമാവധി 6"],"stats":[["പരിധി","1–6","ഒരു ടിക്കറ്റ്"],["ടിക്കറ്റ് ഫീസ്","₹300","ഒരാൾക്ക്"],["അധിക ലഡ്ഡു","0–10","₹50 വീതം"],["റിലീസ്","10:00 AM","IST"]],"rules":["ഒരു ടിക്കറ്റിൽ 1 മുതൽ 6 പേരെ ബുക്ക് ചെയ്യാം.","രാവിലെ, ഉച്ച, വൈകുന്നേരം മണിക്കൂറുകൾ തോറും സ്ലോട്ടുകൾ ലഭിക്കും.","ആധാർ മാത്രം; സാധുവായ ഇമെയിൽ, 6 അക്ക പിൻകോഡ്, നഗരം, സംസ്ഥാനം ആവശ്യമാണ്."],"checklist":["6 പേർ വരെ: പേര്, പ്രായം, ലിംഗം & ആധാർ","സാധാരണ ഇമെയിൽ, നഗരം, സംസ്ഥാനം & പിൻകോഡ്","ഓപ്ഷണൽ അധിക ലഡ്ഡു & ഹുണ്ടി തുക","പേയ്‌മെന്റ് QR-നുള്ള WhatsApp നമ്പർ"]},"spat":{"title":"പത്മാവതി അമ്മൻ ക്ഷേത്രം (SPAT)","sub":"തിരുച്ചാനൂരിൽ ലളിതമായ വിലാസ നിയമങ്ങളോടെ പ്രത്യേക ദർശനം.","pills":["₹200 / ആൾ","1–6 പേർ","ഗേറ്റ് നം. 3"],"stats":[["പരിധി","1–6","ഒരു ബുക്കിംഗിന്"],["ടിക്കറ്റ് ഫീസ്","₹200","ഒരാൾക്ക്"],["അധിക ലഡ്ഡു","₹25","ഒരു ലഡ്ഡു"],["റിപ്പോർട്ടിംഗ്","ഗേറ്റ് നം. 3","തിരുച്ചാനൂർ"]],"rules":["ഒരു ടിക്കറ്റിൽ 1 മുതൽ 6 പേർ വരെ.","12 അക്ക ആധാർ മാത്രം.","SPAT-ന് ഇമെയിൽ, പിൻകോഡ്, നഗരം, സംസ്ഥാനം നിർബന്ധമില്ല."],"checklist":["പേരുകൾ, പ്രായം & ലിംഗം","ഓരോരുത്തർക്കും 12 അക്ക ആധാർ","തീയതിയും സമയവും (07:00–22:00)","WhatsApp നമ്പർ"]},"apd":{"title":"പൊതു അംഗപ്രദക്ഷിണം","sub":"പുലർച്ചെയുള്ള സൗജന്യ സേവ — കർശന പ്രായം, പേര്, ഇമെയിൽ & ആധാർ നിയമങ്ങൾ.","pills":["സൗജന്യം","പ്രായം 12+"],"stats":[["പരിധി","1–2","കർശന പരിധി"],["കുറഞ്ഞ പ്രായം","12+","12-ൽ താഴെ ഇല്ല"],["സ്ലോട്ട്","01:00 AM","പുലർച്ചെ"],["ഫീസ്","₹0","സൗജന്യം"]],"rules":["കർശനമായി 1–2 പേർ, പ്രായം 12 അല്ലെങ്കിൽ മുകളിൽ.","ഓരോരുത്തർക്കും വ്യത്യസ്ത 12 അക്ക ആധാർ.","പേര്: 2–81 അക്ഷരങ്ങളും സ്പേസും മാത്രം (കുത്തോ അക്കമോ പാടില്ല).","'+' ഇല്ലാത്ത സാധാരണ ഇമെയിൽ (.com/.in/.org)."],"checklist":["ആധാർ പ്രകാരം അക്ഷര പേരുകൾ മാത്രം","സാധാരണ ഇമെയിൽ (name@gmail.com)","1–9ൽ തുടങ്ങുന്ന 6 അക്ക പിൻകോഡ്","നഗരവും സംസ്ഥാനവും (അക്ഷരങ്ങൾ മാത്രം)"],"calloutTitle":"സാധാരണ നിരസന കാരണങ്ങൾ:","calloutText":"ഇമെയിലിൽ '+', പേരിൽ കുത്ത് ('.') അല്ലെങ്കിൽ അക്കം, അല്ലെങ്കിൽ 12 വയസ്സിൽ താഴെയുള്ളവർ."},"rooms":{"title":"സപ്തഗിരി താമസ സൗകര്യം","sub":"തിരുമല കുന്നിലെ മുറിക്ക് സ്ഥിരീകരിച്ച ദർശന ടിക്കറ്റ് നിർബന്ധം. തിരുപ്പതി, തലക്കോന, വോണ്ടിമിട്ട സ്വതന്ത്രമായി ബുക്ക് ചെയ്യാം.","pills":["3:00 PM റിലീസ്","17 മുറി തരങ്ങൾ"],"tmTitle":"തിരുമല · ലിങ്ക് മാത്രം","tmRules":["സ്ഥിരീകരിച്ച ദർശന ടിക്കറ്റ് ID നിർബന്ധം (SED, Arjitha, PLD, APD, Virtual Seva, EDIP).","ആ ടിക്കറ്റിൽ നിന്നും കർശനമായി 2 പേർ.","TTD യുടെ 30 ദിവസ ആധാർ നിയമം ബാധകമാണ്."],"otherTitle":"തിരുപ്പതി · തലക്കോന · വോണ്ടിമിട്ട","otherRules":["ദർശന ടിക്കറ്റ് ഇല്ലാതെ 2–4 പേർക്ക് (പ്രായം 12+) സ്വതന്ത്ര ബുക്കിംഗ്.","തിരുപ്പതിയിൽ ലിങ്ക് ബുക്കിംഗും (2 പേർ) ലഭ്യമാണ്.","തലക്കോന ചെക്ക്-ഇൻ: 05:00–11:59 & 12:00–19:59."],"ornament":"നിരക്കുകളും ഡെപ്പോസിറ്റും","allSites":"എല്ലാ സ്ഥലങ്ങളും (17)","headers":["കോഡ്","സ്ഥലം","വാടക","GST","ഡെപ്പോസിറ്റ്","വിവരം"],"footnote":"റഫറൻസ് നിരക്കുകൾ — ബുക്കിംഗ് സമയത്തെ യഥാർത്ഥ TTD നിരക്കുകൾ ബാധകമാണ്."},"srivari":{"title":"ശ്രീവാരി സേവ (സന്നദ്ധസേവ)","sub":"തിരുമലയിലോ തിരുപ്പതിയിലോ വ്യക്തിഗതമായോ (1) ഗ്രൂപ്പായോ (10–15) ഏഴ് ദിവസത്തെ സേവ.","pills":["സൗജന്യം","7 ദിവസം"],"stats":[["വ്യക്തിഗതം","1","സ്വന്തം പ്രൊഫൈൽ"],["ഗ്രൂപ്പ്","10–15","കുറഞ്ഞത് 10 · പരമാവധി 15"],["ശ്രീവാരി പ്രായം","18–60","സ്ത്രീ/പുരുഷൻ"],["നവനീത പ്രായം","35–50","സ്ത്രീകൾ മാത്രം"]],"headers":["ഇനം","സ്ഥലം","ലിംഗം","പ്രായം","ദിവസം","സമയം"],"rows":[["ശ്രീവാരി സേവ (സ്ത്രീ & പുരുഷൻ)","തിരുമല / തിരുപ്പതി","ഇരുവരും","18–60","7","12:00 PM"],["ശ്രീവാരി സേവ (പുരുഷന്മാർ)","തിരുമല / തിരുപ്പതി","പുരുഷൻ","18–60","7","12:00 PM"],["നവനീത സേവ","തിരുമല","സ്ത്രീ","35–50","7","2:00–4:00 PM"]]},"checklist":{"title":"ആവശ്യമായ വിവരങ്ങളും നിയമങ്ങളും","sub":"താഴെ നൽകിയ രീതിയിൽ വിവരങ്ങൾ ഒരിക്കൽ പങ്കിടുക. ഔദ്യോഗിക TTD പേയ്‌മെന്റ് QR നിങ്ങൾ നൽകിയ അതേ WhatsApp നമ്പറിലേക്ക് വരും.","pills":["അതേ WhatsApp = പേയ്‌മെന്റ് QR","ആദ്യ ശ്രമത്തിൽ വിജയം"],"stats":[["ബന്ധപ്പെടാൻ","1 നമ്പർ","പേയ്‌മെന്റ് QR വരും"],["ആധാർ","12 അക്കം","വ്യത്യസ്തം"],["പിൻകോഡ്","6 അക്കം","1–9 തുടക്കം"],["ലഡ്ഡു","0–10","₹50 SED / ₹25 SPAT"]],"rules":["ബന്ധപ്പെടാനുള്ള വ്യക്തി & WhatsApp നമ്പർ: സജീവമായ 10 അക്ക WhatsApp നമ്പർ നൽകുക — ഔദ്യോഗിക TTD QR ഈ നമ്പറിലേക്ക് വരും.","ബുക്കിംഗ് വിവരം: സേവ / ക്ഷേത്രം (അല്ലെങ്കിൽ മുറി; തിരുമലയ്ക്ക് ദർശന ടിക്കറ്റ് ID), തീയതി & സ്ലോട്ട്.","വിലാസവും ഇമെയിലും (SPAT-ന് ഓപ്ഷണൽ): '+' ഇല്ലാത്ത ഇമെയിൽ; നഗരം, സംസ്ഥാനം & 6 അക്ക പിൻകോഡ്.","പേരുകൾ (APD & മുറികൾ): ആധാർ പ്രകാരം അക്ഷരങ്ങളും സ്പേസും മാത്രം."],"checklist":["1. ബന്ധപ്പെടുന്നയാളുടെ പേര് + സജീവ 10 അക്ക WhatsApp നമ്പർ","2. സേവ / ക്ഷേത്രം + തീയതി & സ്ലോട്ട്","3. ഇമെയിൽ + നഗരം, സംസ്ഥാനം & 6 അക്ക പിൻകോഡ് (SPAT-ന് ഓപ്ഷണൽ)","4. ഓരോ തീർത്ഥാടകനും: പേര്, പ്രായം, ലിംഗം & 12 അക്ക ആധാർ","5. ഓപ്ഷണൽ: അധിക ലഡ്ഡു (₹50 SED / ₹25 SPAT) & ഹുണ്ടി തുക"],"calloutTitle":"പേയ്‌മെന്റ് നമ്പർ നിയമം:","calloutText":"റിലീസ് സമയത്ത് (10:00 AM / 3:00 PM IST) അതേ WhatsApp നമ്പർ തുറന്നിടുക — ഔദ്യോഗിക TTD QR അവിടെയെത്തും, മുൻകൂർ പണം വേണ്ട."},"checker":{"title":"യോഗ്യതാ ചെക്കറും സന്ദേശ നിർമ്മാതാവും","sub":"എണ്ണവും പ്രായവും ലഡ്ഡുവും ഉടൻ പരിശോധിച്ച് WhatsApp അഭ്യർത്ഥന കോപ്പി ചെയ്യുക. ഇവിടെ ആധാർ ശേഖരിക്കുന്നില്ല.","pills":["തത്സമയ പരിശോധന","ഫോണിൽ സ്വകാര്യം"],"fields":["സേവ","ഭക്തർ","ഏറ്റവും കുറഞ്ഞ പ്രായം","അധിക ലഡ്ഡു (₹50)"],"options":[["sed","SED ₹300 ദർശനം (1–6)"],["spat","SPAT പത്മാവതി (1–6)"],["kalyan","ആർജിത — കല്യാണോത്സവം (2)"],["supra","ആർജിത — സുപ്രഭാതം / അർച്ചന (1)"],["apd","അംഗപ്രദക്ഷിണം APD (1–2, 12+)"],["room_tm","മുറി — തിരുമല ലിങ്ക് (2)"],["room_free","മുറി — തിരുപ്പതി / തലക്കോന / വോണ്ടിമിട്ട (2–4, 12+)"],["srivari_grp","ശ്രീവാരി സേവ — ഗ്രൂപ്പ് (10–15, 18–60)"],["navaneeta","നവനീത സേവ — സ്ത്രീകൾ (35–50)"]],"eligible":"യോഗ്യം","review":"നിയമങ്ങൾ നോക്കുക","readyMsg":"നിങ്ങളുടെ ബുക്കിംഗ് വിവരങ്ങൾ തയ്യാറാണ്","issueSuffix":"നിയമങ്ങൾ ശരിയാക്കുക","templateOrn":"WhatsApp മാതൃക","copyBtn":"WhatsApp അഭ്യർത്ഥന കോപ്പി ചെയ്യുക","copiedBtn":"കോപ്പി ചെയ്തു","summaryFmt":"ഭക്തർ: {c} · കുറഞ്ഞ പ്രായം: {a}","ladduFmt":" · അധിക ലഡ്ഡു: {l} (+₹{p})","errs":{"sedCount":"1 മുതൽ 6 പേർ വേണം.","ageRange":"പ്രായം 1 മുതൽ 120 വരെയാകണം.","kalyan":"കല്യാണോത്സവത്തിന് കർശനമായി 2 പേർ (ദമ്പതികൾ) വേണം.","supra":"സുപ്രഭാതം / അർച്ചന / തോമാലയ്ക്ക് 1 പേർ മാത്രം.","apdCount":"APD-യ്ക്ക് 1–2 പേർ മാത്രം.","apdAge":"APD-യ്ക്ക് കുറഞ്ഞ പ്രായം 12+ വേണം.","roomTm":"തിരുമല മുറിക്ക് സ്ഥിരീകരിച്ച ടിക്കറ്റിൽ നിന്നുള്ള 2 പേർ വേണം.","roomFreeCount":"സ്വതന്ത്ര മുറിക്ക് 2 മുതൽ 4 പേർ വേണം.","roomFreeAge":"സ്വതന്ത്ര മുറിക്ക് പ്രായം 12+ വേണം.","srivariCount":"ശ്രീവാരി ഗ്രൂപ്പ് സേവയ്ക്ക് 10 മുതൽ 15 പേർ വേണം.","srivariAge":"പ്രായം 18 മുതൽ 60 വരെയാകണം.","navCount":"1 (വ്യക്തിഗതം) അല്ലെങ്കിൽ 10–15 (ഗ്രൂപ്പ്) തിരഞ്ഞെടുക്കുക.","navAge":"നവനീത സേവയ്ക്ക് സ്ത്രീ പ്രായം 35–50 വേണം."}},"payment":{"pillSame":"അതേ WhatsApp നമ്പർ","stats":[["01","മുൻകൂർ വേണ്ട","₹0 ആദ്യം"],["02","അതേ നമ്പർ","നിങ്ങളുടെ WA-ൽ QR"],["03","നേരിട്ട് അടയ്ക്കുക","ഔദ്യോഗിക TTD പേജ്"],["04","ഉറപ്പാക്കുക","രസീത് സുരക്ഷിതം"]],"checklist":["10:00 AM / 3:00 PM IST സമയത്ത് അതേ WhatsApp നമ്പർ തുറന്നിടുക","UPI അടയ്ക്കുന്നതിന് മുമ്പ് ഔദ്യോഗിക TTD പേരും കൃത്യമായ തുകയും ഉറപ്പാക്കുക","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം ഭാഷകളിൽ സഹായം"],"calloutTitle":"മുൻകൂർ തുകയില്ല ഉറപ്പ്:","calloutText":"ആർക്കും മുൻകൂർ പണം നൽകരുത്. ടിക്കറ്റ് വന്നാൽ അതേ WhatsApp നമ്പറിൽ ലഭിക്കുന്ന ഔദ്യോഗിക TTD പേജ്/QR വഴി മാത്രം അടയ്ക്കുക.","faqTitle":"പതിവ് ചോദ്യങ്ങൾ","faqs":[["മുൻകൂർ ബുക്കിംഗ് തുക അടയ്ക്കണോ?","വേണ്ട — ₹0 മുൻകൂർ. ടിക്കറ്റ് വന്നശേഷം നേരിട്ട് ഔദ്യോഗിക TTD പേയ്‌മെന്റ് പേജ് / QR വഴി അടയ്ക്കുക."],["പേയ്‌മെന്റ് QR ഏത് WhatsApp നമ്പറിൽ വരും?","വിവരങ്ങൾക്കൊപ്പം നിങ്ങൾ നൽകിയ അതേ 10 അക്ക WhatsApp നമ്പറിൽ. 10:00 AM / 3:00 PM IST സമയത്ത് നോട്ടിഫിക്കേഷൻ ഓൺ ആക്കുക."],["UPI 'Pending' കാണിച്ചാൽ എന്ത് ചെയ്യണം?","രണ്ടാമത് അടയ്ക്കരുത്. ഉടൻ WhatsApp-ൽ അറിയിക്കുക."],["ദർശന ടിക്കറ്റ് ഇല്ലാതെ തിരുമല മുറി ബുക്ക് ചെയ്യാമോ?","ഇല്ല — തിരുമല മുറിക്ക് സ്ഥിരീകരിച്ച ദർശന ടിക്കറ്റ് ID-യും 2 പേരും നിർബന്ധമാണ്. സ്വതന്ത്ര മുറികൾക്ക് (2–4, പ്രായം 12+) തിരുപ്പതി, തലക്കോന അല്ലെങ്കിൽ വോണ്ടിമിട്ട തിരഞ്ഞെടുക്കുക."],["ഏതൊക്കെ ഭാഷകളിൽ സഹായം ലഭിക്കും?","English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം ഭാഷകളിൽ പൂർണ്ണ വഴികാട്ടി ലഭ്യമാണ്."]]}}};
+      const U = () => UI_PACK[activeLang] || UI_PACK.en;
+      const chapTitle = (id) => (U().chapterTitles && U().chapterTitles[id]) || id;
+      const locTag = (tag) => tag === "Most Popular" ? U().badgeMostPopular : tag === "Popular" ? U().badgePopular : tag;
+      const locFee = (fee) => fee === "Complimentary" ? U().feeFree : fee;
+      const locSvcNote = (s) => (U().services && U().services[s.id]) ? U().services[s.id] : [s.name, s.note];
+      try { const saved = localStorage.getItem("tg_lang"); if (saved && UI_PACK[saved]) activeLang = saved; } catch (_) {}
+
 
       const ROOMS = [
         { id: "001", loc: "TIRUMALA", tariff: "₹100.00", gst: "₹0.00", dep: "₹501", ac: "Non-A/C", desc: "2 beds, attached bath" },
@@ -1746,7 +1800,7 @@
       };
 
       function buildCoverHero() {
-        const hero = el("div", "relative overflow-hidden px-4 sm:px-10 pt-7 sm:pt-10 pb-8 sm:pb-12 text-center");
+        const hero = el("div", "relative overflow-hidden px-4 sm:px-10 pt-5 sm:pt-10 pb-6 sm:pb-12 text-center");
         hero.style.background = "var(--hero-bg)";
         hero.style.color = "#F5E6C1";
 
@@ -1834,7 +1888,7 @@
         art.appendChild(svgEl("path", { d: "M0 336 Q220 314 400 334 Q590 312 800 338 L800 360 L0 360 Z", fill: "rgba(18,3,5,0.68)" }));
         hero.appendChild(art);
 
-        const content = el("div", "relative z-10 flex flex-col items-center space-y-4 max-w-2xl mx-auto");
+        const content = el("div", "relative z-10 flex flex-col items-center space-y-2.5 sm:space-y-4 max-w-2xl mx-auto");
 
         // Shankha · Sacred Namam · Chakra crest trio
         const trio = el("div", "flex items-center justify-center gap-4 sm:gap-8");
@@ -1843,7 +1897,7 @@
         conch.appendChild(svgEl("path", { d: "M12.5 18C15.5 15.8 20.5 15.8 23.5 18M12.5 22.5C15.5 20.7 20.5 20.7 23.5 22.5", stroke: "#EAD090", "stroke-width": "1.2", "stroke-linecap": "round" }));
         trio.appendChild(conch);
 
-        const med = el("div", "w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden relative crest-ring");
+        const med = el("div", "w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden relative crest-ring");
         const heroPortrait = document.createElement("img");
         const sharedFace = document.getElementById("curtainFaceImg");
         if (sharedFace && sharedFace.src) heroPortrait.src = sharedFace.src;
@@ -1860,13 +1914,13 @@
         trio.appendChild(chakra);
         content.appendChild(trio);
 
-        const inv = el("div", "text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.32em] font-medium", "Sri Srinivasa · Heritage Edition");
+        const inv = el("div", "text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.32em] font-medium", U().heroEyebrow);
         inv.style.color = "#E3C57E";
         content.appendChild(inv);
 
-        content.appendChild(el("h1", "font-display text-[26px] sm:text-5xl font-semibold tracking-normal sm:tracking-tight gold-foil leading-[1.16]", t("heroTitle")));
+        content.appendChild(el("h1", "font-display text-[23px] sm:text-5xl font-semibold tracking-normal sm:tracking-tight gold-foil leading-[1.14]", t("heroTitle")));
 
-        const mantra = el("div", "font-editorial text-sm tracking-wide", "ఓం నమో వేంకటేశాయ");
+        const mantra = el("div", "font-editorial text-sm tracking-wide", U().mantra);
         mantra.style.color = "rgba(246, 221, 147, 0.86)";
         content.appendChild(mantra);
 
@@ -1886,8 +1940,12 @@
         trust.appendChild(trustTxt);
         content.appendChild(trust);
 
-        const langs = el("div", "text-xs tracking-wide", t("langNote"));
+        const langs = el("div", "flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs tracking-wide max-w-md mx-auto");
         langs.style.color = "rgba(234, 208, 144, 0.84)";
+        ["English", "ಕನ್ನಡ", "తెలుగు", "हिन्दी", "मराठी", "മലയാളം"].forEach((ln, li) => {
+          if (li > 0) { const dot = el("span", "opacity-40 hidden sm:inline", "·"); langs.appendChild(dot); }
+          langs.appendChild(el("span", "whitespace-nowrap px-1.5 py-0.5 rounded-full sm:p-0 sm:bg-transparent", ln)).style.background = "";
+        });
         content.appendChild(langs);
 
         const actions = el("div", "flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1");
@@ -1931,26 +1989,17 @@
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-7");
 
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
-        stats.appendChild(makeMetric("SED & SPAT", "1–6", "Single ticket"));
-        stats.appendChild(makeMetric("Seva & APD", "1–2", "Couple or solo"));
-        stats.appendChild(makeMetric("Rooms", "2–4", "2 linked · 2–4 free"));
-        stats.appendChild(makeMetric("Srivari Seva", "1 / 10–15", "Voluntary"));
+        U().kpisOverview.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
 
         // Daily Release Schedule Ribbon
         const sched = el("div", "p-4 rounded-xl lux-surface space-y-3");
-        const sHead = el("div", "font-display text-xs uppercase tracking-[0.2em] font-semibold text-center", "Daily TTD Release & Slot Rhythm (IST)");
+        const sHead = el("div", "font-display text-xs uppercase tracking-[0.2em] font-semibold text-center", U().scheduleTitle);
         sHead.style.color = "var(--gold)";
         sched.appendChild(sHead);
         const sRow = el("div", "grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs tabular-nums");
-        [
-          ["01:00 AM", "APD Slot"],
-          ["10:00 AM", "Arjitha Drop"],
-          ["10:00 AM", "SED ₹300 Drop"],
-          ["03:00 PM", "Rooms Drop"],
-          ["Hourly", "SPAT Slots"],
-        ].forEach(([tm, lb]) => {
-          const cell = el("div", "py-2 px-2 rounded-lg border" + (lb === "SPAT Slots" ? " col-span-2 sm:col-span-1" : ""));
+        U().scheduleItems.forEach(([tm, lb], si) => {
+          const cell = el("div", "py-2 px-2 rounded-lg border" + (si === 4 ? " col-span-2 sm:col-span-1" : ""));
           cell.style.cssText = "background: var(--paper-elev); border-color: var(--gold-line);";
           const tEl = el("div", "font-semibold", tm);
           tEl.style.color = "var(--crimson)";
@@ -1979,14 +2028,15 @@
           const titWrap = el("div", "min-w-0");
           const kicker = el("div", "text-xs font-mono tracking-wider", s.no);
           kicker.style.color = "var(--gold)";
-          const nm = el("div", "font-display text-[15px] sm:text-base font-semibold leading-snug", s.name);
+          const [svcName, svcNote] = locSvcNote(s);
+          const nm = el("div", "font-display text-[15px] sm:text-base font-semibold leading-snug", svcName);
           nm.style.color = "var(--ink)";
           titWrap.appendChild(kicker);
           titWrap.appendChild(nm);
           left.appendChild(titWrap);
           const pillWrap = el("div", "flex flex-row flex-wrap sm:flex-col items-center sm:items-end gap-1.5 shrink-0");
-          if (s.popular) pillWrap.appendChild(makePill(s.popular, s.popular === "Most Popular" ? "warn" : "gold"));
-          pillWrap.appendChild(makePill(s.fee, s.fee === "Complimentary" ? "ok" : "neutral"));
+          if (s.popular) pillWrap.appendChild(makePill(locTag(s.popular), s.popular === "Most Popular" ? "warn" : "gold"));
+          pillWrap.appendChild(makePill(locFee(s.fee), s.fee === "Complimentary" ? "ok" : "neutral"));
           top.appendChild(left);
           top.appendChild(pillWrap);
           card.appendChild(top);
@@ -1994,8 +2044,9 @@
           card.appendChild(el("div", "gold-rule-h"));
 
           const meta = el("div", "grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2 text-xs tabular-nums");
-          [["CAPACITY", s.count], ["AGE", s.age], ["RELEASE", s.drop]].forEach(([k, v]) => {
-            const cell = el("div", k === "RELEASE" ? "col-span-2 sm:col-span-1" : "");
+          const mLbl = U().metaLabels;
+          [[mLbl[0], s.count], [mLbl[1], s.age], [mLbl[2], s.drop]].forEach(([k, v], mi) => {
+            const cell = el("div", mi === 2 ? "col-span-2 sm:col-span-1" : "");
             const kl = el("div", "tracking-[0.10em] uppercase", k);
             kl.style.cssText = "color: var(--ink-mut); font-size: 11px;";
             const vl = el("div", "font-semibold mt-0.5", v);
@@ -2006,7 +2057,7 @@
           });
           card.appendChild(meta);
 
-          const nt = el("div", "text-xs leading-relaxed", s.note);
+          const nt = el("div", "text-xs leading-relaxed", svcNote);
           nt.style.color = "var(--ink-mut)";
           card.appendChild(nt);
           card.addEventListener("click", () => goTo(s.id));
@@ -2016,7 +2067,7 @@
 
         const colophon = el("div", "text-center font-editorial italic text-xs pt-1");
         colophon.style.color = "var(--gold)";
-        colophon.textContent = "“Venkatadri Samam Sthanam Brahmande Nasti Kinchana” — Select any service to read its complete folio.";
+        colophon.textContent = U().overviewQuote;
         body.appendChild(colophon);
 
         frag.appendChild(body);
@@ -2031,8 +2082,8 @@
         cfg.stats.forEach((s) => stats.appendChild(makeMetric(s[0], s[1], s[2])));
         body.appendChild(stats);
         const cols = el("div", "grid grid-cols-1 md:grid-cols-2 gap-4");
-        cols.appendChild(makeDossier("Eligibility & Limits", cfg.rules));
-        cols.appendChild(makeDossier("Preparation Checklist", cfg.checklist));
+        cols.appendChild(makeDossier(U().rulesHeading, cfg.rules));
+        cols.appendChild(makeDossier(U().checklistHeading, cfg.checklist));
         body.appendChild(cols);
         if (cfg.callout) {
           const note = el("div", "p-4 rounded-xl border text-xs leading-relaxed");
@@ -2050,22 +2101,18 @@
       let selectedTempleId = "1";
       function buildArjitha() {
         const frag = document.createDocumentFragment();
+        const aj = U().arjitha;
         frag.appendChild(buildChapterBanner(
-          "II",
-          "Arjitha Seva — 13 Temples",
-          "Browse all 13 TTD Arjitha Seva temples with exact seva fees, pilgrim counts (1 or 2), and reporting times.",
-          [{ text: "Most Popular", tone: "warn" }, { text: "13 Temples", tone: "gold" }, { text: "10:00 AM Release", tone: "neutral" }]
+          "II", aj.title, aj.sub,
+          [{ text: aj.pills[0], tone: "warn" }, { text: aj.pills[1], tone: "gold" }, { text: aj.pills[2], tone: "neutral" }]
         ));
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
 
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
-        stats.appendChild(makeMetric("Temples", "13", "Tirumala + 12 sub-temples"));
-        stats.appendChild(makeMetric("Capacity", "1 or 2", "Exact per seva"));
-        stats.appendChild(makeMetric("ID Type", "Aadhaar", "12-digit valid"));
-        stats.appendChild(makeMetric("Release", "10:00 AM", "IST"));
+        aj.stats.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
 
-        body.appendChild(makeOrnament("Select Temple"));
+        body.appendChild(makeOrnament(aj.selectOrn));
 
         const pillGrid = el("div", "temple-pill-strip");
         const detailHost = el("div", "space-y-4");
@@ -2083,24 +2130,24 @@
           const title = el("span", "font-display text-lg font-semibold", temple.name);
           title.style.color = "var(--crimson)";
           tRow.appendChild(title);
-          if (temple.badge) tRow.appendChild(makePill(temple.badge, temple.badge === "Most Popular" ? "warn" : "gold"));
+          if (temple.badge) tRow.appendChild(makePill(locTag(temple.badge), temple.badge === "Most Popular" ? "warn" : "gold"));
           left.appendChild(tRow);
           const sub = el("div", "text-xs", temple.location + "  ·  " + temple.note);
           sub.style.color = "var(--ink-mut)";
           left.appendChild(sub);
           metaCard.appendChild(left);
-          metaCard.appendChild(makePill(temple.sevas.length + " seva(s)", "neutral"));
+          metaCard.appendChild(makePill(temple.sevas.length + " " + aj.sevaCount, "neutral"));
           detailHost.appendChild(metaCard);
 
           
 
-          detailHost.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
+          detailHost.appendChild(el("div", "table-swipe-hint", U().swipeTable));
           const wrap = el("div", "overflow-x-auto rounded-xl border");
           wrap.style.borderColor = "var(--gold-line-hi)";
           const tbl = el("table", "w-full text-xs border-collapse min-w-[460px] ledger");
           const thead = el("thead");
           const hr = el("tr");
-          [["Seva Name", "text-left"], ["Tag", "text-left"], ["Fee", "text-right"], ["Pilgrims", "text-center"], ["Reporting", "text-right"]].forEach(([h, al]) => {
+          [[aj.headers[0], "text-left"], [aj.headers[1], "text-left"], [aj.headers[2], "text-right"], [aj.headers[3], "text-center"], [aj.headers[4], "text-right"]].forEach(([h, al]) => {
             const th = el("th", al + " font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
             th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
             hr.appendChild(th);
@@ -2115,7 +2162,7 @@
             const c0 = el("td", "px-3.5 py-2.5 font-semibold", nm);
             c0.style.color = "var(--ink)";
             const c1 = el("td", "px-3.5 py-2.5");
-            if (tag) c1.appendChild(makePill(tag, tag === "Most Popular" ? "warn" : "gold"));
+            if (tag) c1.appendChild(makePill(locTag(tag), tag === "Most Popular" ? "warn" : "gold"));
             else c1.appendChild(el("span", "text-xs", "—")).style.color = "var(--ink-mut)";
             const c2 = el("td", "px-3.5 py-2.5 text-right tabular-nums font-semibold", fee);
             c2.style.color = "var(--crimson)";
@@ -2170,28 +2217,19 @@
       let roomFilter = "ALL";
       function buildRooms() {
         const frag = document.createDocumentFragment();
+        const rm = U().rooms;
         frag.appendChild(buildChapterBanner(
-          "VI",
-          "Saptagiri Accommodation",
-          "Tirumala Hill Top requires a confirmed Darshan ticket. Tirupati, Talakona & Vontimitta welcome standalone bookings.",
-          [{ text: "3:00 PM Release", tone: "gold" }, { text: "17 Room Types", tone: "neutral" }]
+          "VI", rm.title, rm.sub,
+          [{ text: rm.pills[0], tone: "gold" }, { text: rm.pills[1], tone: "neutral" }]
         ));
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
 
         const cards = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
-        cards.appendChild(makeDossier("Tirumala · Linked Only", [
-          "Confirmed Darshan Ticket ID required (SED, Arjitha, Divyang/Sr. PLD, APD, Virtual Seva, or EDIP).",
-          "Strictly 2 pilgrims drawn from that confirmed booking.",
-          "30-day Aadhaar cooldown enforced by TTD.",
-        ]));
-        cards.appendChild(makeDossier("Tirupati · Talakona · Vontimitta", [
-          "Standalone booking without Darshan ticket for 2–4 pilgrims, Age 12+.",
-          "Tirupati also supports linked bookings (strictly 2 pilgrims).",
-          "Talakona check-in windows: 05:00–11:59 and 12:00–19:59.",
-        ]));
+        cards.appendChild(makeDossier(rm.tmTitle, rm.tmRules));
+        cards.appendChild(makeDossier(rm.otherTitle, rm.otherRules));
         body.appendChild(cards);
 
-        body.appendChild(makeOrnament("Tariff & Deposit Ledger"));
+        body.appendChild(makeOrnament(rm.ornament));
 
         const bar = el("div", "seg-track");
         const segGlider = el("div", "seg-glider");
@@ -2200,7 +2238,7 @@
         const segBtns = [];
         ["ALL", "TIRUMALA", "TIRUPATI", "TALAKONA", "VONTIMITTA"].forEach((loc) => {
           const active = roomFilter === loc;
-          const b = el("button", "seg-btn" + (active ? " is-active" : ""), loc === "ALL" ? "All Sites (17)" : loc);
+          const b = el("button", "seg-btn" + (active ? " is-active" : ""), loc === "ALL" ? rm.allSites : loc);
           b.type = "button";
           b.setAttribute("data-loc", loc);
           b.addEventListener("click", () => {
@@ -2230,7 +2268,7 @@
         const tbl = el("table", "w-full text-xs border-collapse min-w-[490px] ledger");
         const thead = el("thead");
         const hr = el("tr");
-        [["Code", "text-left"], ["Location", "text-left"], ["Tariff", "text-right"], ["GST", "text-right"], ["Deposit", "text-right"], ["Accommodation", "text-left"]].forEach(([h, al]) => {
+        [[rm.headers[0], "text-left"], [rm.headers[1], "text-left"], [rm.headers[2], "text-right"], [rm.headers[3], "text-right"], [rm.headers[4], "text-right"], [rm.headers[5], "text-left"]].forEach(([h, al]) => {
           const th = el("th", al + " font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
           th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
           hr.appendChild(th);
@@ -2258,12 +2296,12 @@
         fillRoomRows(tbody);
         tbl.appendChild(tbody);
         wrap.appendChild(tbl);
-        body.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
+        body.appendChild(el("div", "table-swipe-hint", U().swipeTable));
         body.appendChild(wrap);
         if (typeof requestAnimationFrame === "function") {
           requestAnimationFrame(() => positionSegGlider(bar, segGlider));
         }
-        const fn = el("p", "text-xs text-center italic font-editorial", "Reference tariff snapshot — live TTD rates and availability apply at booking time.");
+        const fn = el("p", "text-xs text-center italic font-editorial", rm.footnote);
         fn.style.color = "var(--ink-mut)";
         body.appendChild(fn);
         frag.appendChild(body);
@@ -2272,18 +2310,14 @@
 
       function buildSrivari() {
         const frag = document.createDocumentFragment();
+        const sv = U().srivari;
         frag.appendChild(buildChapterBanner(
-          "VII",
-          "Srivari Seva (Voluntary)",
-          "Seven-day devotional service at Tirumala or Tirupati as an Individual (1) or Group (10–15).",
-          [{ text: "Complimentary", tone: "ok" }, { text: "7 Days", tone: "gold" }]
+          "VII", sv.title, sv.sub,
+          [{ text: sv.pills[0], tone: "ok" }, { text: sv.pills[1], tone: "gold" }]
         ));
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
-        stats.appendChild(makeMetric("Individual", "1", "Self profile"));
-        stats.appendChild(makeMetric("Group", "10–15", "Min 10 · Max 15"));
-        stats.appendChild(makeMetric("Srivari Age", "18–60", "Both F&M / Male"));
-        stats.appendChild(makeMetric("Navaneeta Age", "35–50", "Female only"));
+        sv.stats.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
 
         
@@ -2293,7 +2327,7 @@
         const tbl = el("table", "w-full text-xs border-collapse min-w-[460px] ledger");
         const thead = el("thead");
         const hr = el("tr");
-        ["Preset", "Location", "Gender", "Age", "Days", "Reporting"].forEach((h) => {
+        sv.headers.forEach((h) => {
           const th = el("th", "text-left font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
           th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
           hr.appendChild(th);
@@ -2302,11 +2336,7 @@
         tbl.appendChild(thead);
 
         const tbody = el("tbody");
-        [
-          ["Srivari Seva (Both F & M)", "Tirumala / Tirupati", "Both", "18–60", "7", "12:00 PM"],
-          ["Srivari Seva (Male Only)", "Tirumala / Tirupati", "Male Only", "18–60", "7", "12:00 PM"],
-          ["Navaneeta Seva", "Tirumala", "Female Only", "35–50", "7", "2:00–4:00 PM"],
-        ].forEach((cols) => {
+        sv.rows.forEach((cols) => {
           const tr = el("tr", "border-b last:border-b-0");
           tr.style.borderColor = "var(--gold-line)";
           cols.forEach((v, i) => {
@@ -2318,7 +2348,7 @@
         });
         tbl.appendChild(tbody);
         wrap.appendChild(tbl);
-        body.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
+        body.appendChild(el("div", "table-swipe-hint", U().swipeTable));
         body.appendChild(wrap);
         frag.appendChild(body);
         return frag;
@@ -2326,11 +2356,10 @@
 
       function buildChecker() {
         const frag = document.createDocumentFragment();
+        const ck = U().checker;
         frag.appendChild(buildChapterBanner(
-          "IX",
-          "Eligibility Checker & Message Builder",
-          "Validate party size, youngest age, and laddu add-ons instantly, then copy a structured WhatsApp request. Zero Aadhaar collected here.",
-          [{ text: "Live Validator", tone: "gold" }, { text: "Private On-Device", tone: "ok" }]
+          "IX", ck.title, ck.sub,
+          [{ text: ck.pills[0], tone: "gold" }, { text: ck.pills[1], tone: "ok" }]
         ));
         const body = el("div", "p-3.5 sm:p-8 space-y-4 sm:space-y-5");
 
@@ -2345,17 +2374,7 @@
         };
 
         const svcSel = el("select", "w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs rounded-lg sacred-input");
-        [
-          ["sed", "SED ₹300 Darshan (1–6)"],
-          ["spat", "SPAT Padmavathi (1–6)"],
-          ["kalyan", "Arjitha — Kalyanotsavam (2)"],
-          ["supra", "Arjitha — Suprabhatham / Archana (1)"],
-          ["apd", "Angapradakshinam APD (1–2, 12+)"],
-          ["room_tm", "Room — Tirumala Linked (2)"],
-          ["room_free", "Room — Tirupati / Talakona / Vontimitta (2–4, 12+)"],
-          ["srivari_grp", "Srivari Seva — Group (10–15, 18–60)"],
-          ["navaneeta", "Navaneeta Seva — Female (35–50)"],
-        ].forEach(([v, l]) => {
+        ck.options.forEach(([v, l]) => {
           const o = el("option", "", l);
           o.value = v;
           svcSel.appendChild(o);
@@ -2370,16 +2389,16 @@
         const minAgeInp = mkNum(1, 120, 28);
         const ladduInp = mkNum(0, 10, 0);
 
-        form.appendChild(mkField("Service", svcSel));
-        form.appendChild(mkField("Pilgrims", countInp));
-        form.appendChild(mkField("Youngest Age", minAgeInp));
-        form.appendChild(mkField("Extra Laddus (₹50)", ladduInp));
+        form.appendChild(mkField(ck.fields[0], svcSel));
+        form.appendChild(mkField(ck.fields[1], countInp));
+        form.appendChild(mkField(ck.fields[2], minAgeInp));
+        form.appendChild(mkField(ck.fields[3], ladduInp));
         body.appendChild(form);
 
         const resultBox = el("div", "p-5 rounded-xl lux-card space-y-2");
         const msgBox = el("pre", "p-4 rounded-xl border text-xs whitespace-pre-wrap font-mono overflow-x-auto leading-relaxed");
         msgBox.style.cssText = "background: var(--paper-soft); border-color: var(--gold-line); color: var(--ink);";
-        const copyBtn = el("button", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", "Copy WhatsApp Request");
+        const copyBtn = el("button", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", ck.copyBtn);
         copyBtn.type = "button";
 
         function evaluate() {
@@ -2390,33 +2409,34 @@
           const issues = [];
           const label = svcSel.options[svcSel.selectedIndex].textContent;
 
+          const er = ck.errs;
           if (svc === "sed" || svc === "spat") {
-            if (cnt < 1 || cnt > 6) issues.push("Must be 1 to 6 pilgrims.");
-            if (age < 1 || age > 120) issues.push("Age must be between 1 and 120.");
+            if (cnt < 1 || cnt > 6) issues.push(er.sedCount);
+            if (age < 1 || age > 120) issues.push(er.ageRange);
           } else if (svc === "kalyan") {
-            if (cnt !== 2) issues.push("Kalyanotsavam requires strictly 2 pilgrims (couple).");
+            if (cnt !== 2) issues.push(er.kalyan);
           } else if (svc === "supra") {
-            if (cnt !== 1) issues.push("Suprabhatham / Archana / Thomala allows strictly 1 pilgrim.");
+            if (cnt !== 1) issues.push(er.supra);
           } else if (svc === "apd") {
-            if (cnt < 1 || cnt > 2) issues.push("APD supports 1 to 2 pilgrims only.");
-            if (age < 12) issues.push("APD requires minimum age 12+.");
+            if (cnt < 1 || cnt > 2) issues.push(er.apdCount);
+            if (age < 12) issues.push(er.apdAge);
           } else if (svc === "room_tm") {
-            if (cnt !== 2) issues.push("Tirumala room requires strictly 2 pilgrims from a confirmed Darshan Ticket.");
+            if (cnt !== 2) issues.push(er.roomTm);
           } else if (svc === "room_free") {
-            if (cnt < 2 || cnt > 4) issues.push("Standalone room requires 2 to 4 pilgrims.");
-            if (age < 12) issues.push("Standalone room requires age 12+.");
+            if (cnt < 2 || cnt > 4) issues.push(er.roomFreeCount);
+            if (age < 12) issues.push(er.roomFreeAge);
           } else if (svc === "srivari_grp") {
-            if (cnt < 10 || cnt > 15) issues.push("Srivari Group Seva requires 10 to 15 sevaks.");
-            if (age < 18 || age > 60) issues.push("Age must be 18 to 60.");
+            if (cnt < 10 || cnt > 15) issues.push(er.srivariCount);
+            if (age < 18 || age > 60) issues.push(er.srivariAge);
           } else if (svc === "navaneeta") {
-            if (cnt !== 1 && (cnt < 10 || cnt > 15)) issues.push("Choose 1 (Individual) or 10–15 (Group).");
-            if (age < 35 || age > 50) issues.push("Navaneeta Seva requires Female age 35 to 50.");
+            if (cnt !== 1 && (cnt < 10 || cnt > 15)) issues.push(er.navCount);
+            if (age < 35 || age > 50) issues.push(er.navAge);
           }
 
           resultBox.textContent = "";
           const head = el("div", "flex flex-wrap items-center gap-2.5");
-          head.appendChild(makePill(issues.length === 0 ? "ELIGIBLE" : "REVIEW RULES", issues.length === 0 ? "ok" : "err"));
-          head.appendChild(el("span", "font-display text-sm font-semibold", issues.length === 0 ? "Ready to prepare your booking details" : issues.length + " requirement(s) to address"));
+          head.appendChild(makePill(issues.length === 0 ? ck.eligible : ck.review, issues.length === 0 ? "ok" : "err"));
+          head.appendChild(el("span", "font-display text-sm font-semibold", issues.length === 0 ? ck.readyMsg : issues.length + " " + ck.issueSuffix));
           resultBox.appendChild(head);
           if (issues.length > 0) {
             issues.forEach((m) => {
@@ -2425,7 +2445,7 @@
               resultBox.appendChild(e);
             });
           } else {
-            const note = el("div", "text-xs tabular-nums", "Pilgrims: " + cnt + "  ·  Youngest age: " + age + (laddu > 0 ? "  ·  Extra Laddus: " + laddu + " (+₹" + (laddu * 50) + ")" : ""));
+            const note = el("div", "text-xs tabular-nums", ck.summaryFmt.replace("{c}", cnt).replace("{a}", age) + (laddu > 0 ? ck.ladduFmt.replace("{l}", laddu).replace("{p}", laddu * 50) : ""));
             note.style.color = "var(--ink-mut)";
             resultBox.appendChild(note);
           }
@@ -2450,13 +2470,13 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(msgBox.textContent).catch(() => {});
           }
-          copyBtn.textContent = "Copied to Clipboard";
-          setTimeout(() => { copyBtn.textContent = "Copy WhatsApp Request"; }, 1400);
+          copyBtn.textContent = ck.copiedBtn;
+          setTimeout(() => { copyBtn.textContent = ck.copyBtn; }, 1400);
         });
 
         evaluate();
         body.appendChild(resultBox);
-        body.appendChild(makeOrnament("WhatsApp Template"));
+        body.appendChild(makeOrnament(ck.templateOrn));
         body.appendChild(msgBox);
         body.appendChild(copyBtn);
         frag.appendChild(body);
@@ -2501,70 +2521,27 @@
 
         if (activeId === "overview") page.appendChild(buildOverview());
         else if (activeId === "arjitha") page.appendChild(buildArjitha());
-        else if (activeId === "sed") page.appendChild(buildSimpleChapter({
-          num: "III", title: "Special Entry Darshan (₹300)", subtitle: "Srivari Temple Darshan for families and groups up to six under one ticket.",
-          pills: [{ text: "₹300 / Pilgrim", tone: "gold" }, { text: "Max 6", tone: "ok" }],
-          stats: [["Capacity", "1–6", "Single ticket"], ["Ticket Fee", "₹300", "Per pilgrim"], ["Extra Laddus", "0–10", "₹50 each"], ["Release", "10:00 AM", "IST"]],
-          rules: ["Book 1 to 6 pilgrims under one single ticket.", "Hourly slots released across Morning, Afternoon & Evening.", "Aadhaar only; valid Email, 6-digit Pincode, City & State required."],
-          checklist: ["Up to 6 pilgrims: Name, Age, Gender & Aadhaar", "Standard Email, City, State & Pincode", "Optional Extra Laddus & Hundi amount", "WhatsApp number for payment QR"],
-        }));
-        else if (activeId === "spat") page.appendChild(buildSimpleChapter({
-          num: "IV", title: "Padmavathi Ammavari Temple (SPAT)", subtitle: "Special Entry Darshan slots at Tiruchanur with relaxed address requirements.",
-          pills: [{ text: "₹200 / Pilgrim", tone: "gold" }, { text: "1–6 Pilgrims", tone: "ok" }, { text: "Gate No. 3", tone: "neutral" }],
-          stats: [["Capacity", "1–6", "Per booking"], ["Ticket Fee", "₹200", "Per pilgrim"], ["Extra Laddu", "₹25", "Per laddu"], ["Reporting", "Gate No. 3", "Tiruchanur"]],
-          rules: ["Supports 1 to 6 pilgrims per ticket.", "Aadhaar only (12-digit valid).", "Email, Pincode, City & State are not mandatory for SPAT."],
-          checklist: ["Pilgrim Names, Ages & Genders", "12-digit Aadhaar per pilgrim", "Preferred Date & Time Slot (07:00–22:00)", "WhatsApp contact number"],
-        }));
-        else if (activeId === "apd") page.appendChild(buildSimpleChapter({
-          num: "V", title: "General Angapradakshinam", subtitle: "Early-morning complimentary seva with strict age, name, email & unique Aadhaar rules.",
-          pills: [{ text: "Complimentary", tone: "ok" }, { text: "Age 12+", tone: "warn" }],
-          stats: [["Capacity", "1–2", "Strict max"], ["Min Age", "12+", "No children <12"], ["Slot", "01:00 AM", "Early morning"], ["Fee", "₹0", "Free seva"]],
-          rules: ["Strictly 1–2 pilgrims, Age 12 or older.", "Unique 12-digit Aadhaar per pilgrim (no duplicates).", "Name: 2–81 letters and spaces only (no dots or digits).", "Standard email without '+' and 2–4 letter TLD (.com/.in/.org)."],
-          checklist: ["Exact Aadhaar-matching letters-only names", "Standard email (e.g. name@gmail.com)", "6-digit Indian pincode starting 1–9", "City & State (letters/spaces only)"],
-          callout: { title: "Frequent Rejection:", text: "Emails containing '+', initials with a dot ('.'), digits in a name, or anyone under age 12." },
-        }));
+        else if (activeId === "sed") { const d = U().sed; page.appendChild(buildSimpleChapter({ num: "III", title: d.title, subtitle: d.sub, pills: [{ text: d.pills[0], tone: "gold" }, { text: d.pills[1], tone: "ok" }], stats: d.stats, rules: d.rules, checklist: d.checklist })); }
+        else if (activeId === "spat") { const d = U().spat; page.appendChild(buildSimpleChapter({ num: "IV", title: d.title, subtitle: d.sub, pills: [{ text: d.pills[0], tone: "gold" }, { text: d.pills[1], tone: "ok" }, { text: d.pills[2], tone: "neutral" }], stats: d.stats, rules: d.rules, checklist: d.checklist })); }
+        else if (activeId === "apd") { const d = U().apd; page.appendChild(buildSimpleChapter({ num: "V", title: d.title, subtitle: d.sub, pills: [{ text: d.pills[0], tone: "ok" }, { text: d.pills[1], tone: "warn" }], stats: d.stats, rules: d.rules, checklist: d.checklist, callout: { title: d.calloutTitle, text: d.calloutText } })); }
         else if (activeId === "rooms") page.appendChild(buildRooms());
         else if (activeId === "srivari") page.appendChild(buildSrivari());
-        else if (activeId === "checklist") page.appendChild(buildSimpleChapter({
-          num: "VIII", title: "Details Required & Validation Rules", subtitle: "Share these details once in the exact format below so every submission passes TTD checks cleanly. The official TTD payment QR arrives on the same WhatsApp number you share.",
-          pills: [{ text: "Same WhatsApp = Payment QR", tone: "ok" }, { text: "First-Try Pass", tone: "gold" }],
-          stats: [["Contact", "1 Number", "Receives payment QR"], ["Aadhaar", "12 digits", "Unique per pilgrim"], ["Pincode", "6 digits", "Starts 1–9"], ["Laddus", "0–10", "₹50 SED / ₹25 SPAT"]],
-          rules: [
-            "Contact Person & WhatsApp Number: Share the active 10-digit WhatsApp mobile — the official TTD payment QR/link is sent to this SAME number.",
-            "Booking Preference: Exact Service / Temple / Seva (or Room location & type; confirmed Darshan Ticket ID for Tirumala Rooms) plus Date & Slot (+ optional backup).",
-            "Address & Email (optional for SPAT): Standard email without '+' and 2–4 letter domain (e.g. name@gmail.com); City (2–50 letters), State (3–50 letters), 6-digit Pincode starting 1–9.",
-            "Pilgrim Names (APD & Rooms): 2–81 letters and spaces only — match Aadhaar, no dots or digits.",
-          ],
-          checklist: [
-            "1. Contact Person Name + Active 10-digit WhatsApp Number",
-            "2. Service / Temple / Seva + Preferred Date & Slot (+ backup)",
-            "3. Email + City, State & 6-digit Pincode (optional for SPAT)",
-            "4. For each pilgrim: Full Name, Age, Gender (Male/Female/Transgender) & unique 12-digit Aadhaar",
-            "5. Optional Add-ons: Extra Laddus (₹50 SED/Srivari · ₹25 SPAT) & Hundi Offering (₹0+)",
-          ],
-          callout: { title: "Payment Number Rule:", text: "Always provide the WhatsApp number you will keep open at release time (10:00 AM / 3:00 PM IST) — the official TTD payment QR arrives on that same number, with zero advance asked." },
-        }));
+        else if (activeId === "checklist") { const d = U().checklist; page.appendChild(buildSimpleChapter({ num: "VIII", title: d.title, subtitle: d.sub, pills: [{ text: d.pills[0], tone: "ok" }, { text: d.pills[1], tone: "gold" }], stats: d.stats, rules: d.rules, checklist: d.checklist, callout: { title: d.calloutTitle, text: d.calloutText } })); }
         else if (activeId === "checker") page.appendChild(buildChecker());
         else if (activeId === "payment") {
+          const pm = U().payment;
           const frag = buildSimpleChapter({
             num: "X", title: t("payTitle"), subtitle: t("paySub"),
-            pills: [{ text: t("trustTitle"), tone: "ok" }, { text: "Same WhatsApp Number", tone: "gold" }],
-            stats: [["01", "Zero Advance", "₹0 asked upfront"], ["02", "Same Number", "QR sent to your WA"], ["03", "Pay Direct", "Official TTD page"], ["04", "Confirm", "Receipt saved"]],
+            pills: [{ text: t("trustTitle"), tone: "ok" }, { text: pm.pillSame, tone: "gold" }],
+            stats: pm.stats,
             rules: t("payRules"),
-            checklist: ["Keep the SAME WhatsApp number you provided open at 10:00 AM / 3:00 PM IST", "Verify the official TTD merchant name & exact tariff before confirming UPI", "Support in English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം"],
-            callout: { title: "Zero Advance Guarantee:", text: "Never pay an advance deposit to anyone. Pay the exact official TTD tariff directly on the official TTD payment page/QR sent to your same WhatsApp number once generated." },
+            checklist: pm.checklist,
+            callout: { title: pm.calloutTitle, text: pm.calloutText },
           });
-          // Rich expandable FAQ accordion appended cleanly
           const faqWrap = el("div", "px-3.5 sm:px-8 pb-6 sm:pb-8 space-y-3.5 sm:space-y-4");
-          faqWrap.appendChild(makeOrnament("Frequently Asked Questions"));
+          faqWrap.appendChild(makeOrnament(pm.faqTitle));
           const faqCard = el("div", "rounded-xl lux-card overflow-hidden");
-          const faqs = [
-            ["Do I need to pay any advance booking money?", "No — ₹0 advance is ever asked. You pay only after your slot/ticket is generated, directly on the official TTD payment page / verified QR."],
-            ["Which WhatsApp number receives the payment QR?", "The exact 10-digit WhatsApp number you shared with your details. Keep notifications ON during 10:00 AM / 3:00 PM IST so you don't miss the timer."],
-            ["What if my UPI app shows 'Pending'?", "Do not pay a second time. Reply on WhatsApp immediately so status is checked before the payment timer ends."],
-            ["Can I book Tirumala accommodation without a Darshan ticket?", "No — Tirumala Hill Top rooms strictly require a confirmed Darshan Ticket ID and strictly 2 pilgrims from that ticket. For standalone rooms (2–4 pilgrims, age 12+), choose Tirupati, Talakona, or Vontimitta."],
-            ["Which languages are supported?", "Full guidance is available in English, ಕನ್ನಡ (Kannada), తెలుగు (Telugu), हिन्दी (Hindi), मराठी (Marathi), and മലയാളം (Malayalam)."],
-          ];
+          const faqs = pm.faqs;
           faqs.forEach(([q, a], qi) => {
             const item = el("div", "faq-item" + (qi === 0 ? " is-open" : ""));
             const btn = el("button", "w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left transition hover:opacity-90");
@@ -2614,21 +2591,61 @@
         }
         const scale = Math.max(0.08, (idx + 1) / CHAPTERS.length);
         document.getElementById("progressBar").style.transform = "scaleX(" + scale.toFixed(4) + ")";
-        document.getElementById("pageCounter").textContent = "Folio " + CHAPTERS[idx].num + " · " + (idx + 1) + " of " + CHAPTERS.length;
+        document.getElementById("pageCounter").textContent = U().folioWord + " " + CHAPTERS[idx].num + " · " + (idx + 1) + " " + U().ofWord + " " + CHAPTERS.length;
         document.getElementById("prevBtn").textContent = t("prevFolio");
         document.getElementById("nextBtn").textContent = t("nextFolio");
         document.getElementById("prevBtn").disabled = idx <= 0;
         document.getElementById("nextBtn").disabled = idx >= CHAPTERS.length - 1;
       }
 
+      function applyLangChrome() {
+        const u = U();
+        document.documentElement.lang = activeLang;
+        const setT = (id, v) => { const n = document.getElementById(id); if (n && v !== undefined) n.textContent = v; };
+        setT("brandTitleText", u.brandTitle);
+        const _shortCodes = { en: "EN", kn: "ಕ", te: "తె", hi: "हि", mr: "म", ml: "മ" };
+        setT("langShortCode", _shortCodes[activeLang] || "EN");
+        setT("brandSubText", t("brandSub"));
+        setT("indexHeading", t("indexLabel"));
+        setT("drawerIndexHeading", t("indexLabel"));
+        setT("curtainMantraText", u.mantra);
+        setT("doorsBtnText", u.doors);
+        setT("mobileDoorsBtnText", u.doors);
+        setT("foliosBtnText", u.folios);
+        setT("closeDrawerBtn", u.close);
+        setT("closeMobileSearchBtn", u.done);
+        setT("clearSearchBtn", u.clear);
+        setT("bannerOpenLabel", u.bannerOpen);
+        setT("bannerBodyText", u.bannerText);
+        setT("bannerArjithaBtn", u.bannerArjitha);
+        setT("bannerSedBtn", u.bannerSed);
+        setT("conciergeKicker", u.conciergeKicker);
+        setT("conciergeTitle", u.conciergeTitle);
+        setT("conciergeBtn", u.conciergeBtn);
+        setT("conciergeNote", u.conciergeNote);
+        setT("footerTitle", u.footerTitle);
+        setT("footerDesc", u.footerDesc);
+        const sDesk = document.getElementById("searchInput"); if (sDesk) sDesk.placeholder = u.searchPh;
+        const sMob = document.getElementById("mobileSearchInput"); if (sMob) sMob.placeholder = u.searchPh;
+        document.querySelectorAll("[data-chapter-id]").forEach((btn) => {
+          const sp = btn.querySelector(".ch-title-label");
+          if (sp) sp.textContent = chapTitle(btn.getAttribute("data-chapter-id"));
+        });
+        document.querySelectorAll("[data-rail-id]").forEach((pill) => {
+          const cid = pill.getAttribute("data-rail-id");
+          const ch = CHAPTERS.find((x) => x.id === cid);
+          if (ch) pill.textContent = ch.num + " · " + chapTitle(cid);
+        });
+        const curTheme = document.documentElement.getAttribute("data-t-theme") || "ivory";
+        const tLbl = curTheme === "ivory" ? u.themeSanctum : u.themeIvory;
+        setT("themeBtnText", tLbl);
+        setT("mobileThemeBtnText", tLbl);
+      }
+      document.getElementById("langSelect").value = activeLang;
       document.getElementById("langSelect").addEventListener("change", (e) => {
-        activeLang = e.target.value || "en";
-        const subEl = document.getElementById("brandSubText");
-        if (subEl) subEl.textContent = t("brandSub");
-        const idxEl = document.getElementById("indexHeading");
-        if (idxEl) idxEl.textContent = t("indexLabel");
-        const mantraEl = document.getElementById("curtainMantraText");
-        if (mantraEl) mantraEl.textContent = activeLang === "en" ? "ఓం నమో వేంకటేశాయ" : String(t("brandSub")).split(" · ")[0];
+        activeLang = UI_PACK[e.target.value] ? e.target.value : "en";
+        try { localStorage.setItem("tg_lang", activeLang); } catch (_) {}
+        applyLangChrome();
         renderChapter({ langSwitch: true });
       });
 
@@ -2653,7 +2670,7 @@
           const n = el("span", "font-display font-semibold w-7 shrink-0", c.num);
           n.style.color = "var(--gold)";
           b.appendChild(n);
-          b.appendChild(el("span", "truncate", c.title));
+          b.appendChild(el("span", "ch-title-label truncate", chapTitle(c.id)));
           b.addEventListener("click", () => goTo(c.id));
           container.appendChild(b);
         });
@@ -2665,7 +2682,7 @@
       const mobileRail = document.getElementById("mobileFolioRail");
       if (mobileRail) {
         CHAPTERS.forEach((c) => {
-          const p = el("button", "rail-pill", c.num + " · " + c.title.replace("₹300 Darshan", "₹300").replace(" - Padmavathi", ""));
+          const p = el("button", "rail-pill", c.num + " · " + chapTitle(c.id));
           p.type = "button";
           p.setAttribute("data-rail-id", c.id);
           p.addEventListener("click", () => goTo(c.id));
@@ -2674,7 +2691,7 @@
       }
 
       const syncThemeIcon = (theme) => {
-        const label = theme === "ivory" ? "Sanctum" : "Ivory";
+        const label = theme === "ivory" ? U().themeSanctum : U().themeIvory;
         const iconName = theme === "ivory" ? "moon" : "sun";
         const host = document.getElementById("themeIconHost");
         if (host) { host.textContent = ""; host.appendChild(makeIcon(iconName, 14)); }
@@ -2759,16 +2776,16 @@
         const q = String(rawVal || "").trim().toLowerCase();
         searchList.textContent = "";
         if (!q) { searchBox.classList.add("hidden"); return; }
-        const hits = CHAPTERS.filter((c) => (c.title + " " + c.keywords).toLowerCase().includes(q));
+        const hits = CHAPTERS.filter((c) => (c.title + " " + chapTitle(c.id) + " " + c.keywords).toLowerCase().includes(q));
         searchBox.classList.remove("hidden");
-        searchTitle.textContent = hits.length + " matching folio(s) for \"" + q + "\"";
+        searchTitle.textContent = hits.length + " " + U().matchSuffix + " \"" + q + "\"";
         hits.forEach((h) => {
           const b = el("button", "text-left p-3 rounded-xl lux-card lux-card-hover text-xs");
           b.type = "button";
-          const n = el("span", "font-display font-semibold mr-2", "Folio " + h.num);
+          const n = el("span", "font-display font-semibold mr-2", U().folioWord + " " + h.num);
           n.style.color = "var(--gold)";
           b.appendChild(n);
-          b.appendChild(el("span", "font-medium", h.title));
+          b.appendChild(el("span", "font-medium", chapTitle(h.id)));
           b.addEventListener("click", () => {
             searchBox.classList.add("hidden");
             if (searchInp) searchInp.value = "";
@@ -2820,6 +2837,7 @@
       const _headerFace = document.getElementById("headerFaceImg");
       if (_curtainFace && _headerFace && _curtainFace.src) _headerFace.src = _curtainFace.src;
 
+      applyLangChrome();
       renderChapter();
 
       // Heirloom Garbhagriha Sanctum Doors controller (fast 1.1s GPU slide, zero glow/residue)
