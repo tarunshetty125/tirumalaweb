@@ -676,11 +676,119 @@
       .hdr-brand-sub { display: block; font-size: 10.5px; }
     }
 
-    /* Live Booking Availability Banner */
+    /* Live Booking Availability Banner (pure CSS, zero Tailwind conflicts, zero truncation) */
     .booking-alert-bar {
-      background: linear-gradient(90deg, #0E261A 0%, #153A27 50%, #0E261A 100%);
+      background: linear-gradient(90deg, #0E261A 0%, #163C29 50%, #0E261A 100%);
       border-bottom: 1px solid rgba(134, 239, 172, 0.28);
       color: #ECFDF5;
+    }
+    .booking-alert-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .booking-alert-msg {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .booking-alert-copy {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .booking-open-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: #F6DD93;
+      background: rgba(246, 221, 147, 0.12);
+      border: 1px solid rgba(246, 221, 147, 0.34);
+    }
+    .booking-alert-text {
+      white-space: nowrap;
+      font-weight: 500;
+      color: #ECFDF5;
+    }
+    .booking-alert-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .booking-alert-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #DCFCE7;
+      border: 1px solid rgba(220, 252, 231, 0.28);
+      background: transparent;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+    .booking-alert-close:hover { opacity: 1; }
+    @media (max-width: 639px) {
+      .booking-alert-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 12px;
+        gap: 7px;
+      }
+      .booking-alert-msg {
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .booking-alert-copy {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .booking-open-chip {
+        font-size: 10px;
+        padding: 2px 7px;
+      }
+      .booking-alert-text {
+        white-space: normal;
+        line-height: 1.25;
+      }
+      .booking-alert-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .booking-alert-right .booking-alert-pill {
+        width: 100%;
+        height: 28px;
+        justify-content: center;
+      }
+    }
+    @media (min-width: 640px) {
+      .booking-alert-mobile-x { display: none; }
+    }
+    @media (max-width: 639px) {
+      .booking-alert-desktop-x { display: none; }
     }
     @keyframes openDotPulse {
       0%, 100% { transform: scale(1); opacity: 0.9; }
@@ -826,32 +934,6 @@
         white-space: nowrap;
       }
 
-      /* Slim compact booking ribbon on narrow screens (no bloated stacked pills) */
-      .booking-alert-inner {
-        position: relative;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-        padding-top: 7px;
-        padding-bottom: 7px;
-        padding-right: 36px;
-      }
-      .booking-alert-actions {
-        margin-left: 16px;
-        gap: 10px;
-      }
-      .booking-alert-actions .booking-alert-pill {
-        height: 24px;
-        padding: 0 9px;
-        font-size: 11px;
-      }
-      #closeBookingBannerBtn {
-        position: absolute;
-        top: 6px;
-        right: 8px;
-        width: 24px;
-        height: 24px;
-      }
     }
 
     /* FAQ smooth disclosure */
@@ -1174,29 +1256,29 @@
 
   <!-- Live Booking Availability Banner -->
   <div id="bookingAlertBanner" class="booking-alert-bar relative z-20" role="status" aria-live="polite">
-    <div class="booking-alert-inner max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
-        <span class="relative inline-flex w-2.5 h-2.5 shrink-0 items-center justify-center" aria-hidden="true">
-          <span class="open-dot-ring absolute inset-0 rounded-full" style="background: #4ADE80;"></span>
-          <span class="relative w-2 h-2 rounded-full" style="background: #86EFAC;"></span>
-        </span>
-        <span class="flex items-center gap-1.5 min-w-0 text-[11px] sm:text-xs leading-none whitespace-nowrap overflow-hidden">
-          <strong id="bannerOpenLabel" class="font-semibold tracking-wide whitespace-nowrap shrink-0" style="color: #F6DD93;">BOOKING OPEN</strong>
-          <span class="shrink-0" style="color: rgba(236, 253, 245, 0.45);">·</span>
-          <span id="bannerBodyText" class="truncate">Arjitha Seva (March) &amp; SED ₹300</span>
-        </span>
+    <div class="booking-alert-inner">
+      <div class="booking-alert-msg">
+        <div class="booking-alert-copy">
+          <span class="booking-open-chip">
+            <span class="relative inline-flex w-2 h-2 shrink-0 items-center justify-center" aria-hidden="true">
+              <span class="open-dot-ring absolute inset-0 rounded-full" style="background: #4ADE80;"></span>
+              <span class="relative w-1.5 h-1.5 rounded-full" style="background: #86EFAC;"></span>
+            </span>
+            <span id="bannerOpenLabel">BOOKING OPEN</span>
+          </span>
+          <span id="bannerBodyText" class="booking-alert-text">Arjitha Seva (March) &amp; SED ₹300</span>
+        </div>
+        <button type="button" class="booking-alert-close booking-alert-mobile-x" data-close-banner aria-label="Dismiss booking banner">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
-      <div class="booking-alert-actions flex items-center gap-1.5 shrink-0 ml-auto">
+      <div class="booking-alert-right">
         <button id="bannerArjithaBtn" type="button" data-banner-jump="arjitha" class="booking-alert-pill">Arjitha Seva →</button>
         <button id="bannerSedBtn" type="button" data-banner-jump="sed" class="booking-alert-pill booking-alert-pill-alt">SED ₹300 →</button>
-        <button
-          id="closeBookingBannerBtn"
-          type="button"
-          class="w-7 h-7 rounded-full inline-flex items-center justify-center transition hover:opacity-100 opacity-75"
-          style="color: #DCFCE7; border: 1px solid rgba(220, 252, 231, 0.25);"
-          aria-label="Dismiss booking banner"
-        >
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <button id="closeBookingBannerBtn" type="button" class="booking-alert-close booking-alert-desktop-x" data-close-banner aria-label="Dismiss booking banner">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/>
           </svg>
         </button>
@@ -2836,11 +2918,10 @@
       document.querySelectorAll("[data-banner-jump]").forEach((btn) => {
         btn.addEventListener("click", () => goTo(btn.getAttribute("data-banner-jump")));
       });
-      const closeBannerBtn = document.getElementById("closeBookingBannerBtn");
       const bookingBanner = document.getElementById("bookingAlertBanner");
-      if (closeBannerBtn && bookingBanner) {
-        closeBannerBtn.addEventListener("click", () => bookingBanner.classList.add("hidden"));
-      }
+      document.querySelectorAll("[data-close-banner]").forEach((btn) => {
+        btn.addEventListener("click", () => { if (bookingBanner) bookingBanner.classList.add("hidden"); });
+      });
       const drawerEl = document.getElementById("mobileDrawer");
       document.getElementById("drawerBtn").addEventListener("click", () => {
         drawerEl.classList.remove("hidden");
