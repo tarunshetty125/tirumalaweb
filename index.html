@@ -1153,6 +1153,426 @@
       border-color: var(--gold-foil);
       box-shadow: 0 0 0 3px var(--gold-soft);
     }
+
+    /* SaaS Presentation Animated 4-Step Payment Flow */
+    .pf-shell {
+      border-radius: 18px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      overflow: hidden;
+      box-shadow: 0 18px 42px -22px rgba(24, 6, 8, 0.42);
+    }
+    .pf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--gold-line);
+      background: var(--paper-soft);
+    }
+    .pf-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pf-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22C55E;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      animation: pfPulseDot 1.9s ease-in-out infinite;
+    }
+    .pf-shell.is-paused .pf-live-dot { animation: none; opacity: 0.55; }
+    @keyframes pfPulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.65; }
+    }
+    .pf-kicker {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pf-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pf-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--ink-mut);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pf-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--crimson);
+      background: var(--paper-elev);
+      border: 1px solid var(--gold-line-hi);
+      transition: background 140ms ease, opacity 140ms ease;
+    }
+    .pf-toggle-btn:hover { opacity: 0.88; }
+    .pf-stage {
+      position: relative;
+      min-height: 248px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 64% 62% at 78% 48%, rgba(34, 197, 94, 0.13) 0%, transparent 72%),
+        radial-gradient(ellipse 58% 66% at 18% 18%, rgba(232, 197, 110, 0.14) 0%, transparent 70%),
+        radial-gradient(rgba(234, 208, 144, 0.14) 1px, transparent 1px),
+        linear-gradient(148deg, #21070A 0%, #140406 54%, #0C1A13 100%);
+      background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
+    }
+    .pf-preview-tag {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      z-index: 5;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(242, 224, 178, 0.48);
+      pointer-events: none;
+    }
+    .pf-slide {
+      position: absolute;
+      inset: 0;
+      padding: 24px 28px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 22px;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.985);
+      pointer-events: none;
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .pf-slide.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .pf-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+    .pf-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #F8DF95;
+      background: rgba(232, 197, 110, 0.13);
+      border: 1px solid rgba(242, 211, 130, 0.38);
+    }
+    .pf-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FCF2D8;
+      letter-spacing: -0.01em;
+    }
+    .pf-sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #86EFAC;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.34);
+    }
+    .pf-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(243, 229, 196, 0.78);
+      max-width: 340px;
+    }
+    .pf-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+    }
+    .pf-mock-card {
+      position: relative;
+      width: 100%;
+      max-width: 286px;
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: linear-gradient(165deg, rgba(255, 248, 228, 0.09) 0%, rgba(20, 8, 10, 0.72) 100%);
+      border: 1px solid rgba(242, 211, 130, 0.32);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+    .pf-zero-val {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: #F8DF95;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .pf-flow-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .pf-flow-chip {
+      text-align: center;
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #E7D5AE;
+      background: rgba(255, 248, 228, 0.06);
+      border: 1px solid rgba(232, 197, 110, 0.24);
+      opacity: 0.35;
+      transform: translate3d(0, 4px, 0);
+    }
+    .pf-slide.is-active .pf-flow-chip {
+      animation: pfChipPop 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .pf-slide.is-active .pf-flow-chip:nth-child(2) { animation-delay: 220ms; }
+    .pf-slide.is-active .pf-flow-chip:nth-child(3) { animation-delay: 440ms; }
+    @keyframes pfChipPop {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .pf-wa-bubble {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 12px 12px 12px 4px;
+      background: rgba(22, 102, 58, 0.32);
+      border: 1px solid rgba(110, 231, 183, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translate3d(0, 8px, 0);
+      opacity: 0;
+    }
+    .pf-slide.is-active .pf-wa-bubble {
+      animation: pfBubbleIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+    @keyframes pfBubbleIn {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .pf-qr-box {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      padding: 5px;
+      border-radius: 10px;
+      background: #FFFDF7;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pf-qr-scan-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin: 8px auto 0;
+      padding: 6px;
+      border-radius: 12px;
+      background: #FFFDF7;
+      overflow: hidden;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+    .pf-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #16A34A 50%, transparent 100%);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+      transform: translate3d(0, 4px, 0);
+    }
+    .pf-slide.is-active .pf-scan-beam {
+      animation: pfScan 2.2s ease-in-out infinite;
+    }
+    .pf-shell.is-paused .pf-scan-beam { animation-play-state: paused; }
+    @keyframes pfScan {
+      0%, 100% { transform: translate3d(0, 6px, 0); }
+      50% { transform: translate3d(0, 72px, 0); }
+    }
+    .pf-check-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-check-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1.5px solid rgba(242, 211, 130, 0.65);
+      opacity: 0;
+    }
+    .pf-slide.is-active .pf-check-ring {
+      animation: pfRingOut 1.8s ease-out infinite;
+    }
+    .pf-shell.is-paused .pf-check-ring { animation-play-state: paused; }
+    @keyframes pfRingOut {
+      0% { transform: scale(0.9); opacity: 0.78; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+    .pf-check-core {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #22C55E 0%, #15803D 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.42);
+    }
+    .pf-check-path {
+      stroke-dasharray: 32;
+      stroke-dashoffset: 32;
+    }
+    .pf-slide.is-active .pf-check-path {
+      animation: pfDrawCheck 520ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+    }
+    @keyframes pfDrawCheck { to { stroke-dashoffset: 0; } }
+    .pf-stub-rule {
+      border-top: 1px dashed rgba(232, 197, 110, 0.35);
+      margin: 10px 0 8px;
+    }
+    .pf-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--gold-line);
+      background: var(--paper-elev);
+    }
+    .pf-tab {
+      position: relative;
+      padding: 11px 12px 13px;
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-right: 1px solid var(--gold-line);
+      background: transparent;
+      transition: background 150ms ease;
+    }
+    .pf-tab:last-child { border-right: 0; }
+    .pf-tab:hover { background: var(--gold-soft); }
+    .pf-tab.is-active { background: var(--crimson-soft); }
+    .pf-tab-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .pf-tab-lbl {
+      margin-top: 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pf-tab.is-active .pf-tab-lbl { color: var(--crimson); }
+    .pf-tab-sub {
+      margin-top: 1px;
+      font-size: 10.5px;
+      color: var(--ink-mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pf-tab-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(154, 113, 34, 0.12);
+      overflow: hidden;
+    }
+    .pf-tab-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #B8872B 0%, #F4D88A 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .pf-tab.is-done .pf-tab-fill { transform: scaleX(1); }
+    .pf-tab.is-active .pf-tab-fill {
+      animation: pfFill 3600ms linear forwards;
+    }
+    .pf-shell.is-paused .pf-tab.is-active .pf-tab-fill {
+      animation-play-state: paused;
+    }
+    @keyframes pfFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (max-width: 639px) {
+      .pf-stage { min-height: 368px; }
+      .pf-slide {
+        grid-template-columns: 1fr;
+        align-content: space-between;
+        padding: 18px 16px 26px;
+        gap: 14px;
+      }
+      .pf-copy { align-items: center; text-align: center; gap: 6px; }
+      .pf-desc { max-width: 300px; font-size: 12px; }
+      .pf-visual { min-height: 158px; }
+      .pf-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pf-tab:nth-child(2) { border-right: 0; }
+      .pf-tab:nth-child(1), .pf-tab:nth-child(2) { border-bottom: 1px solid var(--gold-line); }
+      .pf-tab { padding: 9px 10px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pf-slide, .pf-live-dot, .pf-flow-chip, .pf-wa-bubble, .pf-scan-beam, .pf-check-ring, .pf-check-path, .pf-tab-fill {
+        animation: none !important;
+        transition: none !important;
+      }
+      .pf-wa-bubble, .pf-flow-chip { opacity: 1; transform: none; }
+      .pf-check-path { stroke-dashoffset: 0; }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -1430,19 +1850,6 @@
           No advance booking money is ever asked — pay directly on the official TTD payment page via the QR sent to your same WhatsApp number. Independent pilgrim reference handbook; live TTD rules &amp; tariffs apply.
         </div>
         <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
-          <a
-            id="footerWaLink"
-            href="https://wa.me/918296974406?text=Hi%2C%20I%27m%20looking%20for%20TTD%20tickets"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition hover:opacity-90"
-            style="background: rgba(25, 135, 84, 0.14); border: 1px solid rgba(40, 167, 69, 0.45); color: var(--ok);"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
-            </svg>
-            <span id="footerWaText">Chat on WhatsApp · +91 82969 74406</span>
-          </a>
           <a
             id="footerIgLink"
             href="https://www.instagram.com/tarunshettyy/"
@@ -2134,24 +2541,7 @@
         secondary.type = "button";
         secondary.style.cssText = "color: #F5E6C1; border: 1px solid rgba(234, 208, 144, 0.45); background: rgba(255, 248, 224, 0.06);";
         secondary.addEventListener("click", () => goTo("rooms"));
-        const CONTACT_LABELS = {
-          en: "Contact Us",
-          kn: "ಸಂಪರ್ಕಿಸಿ",
-          te: "సంప్రదించండి",
-          hi: "संपर्क करें",
-          mr: "संपर्क साधा",
-          ml: "ബന്ധപ്പെടുക",
-        };
-        const contactBtn = el("a", "px-4 sm:px-6 py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-1.5 transition hover:opacity-90 whitespace-nowrap");
-        contactBtn.href = "https://wa.me/918296974406?text=Hi%2C%20I%27m%20looking%20for%20TTD%20tickets";
-        contactBtn.target = "_blank";
-        contactBtn.rel = "noopener noreferrer";
-        contactBtn.style.cssText = "color: #ECFDF5; border: 1px solid rgba(134, 239, 172, 0.52); background: linear-gradient(180deg, rgba(28, 118, 72, 0.88) 0%, rgba(18, 82, 49, 0.92) 100%);";
-        const waIco = svgEl("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
-        waIco.appendChild(svgEl("path", { d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" }));
-        contactBtn.appendChild(waIco);
-        contactBtn.appendChild(el("span", "", CONTACT_LABELS[activeLang] || CONTACT_LABELS.en));
-        const igBtn = el("a", "col-span-2 px-4 sm:px-5 py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-1.5 transition hover:opacity-90 whitespace-nowrap");
+        const igBtn = el("a", "px-4 sm:px-5 py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-1.5 transition hover:opacity-90 whitespace-nowrap");
         igBtn.href = "https://www.instagram.com/tarunshettyy/";
         igBtn.target = "_blank";
         igBtn.rel = "noopener noreferrer";
@@ -2161,10 +2551,10 @@
         igIco.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4.2" }));
         igIco.appendChild(svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.8", fill: "currentColor", stroke: "none" }));
         igBtn.appendChild(igIco);
-        igBtn.appendChild(el("span", "", "Instagram · @tarunshettyy"));
+        igBtn.appendChild(el("span", "sm:hidden", "@tarunshettyy"));
+        igBtn.appendChild(el("span", "hidden sm:inline", "Instagram · @tarunshettyy"));
         actions.appendChild(primary);
         actions.appendChild(secondary);
-        actions.appendChild(contactBtn);
         actions.appendChild(igBtn);
         content.appendChild(actions);
 
@@ -2199,6 +2589,9 @@
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         U().kpisOverview.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
+
+        // SaaS-Style Animated 4-Step Payment Flow Presentation
+        body.appendChild(buildPaymentFlowShowcase(U().payment.stats));
 
         // Daily Release Schedule Ribbon
         const sched = el("div", "p-4 rounded-xl lux-surface space-y-3");
@@ -2286,9 +2679,13 @@
         const frag = document.createDocumentFragment();
         frag.appendChild(buildChapterBanner(cfg.num, cfg.title, cfg.subtitle, cfg.pills));
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
-        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
-        cfg.stats.forEach((s) => stats.appendChild(makeMetric(s[0], s[1], s[2])));
-        body.appendChild(stats);
+        if (cfg.customTop) {
+          body.appendChild(cfg.customTop);
+        } else if (cfg.stats) {
+          const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
+          cfg.stats.forEach((s) => stats.appendChild(makeMetric(s[0], s[1], s[2])));
+          body.appendChild(stats);
+        }
         const cols = el("div", "grid grid-cols-1 md:grid-cols-2 gap-4");
         cols.appendChild(makeDossier(U().rulesHeading, cfg.rules));
         cols.appendChild(makeDossier(U().checklistHeading, cfg.checklist));
@@ -2606,19 +3003,19 @@
         const resultBox = el("div", "p-5 rounded-xl lux-card space-y-2");
         const msgBox = el("pre", "p-4 rounded-xl border text-xs whitespace-pre-wrap font-mono overflow-x-auto leading-relaxed");
         msgBox.style.cssText = "background: var(--paper-soft); border-color: var(--gold-line); color: var(--ink);";
-        const WA_NUMBER = "918296974406";
-        const WA_BTN_LABELS = {
-          en: "Send on WhatsApp →",
-          kn: "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ →",
-          te: "WhatsApp లో పంపండి →",
-          hi: "WhatsApp पर भेजें →",
-          mr: "WhatsApp वर पाठवा →",
-          ml: "WhatsApp-ൽ അയയ്ക്കുക →",
+        const IG_BTN_LABELS = {
+          en: "DM on Instagram · @tarunshettyy →",
+          kn: "Instagram ನಲ್ಲಿ DM ಮಾಡಿ →",
+          te: "Instagram లో DM చేయండి →",
+          hi: "Instagram पर DM करें →",
+          mr: "Instagram वर DM करा →",
+          ml: "Instagram-ൽ DM ചെയ്യൂ →",
         };
-        const waBtn = el("a", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full inline-flex items-center justify-center gap-2 transition hover:opacity-90", WA_BTN_LABELS[activeLang] || WA_BTN_LABELS.en);
-        waBtn.target = "_blank";
-        waBtn.rel = "noopener noreferrer";
-        waBtn.style.cssText = "background: linear-gradient(180deg, #1E7E4E 0%, #145A37 100%); color: #ECFDF5; border: 1px solid rgba(134, 239, 172, 0.52); box-shadow: 0 6px 16px -8px rgba(20, 90, 55, 0.65);";
+        const igCheckBtn = el("a", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full inline-flex items-center justify-center gap-2 transition hover:opacity-90", IG_BTN_LABELS[activeLang] || IG_BTN_LABELS.en);
+        igCheckBtn.href = "https://www.instagram.com/tarunshettyy/";
+        igCheckBtn.target = "_blank";
+        igCheckBtn.rel = "noopener noreferrer";
+        igCheckBtn.style.cssText = "background: linear-gradient(180deg, rgba(162, 34, 96, 0.88) 0%, rgba(102, 20, 62, 0.94) 100%); color: #FCE7F3; border: 1px solid rgba(244, 114, 182, 0.52);";
         const copyBtn = el("button", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", ck.copyBtn);
         copyBtn.type = "button";
 
@@ -2685,7 +3082,6 @@
             "Pilgrim List (repeat for each): Name, Age, Gender, 12-digit Aadhaar (share privately on WhatsApp)",
             "Payment: Zero advance — payment QR arrives on the SAME WhatsApp number above; pay directly on the official TTD payment page.",
           ].join("\n");
-          waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msgBox.textContent);
         }
 
         [svcSel, countInp, minAgeInp, ladduInp].forEach((n) => n.addEventListener("input", evaluate));
@@ -2702,11 +3098,274 @@
         body.appendChild(makeOrnament(ck.templateOrn));
         body.appendChild(msgBox);
         const btnRow = el("div", "flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5");
-        btnRow.appendChild(waBtn);
+        btnRow.appendChild(igCheckBtn);
         btnRow.appendChild(copyBtn);
         body.appendChild(btnRow);
         frag.appendChild(body);
         return frag;
+      }
+
+      const PAY_FLOW_COPY = {
+        en: { heading: "How Payment Works", play: "Play", pause: "Pause", preview: "Illustrative preview", descs: ["No deposit or booking fee upfront. Your money stays with you until your slot is ready.", "The payment QR is sent straight to the same WhatsApp number you shared.", "Verify the official TTD merchant name and exact tariff before paying via UPI.", "Payment completes on TTD's page and your official receipt stays saved safely."] },
+        kn: { heading: "ಪಾವತಿ ಹೇಗೆ ನಡೆಯುತ್ತದೆ", play: "ಪ್ಲೇ", pause: "ವಿರಾಮ", preview: "ಮಾದರಿ ಪೂರ್ವವೀಕ್ಷಣೆ", descs: ["ಯಾವುದೇ ಮುಂಗಡ ಶುಲ್ಕವಿಲ್ಲ. ಸ್ಲಾಟ್ ಸಿದ್ಧವಾಗುವವರೆಗೆ ಹಣ ನಿಮ್ಮಲ್ಲೇ ಇರುತ್ತದೆ.", "ಪಾವತಿ QR ನೀವು ನೀಡಿದ ಅದೇ WhatsApp ಸಂಖ್ಯೆಗೆ ನೇರವಾಗಿ ಬರುತ್ತದೆ.", "UPI ಪಾವತಿಗೂ ಮೊದಲು ಅಧಿಕೃತ TTD ಹೆಸರು ಮತ್ತು ನಿಖರ ಮೊತ್ತ ಪರಿಶೀಲಿಸಿ.", "TTD ಪುಟದಲ್ಲೇ ಪಾವತಿ ಪೂರ್ಣಗೊಂಡು ಅಧಿಕೃತ ರಸೀದಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ."] },
+        te: { heading: "చెల్లింపు విధానం", play: "ప్లే", pause: "విరామం", preview: "నమూనా ప్రివ్యూ", descs: ["ముందస్తు చెల్లింపు ఏమీ లేదు. స్లాట్ సిద్ధమయ్యే వరకు మీ డబ్బు మీ వద్దే ఉంటుంది.", "పేమెంట్ QR మీరు ఇచ్చిన అదే WhatsApp నంబర్‌కు నేరుగా వస్తుంది.", "UPI చెల్లించే ముందు అధికారిక TTD పేరు, సరైన మొత్తాన్ని నిర్ధారించుకోండి.", "TTD పేజీలోనే చెల్లింపు పూర్తయి రసీదు సురక్షితంగా సేవ్ అవుతుంది."] },
+        hi: { heading: "भुगतान कैसे होता है", play: "चलाएँ", pause: "रोकें", preview: "सांकेतिक झलक", descs: ["कोई एडवांस शुल्क नहीं। स्लॉट तैयार होने तक पैसा आपके पास ही रहता है।", "पेमेंट QR सीधे आपके दिए उसी WhatsApp नंबर पर भेजा जाता है।", "UPI करने से पहले आधिकारिक TTD नाम और सही शुल्क की जांच करें।", "TTD पेज पर भुगतान पूरा होता है और आधिकारिक रसीद सुरक्षित रहती है।"] },
+        mr: { heading: "पेमेंट प्रक्रिया", play: "सुरू", pause: "थांबवा", preview: "नमुना झलक", descs: ["कोणतेही आगाऊ शुल्क नाही. स्लॉट तयार होईपर्यंत पैसे तुमच्याकडेच राहतात.", "पेमेंट QR तुम्ही दिलेल्या त्याच WhatsApp नंबरवर थेट पाठवला जातो.", "UPI करण्यापूर्वी अधिकृत TTD नाव आणि अचूक शुल्क तपासा.", "TTD पेजवर पेमेंट पूर्ण होऊन अधिकृत पावती सुरक्षित राहते."] },
+        ml: { heading: "പേയ്‌മെന്റ് രീതി", play: "പ്ലേ", pause: "നിർത്തുക", preview: "മാതൃകാ പ്രിവ്യൂ", descs: ["മുൻകൂർ പണമൊന്നും വാങ്ങുന്നില്ല. സ്ലോട്ട് തയ്യാറാകുന്നതുവരെ പണം നിങ്ങളുടെ കൈയിലായിരിക്കും.", "നിങ്ങൾ നൽകിയ അതേ WhatsApp നമ്പറിലേക്ക് പേയ്‌മെന്റ് QR നേരിട്ട് എത്തും.", "UPI അടയ്ക്കുന്നതിന് മുമ്പ് ഔദ്യോഗിക TTD പേരും കൃത്യമായ തുകയും ഉറപ്പാക്കുക.", "TTD പേജിൽ പേയ്‌മെന്റ് പൂർത്തിയായി ഔദ്യോഗിക രസീത് സുരക്ഷിതമായിരിക്കും."] },
+      };
+
+      let stopActivePaymentFlow = null;
+
+      function makeMiniQrSvg(px) {
+        const q = svgEl("svg", { width: String(px), height: String(px), viewBox: "0 0 21 21", fill: "#1B120E", "aria-hidden": "true" });
+        const drawFinder = (ox, oy) => {
+          q.appendChild(svgEl("rect", { x: ox, y: oy, width: 7, height: 7, rx: 1, fill: "none", stroke: "#1B120E", "stroke-width": 1.6 }));
+          q.appendChild(svgEl("rect", { x: ox + 2.2, y: oy + 2.2, width: 2.6, height: 2.6, rx: 0.4, fill: "#1B120E" }));
+        };
+        drawFinder(1, 1); drawFinder(13, 1); drawFinder(1, 13);
+        [[9,2],[11,2],[9,4],[10,5],[11,6],[2,9],[4,9],[6,9],[9,9],[11,9],[13,9],[16,9],[18,9],[9,11],[12,11],[14,11],[17,11],[10,13],[13,13],[15,13],[18,13],[9,15],[12,15],[16,15],[19,15],[10,17],[14,17],[17,17],[11,19],[15,19],[18,19]].forEach(([x, y]) => {
+          q.appendChild(svgEl("rect", { x, y, width: 1.5, height: 1.5, rx: 0.2 }));
+        });
+        return q;
+      }
+
+      function buildPaymentFlowVisual(idx) {
+        const wrap = el("div", "pf-visual");
+        const card = el("div", "pf-mock-card");
+        if (idx === 0) {
+          const top = el("div", "flex items-center justify-between gap-2");
+          const shield = el("div", "flex items-center gap-2 text-xs font-semibold");
+          shield.style.color = "#F8DF95";
+          const sIco = svgEl("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round" });
+          sIco.appendChild(svgEl("path", { d: "M12 3l7 3v5c0 5-3.2 8.8-7 10-3.8-1.2-7-5-7-10V6l7-3Z" }));
+          sIco.appendChild(svgEl("path", { d: "M9 12l2 2 4-4" }));
+          shield.appendChild(sIco);
+          shield.appendChild(el("span", "", "ADVANCE DUE"));
+          const badge = el("span", "px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider", "PROTECTED");
+          badge.style.cssText = "color: #86EFAC; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(134, 239, 172, 0.35);";
+          top.appendChild(shield);
+          top.appendChild(badge);
+          card.appendChild(top);
+          const mid = el("div", "mt-3 flex items-baseline gap-2");
+          mid.appendChild(el("span", "pf-zero-val", "₹0"));
+          const note = el("span", "text-xs font-medium", "upfront");
+          note.style.color = "rgba(243, 229, 196, 0.72)";
+          mid.appendChild(note);
+          card.appendChild(mid);
+          const chips = el("div", "pf-flow-chips");
+          ["1. Slot", "2. Ticket", "3. Pay"].forEach((lbl) => chips.appendChild(el("div", "pf-flow-chip", lbl)));
+          card.appendChild(chips);
+        } else if (idx === 1) {
+          const head = el("div", "flex items-center justify-between gap-2 pb-2 border-b");
+          head.style.borderColor = "rgba(232, 197, 110, 0.2)";
+          const who = el("div", "flex items-center gap-2");
+          const av = el("div", "w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold", "WA");
+          av.style.cssText = "background: rgba(34, 197, 94, 0.22); color: #86EFAC; border: 1px solid rgba(134, 239, 172, 0.4);";
+          const meta = el("div", "");
+          const nm = el("div", "text-xs font-semibold", "Same Number");
+          nm.style.color = "#FCF2D8";
+          const ph = el("div", "text-[10px] font-mono", "+91 ••••• •••••");
+          ph.style.color = "rgba(243, 229, 196, 0.62)";
+          meta.appendChild(nm);
+          meta.appendChild(ph);
+          who.appendChild(av);
+          who.appendChild(meta);
+          const live = el("span", "text-[10px] font-semibold", "Now");
+          live.style.color = "#86EFAC";
+          head.appendChild(who);
+          head.appendChild(live);
+          card.appendChild(head);
+
+          const bub = el("div", "pf-wa-bubble");
+          const qWrap = el("div", "pf-qr-box");
+          qWrap.appendChild(makeMiniQrSvg(52));
+          bub.appendChild(qWrap);
+          const bTxt = el("div", "min-w-0 space-y-1");
+          const bt = el("div", "text-xs font-semibold", "TTD Payment QR");
+          bt.style.color = "#ECFDF5";
+          const bs = el("div", "text-[10.5px] leading-snug", "Sent to your exact WA");
+          bs.style.color = "rgba(236, 253, 245, 0.78)";
+          const tick = el("div", "flex items-center gap-1 text-[10px] font-semibold");
+          tick.style.color = "#6EE7B7";
+          const dChk = svgEl("svg", { width: "13", height: "13", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" });
+          dChk.appendChild(svgEl("path", { d: "M2 13l4 4L14 9M9 13l4 4 9-9" }));
+          tick.appendChild(dChk);
+          tick.appendChild(el("span", "", "Delivered"));
+          bTxt.appendChild(bt);
+          bTxt.appendChild(bs);
+          bTxt.appendChild(tick);
+          bub.appendChild(bTxt);
+          card.appendChild(bub);
+        } else if (idx === 2) {
+          const bar = el("div", "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg");
+          bar.style.cssText = "background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(134, 239, 172, 0.28);";
+          const url = el("div", "flex items-center gap-1.5 text-[10.5px] font-semibold min-w-0");
+          url.style.color = "#86EFAC";
+          const lk = svgEl("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.2" });
+          lk.appendChild(svgEl("rect", { x: "5", y: "11", width: "14", height: "10", rx: "2" }));
+          lk.appendChild(svgEl("path", { d: "M8 11V7a4 4 0 0 1 8 0v4" }));
+          url.appendChild(lk);
+          url.appendChild(el("span", "truncate", "Official TTD Page"));
+          const tmr = el("span", "text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0", "04:58");
+          tmr.style.cssText = "color: #F8DF95; background: rgba(232, 197, 110, 0.16);";
+          bar.appendChild(url);
+          bar.appendChild(tmr);
+          card.appendChild(bar);
+          const scanWrap = el("div", "pf-qr-scan-wrap");
+          scanWrap.appendChild(makeMiniQrSvg(70));
+          scanWrap.appendChild(el("div", "pf-scan-beam"));
+          card.appendChild(scanWrap);
+          const foot = el("div", "mt-2 text-center text-[10.5px] font-medium", "Verify merchant & exact tariff");
+          foot.style.color = "rgba(243, 229, 196, 0.74)";
+          card.appendChild(foot);
+        } else {
+          const chk = el("div", "pf-check-wrap");
+          chk.appendChild(el("div", "pf-check-ring"));
+          const core = el("div", "pf-check-core");
+          const cSvg = svgEl("svg", { width: "26", height: "26", viewBox: "0 0 24 24", fill: "none", stroke: "#FFFDF7", "stroke-width": "2.8", "stroke-linecap": "round", "stroke-linejoin": "round" });
+          cSvg.appendChild(svgEl("path", { d: "M5 12.5l4.5 4.5L19 7.5", class: "pf-check-path" }));
+          core.appendChild(cSvg);
+          chk.appendChild(core);
+          card.appendChild(chk);
+          const ttl = el("div", "text-center text-xs font-bold tracking-[0.14em] uppercase", "Slot Confirmed");
+          ttl.style.color = "#86EFAC";
+          card.appendChild(ttl);
+          card.appendChild(el("div", "pf-stub-rule"));
+          const row = el("div", "flex items-center justify-between text-[11px]");
+          const l1 = el("span", "", "Official Receipt");
+          l1.style.color = "rgba(243, 229, 196, 0.72)";
+          const r1 = el("span", "font-semibold", "Saved");
+          r1.style.color = "#F8DF95";
+          row.appendChild(l1);
+          row.appendChild(r1);
+          card.appendChild(row);
+        }
+        wrap.appendChild(card);
+        return wrap;
+      }
+
+      function buildPaymentFlowShowcase(steps) {
+        const copy = PAY_FLOW_COPY[activeLang] || PAY_FLOW_COPY.en;
+        const shell = el("section", "pf-shell");
+        shell.setAttribute("aria-label", copy.heading);
+
+        let cur = 0;
+        let paused = false;
+        let timer = 0;
+        const DURATION = 3600;
+        const reduced = (() => {
+          try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+          catch (_) { return false; }
+        })();
+
+        // Header strip
+        const head = el("div", "pf-head");
+        const hLeft = el("div", "pf-head-left");
+        hLeft.appendChild(el("span", "pf-live-dot"));
+        hLeft.appendChild(el("span", "pf-kicker", copy.heading));
+        head.appendChild(hLeft);
+
+        const hRight = el("div", "pf-head-right");
+        const counter = el("span", "pf-counter", "01 / 04");
+        const toggleBtn = el("button", "pf-toggle-btn");
+        toggleBtn.type = "button";
+        const tIcon = svgEl("svg", { width: "10", height: "10", viewBox: "0 0 12 12", fill: "currentColor", "aria-hidden": "true" });
+        const tLbl = el("span", "", copy.pause);
+        toggleBtn.appendChild(tIcon);
+        toggleBtn.appendChild(tLbl);
+        hRight.appendChild(counter);
+        hRight.appendChild(toggleBtn);
+        head.appendChild(hRight);
+        shell.appendChild(head);
+
+        // Keynote stage
+        const stage = el("div", "pf-stage");
+        const slides = [];
+        steps.forEach((s, i) => {
+          const slide = el("div", "pf-slide" + (i === 0 ? " is-active" : ""));
+          const col = el("div", "pf-copy");
+          col.appendChild(el("span", "pf-step-badge", s[0]));
+          col.appendChild(el("div", "pf-title", s[1]));
+          col.appendChild(el("div", "pf-sub-pill", s[2]));
+          col.appendChild(el("p", "pf-desc", copy.descs[i] || ""));
+          slide.appendChild(col);
+          slide.appendChild(buildPaymentFlowVisual(i));
+          stage.appendChild(slide);
+          slides.push(slide);
+        });
+        stage.appendChild(el("div", "pf-preview-tag", copy.preview));
+        shell.appendChild(stage);
+
+        // Interactive 4-step rail
+        const rail = el("div", "pf-rail");
+        const tabs = [];
+        steps.forEach((s, i) => {
+          const btn = el("button", "pf-tab");
+          btn.type = "button";
+          btn.appendChild(el("div", "pf-tab-no", s[0]));
+          btn.appendChild(el("div", "pf-tab-lbl", s[1]));
+          btn.appendChild(el("div", "pf-tab-sub", s[2]));
+          const bar = el("div", "pf-tab-bar");
+          bar.appendChild(el("span", "pf-tab-fill"));
+          btn.appendChild(bar);
+          btn.addEventListener("click", () => showStep(i, true));
+          rail.appendChild(btn);
+          tabs.push(btn);
+        });
+        shell.appendChild(rail);
+
+        function paintToggle() {
+          while (tIcon.firstChild) tIcon.removeChild(tIcon.firstChild);
+          if (paused) {
+            tIcon.appendChild(svgEl("path", { d: "M3 2l7 4-7 4V2Z" }));
+            tLbl.textContent = copy.play;
+          } else {
+            tIcon.appendChild(svgEl("rect", { x: "2", y: "2", width: "3", height: "8", rx: "0.7" }));
+            tIcon.appendChild(svgEl("rect", { x: "7", y: "2", width: "3", height: "8", rx: "0.7" }));
+            tLbl.textContent = copy.pause;
+          }
+          shell.classList.toggle("is-paused", paused);
+        }
+
+        function scheduleNext() {
+          clearTimeout(timer);
+          if (paused || reduced) return;
+          timer = setTimeout(() => showStep((cur + 1) % steps.length, false), DURATION);
+        }
+
+        function showStep(idx, restartBar) {
+          cur = idx;
+          counter.textContent = "0" + (cur + 1) + " / 0" + steps.length;
+          slides.forEach((sl, i) => sl.classList.toggle("is-active", i === cur));
+          tabs.forEach((tb, i) => {
+            tb.classList.toggle("is-done", i < cur);
+            if (i === cur) {
+              tb.classList.remove("is-active");
+              if (restartBar || true) void tb.offsetWidth;
+              tb.classList.add("is-active");
+            } else {
+              tb.classList.remove("is-active");
+            }
+          });
+          scheduleNext();
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          paused = !paused;
+          paintToggle();
+          if (paused) clearTimeout(timer);
+          else showStep(cur, true);
+        });
+
+        paused = reduced;
+        paintToggle();
+        showStep(0, true);
+
+        stopActivePaymentFlow = () => {
+          clearTimeout(timer);
+          timer = 0;
+        };
+        return shell;
       }
 
       let activeId = "overview";
@@ -2733,6 +3392,10 @@
       }
 
       function renderChapter({ dir = 1, langSwitch = false } = {}) {
+        if (typeof stopActivePaymentFlow === "function") {
+          stopActivePaymentFlow();
+          stopActivePaymentFlow = null;
+        }
         const page = document.getElementById("chapterPage");
         const idx = CHAPTERS.findIndex((c) => c.id === activeId);
         page.textContent = "";
@@ -2759,7 +3422,7 @@
           const frag = buildSimpleChapter({
             num: "X", title: t("payTitle"), subtitle: t("paySub"),
             pills: [{ text: t("trustTitle"), tone: "ok" }, { text: pm.pillSame, tone: "gold" }],
-            stats: pm.stats,
+            customTop: buildPaymentFlowShowcase(pm.stats),
             rules: t("payRules"),
             checklist: pm.checklist,
             callout: { title: pm.calloutTitle, text: pm.calloutText },
@@ -2868,15 +3531,6 @@
         setT("mobileThemeBtnText", tLbl);
         const langHeadLabels = { en: "Language", kn: "ಭಾಷೆ", te: "భాష", hi: "भाषा", mr: "भाषा", ml: "ഭാഷ" };
         setT("drawerLangHeading", langHeadLabels[activeLang] || "Language");
-        const waFooterLabels = {
-          en: "Chat on WhatsApp · +91 82969 74406",
-          kn: "WhatsApp ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ · +91 82969 74406",
-          te: "WhatsApp లో చాట్ చేయండి · +91 82969 74406",
-          hi: "WhatsApp पर चैट करें · +91 82969 74406",
-          mr: "WhatsApp वर चॅट करा · +91 82969 74406",
-          ml: "WhatsApp-ൽ ചാറ്റ് ചെയ്യൂ · +91 82969 74406",
-        };
-        setT("footerWaText", waFooterLabels[activeLang] || waFooterLabels.en);
         const igFooterLabels = {
           en: "Instagram · @tarunshettyy",
           kn: "Instagram ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ · @tarunshettyy",
