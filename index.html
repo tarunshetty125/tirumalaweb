@@ -1870,6 +1870,175 @@
       0%, 100% { text-shadow: 0 0 8px rgba(248, 214, 112, 0.42), 0 0 18px rgba(232, 180, 68, 0.22); }
       50% { text-shadow: 0 0 14px rgba(255, 226, 138, 0.90), 0 0 28px rgba(238, 188, 72, 0.50); }
     }
+
+    /* Live IST Upcoming Booking Release Countdown Board */
+    .rt-board {
+      border-radius: 18px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      overflow: hidden;
+      box-shadow: 0 16px 36px -22px rgba(24, 6, 8, 0.36);
+    }
+    .rt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--paper-soft);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .rt-head-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rt-kicker {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .rt-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      white-space: nowrap;
+    }
+    .rt-hero {
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background:
+        radial-gradient(ellipse 60% 80% at 88% 50%, rgba(232, 197, 110, 0.14) 0%, transparent 72%),
+        linear-gradient(135deg, #27080C 0%, #160406 65%, #111915 100%);
+      border-bottom: 1px solid rgba(232, 197, 110, 0.3);
+    }
+    .rt-next-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #86EFAC;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(134, 239, 172, 0.4);
+    }
+    .rt-next-name {
+      margin-top: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 2.8vw, 22px);
+      font-weight: 600;
+      color: #FCF2D8;
+      line-height: 1.2;
+    }
+    .rt-next-meta {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: rgba(234, 208, 144, 0.78);
+    }
+    .rt-digits {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rt-box {
+      min-width: 52px;
+      padding: 7px 6px 6px;
+      border-radius: 10px;
+      text-align: center;
+      background: rgba(255, 248, 224, 0.08);
+      border: 1px solid rgba(242, 211, 130, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.14);
+    }
+    .rt-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: #F8DF95;
+    }
+    .rt-unit {
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(234, 208, 144, 0.68);
+    }
+    .rt-colon {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(246, 221, 147, 0.65);
+    }
+    .rt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .rt-card {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-line);
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .rt-card:hover { border-color: var(--gold-line-hi); transform: translateY(-1px); }
+    .rt-card.is-next {
+      border-color: var(--gold-foil);
+      background: var(--crimson-soft);
+      box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.25);
+    }
+    .rt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .rt-card-time { font-size: 11px; font-weight: 700; color: var(--crimson); }
+    .rt-badge-next {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+      background: var(--ok-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .rt-card-lbl { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+    .rt-card-rem {
+      margin-top: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+    .rt-foot {
+      padding: 0 14px 11px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-mut);
+    }
+    @media (max-width: 639px) {
+      .rt-hero { flex-direction: column; align-items: center; text-align: center; padding: 14px; }
+      .rt-digits { justify-content: center; }
+      .rt-box { min-width: 56px; }
+      .rt-grid { grid-template-columns: 1fr; padding: 10px 12px; }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -2903,25 +3072,8 @@
         // SaaS-Style Animated 4-Step Payment Flow Presentation
         body.appendChild(buildPaymentFlowShowcase(U().payment.stats));
 
-        // Daily Release Schedule Ribbon
-        const sched = el("div", "p-4 rounded-xl lux-surface space-y-3");
-        const sHead = el("div", "font-display text-xs uppercase tracking-[0.2em] font-semibold text-center", U().scheduleTitle);
-        sHead.style.color = "var(--gold)";
-        sched.appendChild(sHead);
-        const sRow = el("div", "grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs tabular-nums");
-        U().scheduleItems.forEach(([tm, lb], si) => {
-          const cell = el("div", "py-2 px-2 rounded-lg border" + (si === 4 ? " col-span-2 sm:col-span-1" : ""));
-          cell.style.cssText = "background: var(--paper-elev); border-color: var(--gold-line);";
-          const tEl = el("div", "font-semibold", tm);
-          tEl.style.color = "var(--crimson)";
-          const lEl = el("div", "mt-0.5", lb);
-          lEl.style.color = "var(--ink-mut)";
-          cell.appendChild(tEl);
-          cell.appendChild(lEl);
-          sRow.appendChild(cell);
-        });
-        sched.appendChild(sRow);
-        body.appendChild(sched);
+        // Live IST Upcoming Booking Release Countdown Board
+        body.appendChild(buildReleaseTimerBoard());
 
         body.appendChild(makeOrnament(t("dirLabel")));
 
@@ -3827,10 +3979,141 @@
         glider.style.transform = "translate3d(" + activeBtn.offsetLeft + "px," + activeBtn.offsetTop + "px,0)";
       }
 
+      const RELEASE_TIMER_COPY = {
+        en: { heading: "Upcoming Releases (IST)", next: "NEXT DROP", units: ["HRS", "MIN", "SEC"], inWord: "in", foot: "SPAT slots open hourly · Exact monthly quota dates follow the official TTD calendar.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD Slot", desc: "Angapradakshinam · Free · Age 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "Arjitha & SED ₹300", desc: "13 temples & Special Entry Darshan" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "Saptagiri Rooms", desc: "Tirumala linked & standalone rooms" }] },
+        kn: { heading: "ಮುಂಬರುವ ಬಿಡುಗಡೆಗಳು (IST)", next: "ಮುಂದಿನ ಸ್ಲಾಟ್", units: ["ಗಂ", "ನಿ", "ಸೆ"], inWord: "ಇನ್ನು", foot: "SPAT ಸ್ಲಾಟ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ ತೆರೆಯುತ್ತವೆ · ನಿಖರ ಮಾಸಿಕ ದಿನಾಂಕಗಳು ಅಧಿಕೃತ TTD ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD ಸ್ಲಾಟ್", desc: "ಅಂಗಪ್ರದಕ್ಷಿಣಂ · ಉಚಿತ · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "ಅರ್ಜಿತ & SED ₹300", desc: "13 ದೇವಾಲಯಗಳು & ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "ಸಪ್ತಗಿರಿ ಕೊಠಡಿಗಳು", desc: "ತಿರುಮಲ ಲಿಂಕ್ಡ್ & ಸ್ವತಂತ್ರ ಕೊಠಡಿಗಳು" }] },
+        te: { heading: "రాబోయే విడుదలలు (IST)", next: "తదుపరి స్లాట్", units: ["గం", "ని", "సె"], inWord: "మరి", foot: "SPAT స్లాట్‌లు ప్రతి గంటకు తెరుచుకుంటాయి · నెలవారీ తేదీలు అధికారిక TTD క్యాలెండర్ ప్రకారం.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD స్లాట్", desc: "అంగప్రదక్షిణం · ఉచితం · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "అర్జిత & SED ₹300", desc: "13 ఆలయాలు & ప్రత్యేక ప్రవేశ దర్శనం" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "సప్తగిరి గదులు", desc: "తిరుమల లింక్డ్ & స్వతంత్ర గదులు" }] },
+        hi: { heading: "आगामी बुकिंग समय (IST)", next: "अगला स्लॉट", units: ["घं", "मि", "से"], inWord: "शेष", foot: "SPAT स्लॉट हर घंटे खुलते हैं · मासिक तिथियाँ आधिकारिक TTD कैलेंडर के अनुसार होती हैं।", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD स्लॉट", desc: "अंगप्रदक्षिणम · निःशुल्क · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "अर्जित & SED ₹300", desc: "13 मंदिर व विशेष प्रवेश दर्शन" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "सप्तगिरि कमरे", desc: "तिरुमला लिंक्ड व स्वतंत्र कमरे" }] },
+        mr: { heading: "पुढील बुकिंग वेळा (IST)", next: "पुढील स्लॉट", units: ["तास", "मि", "से"], inWord: "बाकी", foot: "SPAT स्लॉट दर तासाला उघडतात · मासिक तारखा अधिकृत TTD कॅलेंडरनुसार असतात.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD स्लॉट", desc: "अंगप्रदक्षिणम · मोफत · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "अर्जित & SED ₹300", desc: "13 मंदिरे व विशेष प्रवेश दर्शन" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "सप्तगिरी खोल्या", desc: "तिरुमला लिंक्ड व स्वतंत्र खोल्या" }] },
+        ml: { heading: "വരാനിരിക്കുന്ന ബുക്കിംഗ് (IST)", next: "അടുത്ത സ്ലോട്ട്", units: ["മണി", "മി", "സെ"], inWord: "ബാക്കി", foot: "SPAT സ്ലോട്ടുകൾ ഓരോ മണിക്കൂറിലും തുറക്കുന്നു · മാസത്തീയതികൾ ഔദ്യോഗിക TTD കലണ്ടർ പ്രകാരം.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD സ്ലോട്ട്", desc: "അംഗപ്രദക്ഷിണം · സൗജന്യം · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "അർജിത & SED ₹300", desc: "13 ക്ഷേത്രങ്ങളും പ്രത്യേക ദർശനവും" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "സപ്തഗിരി മുറികൾ", desc: "തിരുമല ലിങ്ക്ഡ് & സ്വതന്ത്ര മുറികൾ" }] },
+      };
+
+      const IST_OFFSET_MS = 330 * 60 * 1000;
+      let stopActiveReleaseTimer = null;
+
+      function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); }
+
+      function getIstParts(nowMs) {
+        const d = new Date(nowMs + IST_OFFSET_MS);
+        return { y: d.getUTCFullYear(), m: d.getUTCMonth(), day: d.getUTCDate(), h: d.getUTCHours(), min: d.getUTCMinutes(), sec: d.getUTCSeconds() };
+      }
+
+      function msUntilNextIst(nowMs, targetH, targetM) {
+        const p = getIstParts(nowMs);
+        let targetMs = Date.UTC(p.y, p.m, p.day, targetH, targetM, 0) - IST_OFFSET_MS;
+        if (targetMs <= nowMs) targetMs += 86400000;
+        return targetMs - nowMs;
+      }
+
+      function fmtDur(ms) {
+        const total = Math.max(0, Math.floor(ms / 1000));
+        return [pad2(Math.floor(total / 3600)), pad2(Math.floor((total % 3600) / 60)), pad2(total % 60)];
+      }
+
+      function buildReleaseTimerBoard() {
+        const copy = RELEASE_TIMER_COPY[activeLang] || RELEASE_TIMER_COPY.en;
+        const board = el("section", "rt-board");
+        board.setAttribute("aria-label", copy.heading);
+
+        const head = el("div", "rt-head");
+        const hl = el("div", "rt-head-l");
+        hl.appendChild(el("span", "pf-live-dot"));
+        hl.appendChild(el("span", "rt-kicker", copy.heading));
+        const clockEl = el("span", "rt-clock", "IST --:--:--");
+        head.appendChild(hl);
+        head.appendChild(clockEl);
+        board.appendChild(head);
+
+        const hero = el("div", "rt-hero");
+        const hLeft = el("div", "");
+        const nextBadge = el("span", "rt-next-pill", copy.next);
+        const nextName = el("div", "rt-next-name", "");
+        const nextMeta = el("div", "rt-next-meta", "");
+        hLeft.appendChild(nextBadge);
+        hLeft.appendChild(nextName);
+        hLeft.appendChild(nextMeta);
+
+        const digits = el("div", "rt-digits");
+        const numEls = [];
+        copy.units.forEach((u, i) => {
+          if (i > 0) digits.appendChild(el("span", "rt-colon", ":"));
+          const b = el("div", "rt-box");
+          const n = el("div", "rt-num", "00");
+          numEls.push(n);
+          b.appendChild(n);
+          b.appendChild(el("div", "rt-unit", u));
+          digits.appendChild(b);
+        });
+        hero.appendChild(hLeft);
+        hero.appendChild(digits);
+        board.appendChild(hero);
+
+        const grid = el("div", "rt-grid");
+        const cardRefs = copy.slots.map((s) => {
+          const btn = el("button", "rt-card");
+          btn.type = "button";
+          btn.addEventListener("click", () => goTo(s.id));
+          const top = el("div", "rt-card-top");
+          top.appendChild(el("span", "rt-card-time", s.time));
+          const tag = el("span", "rt-badge-next hidden", copy.next);
+          top.appendChild(tag);
+          btn.appendChild(top);
+          btn.appendChild(el("div", "rt-card-lbl", s.label));
+          const rem = el("div", "rt-card-rem", "--:--:--");
+          btn.appendChild(rem);
+          grid.appendChild(btn);
+          return { slot: s, btn, tag, rem };
+        });
+        board.appendChild(grid);
+        board.appendChild(el("div", "rt-foot", copy.foot));
+
+        function tick() {
+          const now = Date.now();
+          const p = getIstParts(now);
+          const h12 = p.h % 12 || 12;
+          const ampm = p.h >= 12 ? "PM" : "AM";
+          clockEl.textContent = "IST " + pad2(h12) + ":" + pad2(p.min) + ":" + pad2(p.sec) + " " + ampm;
+
+          let bestIdx = 0;
+          let bestMs = Infinity;
+          const rems = copy.slots.map((s, i) => {
+            const ms = msUntilNextIst(now, s.h, s.m);
+            if (ms < bestMs) { bestMs = ms; bestIdx = i; }
+            return ms;
+          });
+
+          const best = copy.slots[bestIdx];
+          const [bh, bm, bs] = fmtDur(bestMs);
+          nextBadge.textContent = copy.next + " · " + best.time;
+          nextName.textContent = best.label;
+          nextMeta.textContent = best.desc;
+          numEls[0].textContent = bh;
+          numEls[1].textContent = bm;
+          numEls[2].textContent = bs;
+
+          cardRefs.forEach((ref, i) => {
+            const [ch, cm, cs] = fmtDur(rems[i]);
+            ref.rem.textContent = ch + ":" + cm + ":" + cs;
+            const isN = i === bestIdx;
+            ref.btn.classList.toggle("is-next", isN);
+            ref.tag.classList.toggle("hidden", !isN);
+          });
+        }
+
+        tick();
+        const iv = setInterval(tick, 1000);
+        stopActiveReleaseTimer = () => clearInterval(iv);
+        return board;
+      }
+
       function renderChapter({ dir = 1, langSwitch = false } = {}) {
         if (typeof stopActivePaymentFlow === "function") {
           stopActivePaymentFlow();
           stopActivePaymentFlow = null;
+        }
+        if (typeof stopActiveReleaseTimer === "function") {
+          stopActiveReleaseTimer();
+          stopActiveReleaseTimer = null;
         }
         const page = document.getElementById("chapterPage");
         const idx = CHAPTERS.findIndex((c) => c.id === activeId);
