@@ -1208,13 +1208,6 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    .pf-counter {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: var(--ink-mut);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
     .pf-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1231,538 +1224,31 @@
       transition: background 140ms ease, opacity 140ms ease;
     }
     .pf-toggle-btn:hover { opacity: 0.88; }
-    .pf-preview-tag {
-      position: absolute;
-      right: 12px;
-      bottom: 8px;
-      z-index: 5;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(242, 224, 178, 0.48);
-      pointer-events: none;
-    }
-    .pf-slide {
-      position: absolute;
-      inset: 0;
-      padding: 24px 28px 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      align-items: center;
-      gap: 22px;
-      opacity: 0;
-      transform: translate3d(0, 16px, 0) scale(0.985);
-      pointer-events: none;
-      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .pf-slide.is-active {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
-    }
-    .pf-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 9px;
-      min-width: 0;
-    }
-    .pf-step-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #F8DF95;
-      background: rgba(232, 197, 110, 0.13);
-      border: 1px solid rgba(242, 211, 130, 0.38);
-    }
-    .pf-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(22px, 3.2vw, 30px);
-      font-weight: 600;
-      line-height: 1.15;
-      color: #FCF2D8;
-      letter-spacing: -0.01em;
-    }
-    .pf-sub-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #86EFAC;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(134, 239, 172, 0.34);
-    }
-    .pf-desc {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: rgba(243, 229, 196, 0.78);
-      max-width: 340px;
-    }
-    .pf-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 230px;
-    }
-    .pf-stage {
-      position: relative;
-      min-height: 304px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 64% 62% at 78% 48%, rgba(34, 197, 94, 0.13) 0%, transparent 72%),
-        radial-gradient(ellipse 58% 66% at 18% 18%, rgba(232, 197, 110, 0.14) 0%, transparent 70%),
-        radial-gradient(rgba(234, 208, 144, 0.14) 1px, transparent 1px),
-        linear-gradient(148deg, #21070A 0%, #140406 54%, #0C1A13 100%);
-      background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
-    }
-    /* Realistic device / ticket mockups */
-    .pf-phone {
-      position: relative;
-      width: 100%;
-      max-width: 296px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(242, 211, 130, 0.36);
-      background: #140A0C;
-      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 244, 214, 0.16);
-      overflow: hidden;
-    }
-    .pf-notch-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 12px 5px;
-      background: #0F0709;
-      border-bottom: 1px solid rgba(232, 197, 110, 0.14);
-      font-size: 10px;
-      color: rgba(245, 230, 193, 0.78);
-    }
-    .pf-notch-pill {
-      width: 44px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(245, 230, 193, 0.18);
-    }
-    .pf-req-row {
-      display: grid;
-      grid-template-columns: 74px minmax(0, 1fr);
-      gap: 6px;
-      padding: 4.5px 12px;
-      border-bottom: 1px solid rgba(232, 197, 110, 0.08);
-      font-size: 10.5px;
-      line-height: 1.25;
-      opacity: 0;
-      transform: translate3d(-8px, 0, 0);
-    }
-    .pf-req-k {
-      color: rgba(234, 208, 144, 0.62);
-      font-weight: 500;
-    }
-    .pf-req-v {
-      color: #FCF2D8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pf-slide.is-active .pf-req-row {
-      animation: pfRowIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .pf-slide.is-active .pf-req-row:nth-child(2) { animation-delay: 110ms; }
-    .pf-slide.is-active .pf-req-row:nth-child(3) { animation-delay: 220ms; }
-    .pf-slide.is-active .pf-req-row:nth-child(4) { animation-delay: 330ms; }
-    .pf-slide.is-active .pf-req-row:nth-child(5) { animation-delay: 440ms; }
-    @keyframes pfRowIn { to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    .pf-zero-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: linear-gradient(90deg, rgba(22, 102, 58, 0.36) 0%, rgba(15, 72, 42, 0.28) 100%);
-      border-top: 1px solid rgba(134, 239, 172, 0.32);
-    }
-    /* Slide 02: WhatsApp Dark Chat Mockup */
-    .pf-wa-shell {
-      width: 100%;
-      max-width: 296px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1.5px solid rgba(134, 239, 172, 0.36);
-      background: #0B141A;
-      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.85);
-    }
-    .pf-wa-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      background: #1F2C33;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .pf-wa-chat {
-      padding: 9px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: radial-gradient(rgba(134, 239, 172, 0.06) 1px, transparent 1px), #0B141A;
-      background-size: 14px 14px;
-    }
-    .pf-msg-out {
-      align-self: flex-end;
-      max-width: 88%;
-      padding: 5.5px 9px;
-      border-radius: 10px 10px 3px 10px;
-      background: #005C4B;
-      color: #E9EDEF;
-      font-size: 10px;
-      line-height: 1.3;
-    }
-    .pf-msg-in {
-      align-self: flex-start;
-      width: 96%;
-      padding: 6px 7px;
-      border-radius: 10px 10px 10px 3px;
-      background: #1F2C33;
-      border: 1px solid rgba(134, 239, 172, 0.22);
-      color: #E9EDEF;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-    }
-    .pf-slide.is-active .pf-msg-in {
-      animation: pfBubbleIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
-    }
-    @keyframes pfBubbleIn { to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    .pf-qr-thumb {
-      width: 72px;
-      height: 72px;
-      padding: 4px;
-      border-radius: 8px;
-      background: #FFFFFF;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
-    }
-    .pf-typing-bar {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #1F2C33;
-      font-size: 9px;
-      color: #86EFAC;
-      opacity: 0.9;
-    }
-    .pf-typing-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: #86EFAC;
-      animation: pfDotBounce 1.1s infinite ease-in-out;
-    }
-    .pf-typing-dot:nth-child(2) { animation-delay: 0.16s; }
-    .pf-typing-dot:nth-child(3) { animation-delay: 0.32s; }
-    @keyframes pfDotBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
-      40% { transform: translateY(-2.5px); opacity: 1; }
-    }
-    /* Slide 03: Ivory Official Checkout Portal */
-    .pf-checkout {
-      width: 100%;
-      max-width: 296px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #FCF9F2;
-      color: #1F1410;
-      border: 1.5px solid rgba(242, 211, 130, 0.72);
-      box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.85);
-    }
-    .pf-browser-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px;
-      background: #231114;
-      color: #F6DC92;
-      border-bottom: 1px solid rgba(242, 211, 130, 0.32);
-    }
-    .pf-win-dots { display: flex; gap: 4px; flex-shrink: 0; }
-    .pf-win-dots i { width: 6px; height: 6px; border-radius: 999px; display: block; }
-    .pf-checkout-body {
-      padding: 9px 12px 10px;
-      display: grid;
-      grid-template-columns: 94px minmax(0, 1fr);
-      align-items: center;
-      gap: 11px;
-    }
-    .pf-qr-scan-wrap {
-      position: relative;
-      width: 94px;
-      height: 94px;
-      padding: 5px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 1px solid rgba(154, 113, 34, 0.32);
-      box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
-    }
-    .pf-qr-center-rupee {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
-      background: #5E1118;
-      border: 1.5px solid #FFFFFF;
-      color: #F8DF95;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
+    .pf-icon-btn {
+      width: 26px;
+      padding: 0;
       justify-content: center;
     }
-    .pf-scan-beam {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, #16A34A 50%, transparent 100%);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
-      transform: translate3d(0, 4px, 0);
-    }
-    .pf-slide.is-active .pf-scan-beam { animation: pfScan 2.2s ease-in-out infinite; }
-    .pf-shell.is-paused .pf-scan-beam { animation-play-state: paused; }
-    @keyframes pfScan {
-      0%, 100% { transform: translate3d(0, 5px, 0); }
-      50% { transform: translate3d(0, 84px, 0); }
-    }
-    .pf-upi-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      margin-top: 7px;
-    }
-    .pf-upi-pill {
-      padding: 3px 5px;
-      border-radius: 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      text-align: center;
-      color: #3A251D;
-      background: #F1E7D2;
-      border: 1px solid rgba(154, 113, 34, 0.25);
-    }
-    .pf-slide.is-active .pf-upi-pill {
-      animation: pfUpiPop 2.4s ease-in-out infinite;
-    }
-    .pf-slide.is-active .pf-upi-pill:nth-child(2) { animation-delay: 0.35s; }
-    .pf-slide.is-active .pf-upi-pill:nth-child(3) { animation-delay: 0.7s; }
-    .pf-slide.is-active .pf-upi-pill:nth-child(4) { animation-delay: 1.05s; }
-    @keyframes pfUpiPop {
-      0%, 60%, 100% { background: #F1E7D2; border-color: rgba(154, 113, 34, 0.25); }
-      25% { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
-    }
-    /* Slide 04: Heirloom Confirmed Darshan E-Ticket */
-    .pf-ticket {
+    .pf-video-wrap {
       position: relative;
       width: 100%;
-      max-width: 296px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #FFFDF8 0%, #F5ECDA 100%);
-      color: #1F1410;
-      border: 1.5px solid rgba(232, 197, 110, 0.85);
-      box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.85);
+      aspect-ratio: 16 / 9;
+      background: #0B193D;
       overflow: hidden;
+      line-height: 0;
     }
-    .pf-ticket-top {
-      padding: 8px 12px;
-      background: linear-gradient(180deg, #5E1118 0%, #3E090E 100%);
-      color: #F8DF95;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid #D4A446;
-    }
-    .pf-ticket-body {
-      position: relative;
-      padding: 10px 12px 11px;
-    }
-    .pf-ticket-perf {
-      position: relative;
-      border-top: 1.5px dashed rgba(154, 113, 34, 0.42);
-      margin: 9px -12px 8px;
-    }
-    .pf-ticket-perf::before,
-    .pf-ticket-perf::after {
-      content: "";
-      position: absolute;
-      top: -7px;
-      width: 13px;
-      height: 13px;
-      border-radius: 999px;
-      background: #140507;
-      border: 1px solid rgba(232, 197, 110, 0.55);
-    }
-    .pf-ticket-perf::before { left: -7px; }
-    .pf-ticket-perf::after { right: -7px; }
-    .pf-stamp {
-      position: absolute;
-      right: 10px;
-      top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1.5px solid #15803D;
-      background: rgba(220, 252, 231, 0.92);
-      color: #14532D;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      transform: rotate(-8deg) scale(1.25);
-      opacity: 0;
-    }
-    .pf-slide.is-active .pf-stamp {
-      animation: pfStampIn 420ms cubic-bezier(0.22, 1.4, 0.36, 1) 240ms forwards;
-    }
-    @keyframes pfStampIn { to { opacity: 1; transform: rotate(-7deg) scale(1); } }
-    .pf-check-path {
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-    }
-    .pf-slide.is-active .pf-check-path {
-      animation: pfDrawCheck 420ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
-    }
-    @keyframes pfDrawCheck { to { stroke-dashoffset: 0; } }
-    .pf-ticket-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
-      margin-top: 8px;
-      font-size: 10px;
-    }
-    .pf-ticket-k { font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #7C6658; }
-    .pf-ticket-v { font-weight: 700; color: #1F1410; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
-    .pf-barcode { width: 100%; height: 22px; display: block; opacity: 0.86; }
-    .pf-rail {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--gold-line);
-      background: var(--paper-elev);
-    }
-    .pf-tab {
-      position: relative;
-      padding: 11px 12px 13px;
-      text-align: left;
-      cursor: pointer;
-      border: 0;
-      border-right: 1px solid var(--gold-line);
-      background: transparent;
-      transition: background 150ms ease;
-    }
-    .pf-tab:last-child { border-right: 0; }
-    .pf-tab:hover { background: var(--gold-soft); }
-    .pf-tab.is-active { background: var(--crimson-soft); }
-    .pf-tab-no {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-    }
-    .pf-tab-lbl {
-      margin-top: 2px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pf-tab.is-active .pf-tab-lbl { color: var(--crimson); }
-    .pf-tab-sub {
-      margin-top: 1px;
-      font-size: 10.5px;
-      color: var(--ink-mut);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pf-tab-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: rgba(154, 113, 34, 0.12);
-      overflow: hidden;
-    }
-    .pf-tab-fill {
+    .pf-video {
       display: block;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #B8872B 0%, #F4D88A 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-    .pf-tab.is-done .pf-tab-fill { transform: scaleX(1); }
-    .pf-tab.is-active .pf-tab-fill {
-      animation: pfFill 4400ms linear forwards;
-    }
-    .pf-shell.is-paused .pf-tab.is-active .pf-tab-fill {
-      animation-play-state: paused;
-    }
-    @keyframes pfFill {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-    @media (max-width: 639px) {
-      .pf-stage { min-height: 416px; }
-      .pf-slide {
-        grid-template-columns: 1fr;
-        align-content: space-between;
-        padding: 18px 14px 24px;
-        gap: 12px;
-      }
-      .pf-copy { align-items: center; text-align: center; gap: 6px; }
-      .pf-desc { max-width: 300px; font-size: 12px; }
-      .pf-visual { min-height: 210px; }
-      .pf-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pf-tab:nth-child(2) { border-right: 0; }
-      .pf-tab:nth-child(1), .pf-tab:nth-child(2) { border-bottom: 1px solid var(--gold-line); }
-      .pf-tab { padding: 9px 10px 11px; }
+      object-fit: cover;
+      cursor: pointer;
     }
     @media (prefers-reduced-motion: reduce) {
-      .pf-slide, .pf-live-dot, .pf-req-row, .pf-msg-in, .pf-typing-dot, .pf-scan-beam, .pf-upi-pill, .pf-stamp, .pf-check-path, .pf-tab-fill, .ig-id-pill::before, .ig-id-glow, .ig-live-dot, .footer-ig-pill::before {
+      .pf-live-dot, .ig-id-pill::before, .ig-id-glow, .ig-live-dot, .footer-ig-pill::before {
         animation: none !important;
         transition: none !important;
       }
-      .pf-req-row, .pf-msg-in { opacity: 1; transform: none; }
-      .pf-stamp { opacity: 1; transform: rotate(-7deg) scale(1); }
-      .pf-check-path { stroke-dashoffset: 0; }
     }
 
     /* Luminous antique-gold breathing glow for @tarunshettyy */
@@ -3088,8 +2574,8 @@
         U().kpisOverview.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
 
-        // SaaS-Style Animated 4-Step Payment Flow Presentation
-        body.appendChild(buildPaymentFlowShowcase(U().payment.stats));
+        // Auto-Looping Payment Flow Walkthrough Video
+        body.appendChild(buildPaymentFlowShowcase());
 
         // Live IST Upcoming Booking Release Countdown Board
         body.appendChild(buildReleaseTimerBoard());
@@ -3609,257 +3095,21 @@
       }
 
       const PAY_FLOW_COPY = {
-        en: { heading: "How Payment Works", play: "Play", pause: "Pause", preview: "Illustrative preview", descs: ["No deposit or booking fee upfront. Your money stays with you until your slot is ready.", "The payment QR is sent straight to the same WhatsApp number you shared.", "Verify the official TTD merchant name and exact tariff before paying via UPI.", "Payment completes on TTD's page and your official receipt stays saved safely."] },
-        kn: { heading: "ಪಾವತಿ ಹೇಗೆ ನಡೆಯುತ್ತದೆ", play: "ಪ್ಲೇ", pause: "ವಿರಾಮ", preview: "ಮಾದರಿ ಪೂರ್ವವೀಕ್ಷಣೆ", descs: ["ಯಾವುದೇ ಮುಂಗಡ ಶುಲ್ಕವಿಲ್ಲ. ಸ್ಲಾಟ್ ಸಿದ್ಧವಾಗುವವರೆಗೆ ಹಣ ನಿಮ್ಮಲ್ಲೇ ಇರುತ್ತದೆ.", "ಪಾವತಿ QR ನೀವು ನೀಡಿದ ಅದೇ WhatsApp ಸಂಖ್ಯೆಗೆ ನೇರವಾಗಿ ಬರುತ್ತದೆ.", "UPI ಪಾವತಿಗೂ ಮೊದಲು ಅಧಿಕೃತ TTD ಹೆಸರು ಮತ್ತು ನಿಖರ ಮೊತ್ತ ಪರಿಶೀಲಿಸಿ.", "TTD ಪುಟದಲ್ಲೇ ಪಾವತಿ ಪೂರ್ಣಗೊಂಡು ಅಧಿಕೃತ ರಸೀದಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ."] },
-        te: { heading: "చెల్లింపు విధానం", play: "ప్లే", pause: "విరామం", preview: "నమూనా ప్రివ్యూ", descs: ["ముందస్తు చెల్లింపు ఏమీ లేదు. స్లాట్ సిద్ధమయ్యే వరకు మీ డబ్బు మీ వద్దే ఉంటుంది.", "పేమెంట్ QR మీరు ఇచ్చిన అదే WhatsApp నంబర్‌కు నేరుగా వస్తుంది.", "UPI చెల్లించే ముందు అధికారిక TTD పేరు, సరైన మొత్తాన్ని నిర్ధారించుకోండి.", "TTD పేజీలోనే చెల్లింపు పూర్తయి రసీదు సురక్షితంగా సేవ్ అవుతుంది."] },
-        hi: { heading: "भुगतान कैसे होता है", play: "चलाएँ", pause: "रोकें", preview: "सांकेतिक झलक", descs: ["कोई एडवांस शुल्क नहीं। स्लॉट तैयार होने तक पैसा आपके पास ही रहता है।", "पेमेंट QR सीधे आपके दिए उसी WhatsApp नंबर पर भेजा जाता है।", "UPI करने से पहले आधिकारिक TTD नाम और सही शुल्क की जांच करें।", "TTD पेज पर भुगतान पूरा होता है और आधिकारिक रसीद सुरक्षित रहती है।"] },
-        mr: { heading: "पेमेंट प्रक्रिया", play: "सुरू", pause: "थांबवा", preview: "नमुना झलक", descs: ["कोणतेही आगाऊ शुल्क नाही. स्लॉट तयार होईपर्यंत पैसे तुमच्याकडेच राहतात.", "पेमेंट QR तुम्ही दिलेल्या त्याच WhatsApp नंबरवर थेट पाठवला जातो.", "UPI करण्यापूर्वी अधिकृत TTD नाव आणि अचूक शुल्क तपासा.", "TTD पेजवर पेमेंट पूर्ण होऊन अधिकृत पावती सुरक्षित राहते."] },
-        ml: { heading: "പേയ്‌മെന്റ് രീതി", play: "പ്ലേ", pause: "നിർത്തുക", preview: "മാതൃകാ പ്രിവ്യൂ", descs: ["മുൻകൂർ പണമൊന്നും വാങ്ങുന്നില്ല. സ്ലോട്ട് തയ്യാറാകുന്നതുവരെ പണം നിങ്ങളുടെ കൈയിലായിരിക്കും.", "നിങ്ങൾ നൽകിയ അതേ WhatsApp നമ്പറിലേക്ക് പേയ്‌മെന്റ് QR നേരിട്ട് എത്തും.", "UPI അടയ്ക്കുന്നതിന് മുമ്പ് ഔദ്യോഗിക TTD പേരും കൃത്യമായ തുകയും ഉറപ്പാക്കുക.", "TTD പേജിൽ പേയ്‌മെന്റ് പൂർത്തിയായി ഔദ്യോഗിക രസീത് സുരക്ഷിതമായിരിക്കും."] },
+        en: { heading: "How Payment Works", play: "Play", pause: "Pause", fullscreen: "Fullscreen" },
+        kn: { heading: "ಪಾವತಿ ಹೇಗೆ ನಡೆಯುತ್ತದೆ", play: "ಪ್ಲೇ", pause: "ವಿರಾಮ", fullscreen: "ಪೂರ್ಣ ಪರದೆ" },
+        te: { heading: "చెల్లింపు విధానం", play: "ప్లే", pause: "విరామం", fullscreen: "పూర్తి స్క్రీన్" },
+        hi: { heading: "भुगतान कैसे होता है", play: "चलाएँ", pause: "रोकें", fullscreen: "फ़ुलस्क्रीन" },
+        mr: { heading: "पेमेंट प्रक्रिया", play: "सुरू", pause: "थांबवा", fullscreen: "पूर्ण स्क्रीन" },
+        ml: { heading: "പേയ്‌മെന്റ് രീതി", play: "പ്ലേ", pause: "നിർത്തുക", fullscreen: "ഫുൾസ്ക്രീൻ" },
       };
 
       let stopActivePaymentFlow = null;
 
-      function makeMiniQrSvg(px) {
-        const q = svgEl("svg", { width: String(px), height: String(px), viewBox: "0 0 25 25", fill: "#16100E", "aria-hidden": "true" });
-        const drawFinder = (ox, oy) => {
-          q.appendChild(svgEl("rect", { x: ox, y: oy, width: 7, height: 7, rx: 0.7, fill: "none", stroke: "#16100E", "stroke-width": 1.3 }));
-          q.appendChild(svgEl("rect", { x: ox + 2, y: oy + 2, width: 3, height: 3, rx: 0.4, fill: "#16100E" }));
-        };
-        drawFinder(0.8, 0.8); drawFinder(17.2, 0.8); drawFinder(0.8, 17.2);
-        // Alignment box (bottom-right, standard QR feel)
-        q.appendChild(svgEl("rect", { x: 16.5, y: 16.5, width: 4.5, height: 4.5, rx: 0.4, fill: "none", stroke: "#16100E", "stroke-width": 1.0 }));
-        q.appendChild(svgEl("rect", { x: 18.2, y: 18.2, width: 1.1, height: 1.1, fill: "#16100E" }));
-        // Deterministic realistic module matrix (sample only, not scannable)
-        const pattern = [
-          [9,1],[11,1],[13,1],[15,1],[10,2],[12,2],[14,2],[9,3],[13,3],[15,3],[11,4],[14,4],[10,5],[12,5],[15,5],[9,6],[11,6],[13,6],[15,6],
-          [1,9],[3,9],[5,9],[7,9],[9,9],[11,9],[13,9],[15,9],[17,9],[19,9],[21,9],[23,9],
-          [2,10],[4,10],[8,10],[10,10],[14,10],[18,10],[22,10],
-          [1,11],[5,11],[9,11],[15,11],[19,11],[21,11],[23,11],
-          [3,12],[7,12],[11,12],[17,12],[20,12],[22,12],
-          [1,13],[4,13],[6,13],[9,13],[13,13],[15,13],[18,13],[23,13],
-          [2,14],[5,14],[8,14],[12,14],[16,14],[20,14],[22,14],
-          [1,15],[3,15],[7,15],[10,15],[14,15],[17,15],[19,15],[21,15],
-          [9,17],[11,17],[13,17],[15,17],[23,17],
-          [10,18],[12,18],[14,18],[22,18],
-          [9,19],[13,19],[15,19],[23,19],
-          [10,20],[12,20],[14,20],[22,20],
-          [9,21],[11,21],[15,21],[18,21],[21,21],[23,21],
-          [10,22],[13,22],[16,22],[19,22],[22,22],
-          [9,23],[12,23],[14,23],[17,23],[20,23],[23,23],
-        ];
-        pattern.forEach(([x, y]) => {
-          q.appendChild(svgEl("rect", { x: x - 0.1, y: y - 0.1, width: 1.15, height: 1.15, rx: 0.15 }));
-        });
-        return q;
-      }
-
-      function makeBarcodeSvg() {
-        const b = svgEl("svg", { class: "pf-barcode", viewBox: "0 0 240 24", preserveAspectRatio: "none", "aria-hidden": "true" });
-        const widths = [2,1,3,1,1,2,4,1,2,1,1,3,2,1,1,2,3,1,2,1,1,4,1,2,1,3,1,1,2,2,1,3,1,1,2,1,4,1,2,1];
-        let x = 2;
-        widths.forEach((w, i) => {
-          if (i % 2 === 0) b.appendChild(svgEl("rect", { x, y: 1, width: w * 1.45, height: 22, fill: "#2B1813" }));
-          x += w * 1.85;
-        });
-        return b;
-      }
-
-      function buildPaymentFlowVisual(idx) {
-        const wrap = el("div", "pf-visual");
-        if (idx === 0) {
-          // Realistic dummy booking request phone screen showing exact pilgrim format
-          const phone = el("div", "pf-phone");
-          const top = el("div", "pf-notch-bar");
-          const tl = el("span", "font-semibold", "SED ₹300 · Request");
-          tl.style.color = "#F8DF95";
-          top.appendChild(tl);
-          top.appendChild(el("span", "pf-notch-pill"));
-          top.appendChild(el("span", "", "10:00"));
-          phone.appendChild(top);
-
-          const rowsWrap = el("div", "py-1");
-          [
-            ["Contact", "Ravi Kumar"],
-            ["WA (QR)", "98XXXXXX10"],
-            ["Pilgrims", "2 · Ravi (34), Sita (30)"],
-            ["Aadhaar", "XXXX XXXX 1220"],
-            ["Date / Slot", "24 Mar · 09:00 AM"],
-          ].forEach(([k, v]) => {
-            const r = el("div", "pf-req-row");
-            r.appendChild(el("span", "pf-req-k", k));
-            r.appendChild(el("span", "pf-req-v", v));
-            rowsWrap.appendChild(r);
-          });
-          phone.appendChild(rowsWrap);
-
-          const foot = el("div", "pf-zero-foot");
-          const left = el("div", "");
-          const old = el("div", "text-[9px] line-through", "₹500 advance deposit");
-          old.style.color = "rgba(252, 165, 165, 0.78)";
-          const ok = el("div", "text-[11px] font-bold", "Advance asked: ₹0");
-          ok.style.color = "#86EFAC";
-          left.appendChild(old);
-          left.appendChild(ok);
-          const pill = el("span", "px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase", "Zero Upfront");
-          pill.style.cssText = "background: rgba(34, 197, 94, 0.22); color: #DCFCE7; border: 1px solid rgba(134, 239, 172, 0.48);";
-          foot.appendChild(left);
-          foot.appendChild(pill);
-          phone.appendChild(foot);
-          wrap.appendChild(phone);
-        } else if (idx === 1) {
-          // Realistic dark WhatsApp chat delivery showing attached QR card preview
-          const wa = el("div", "pf-wa-shell");
-          const wh = el("div", "pf-wa-head");
-          const who = el("div", "flex items-center gap-2");
-          const av = el("div", "w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold", "T");
-          av.style.cssText = "background: linear-gradient(145deg, #22C55E, #15803D); color: #ECFDF5;";
-          const meta = el("div", "");
-          const nm = el("div", "text-[11px] font-semibold leading-tight", "TTD Booking Alert");
-          nm.style.color = "#E9EDEF";
-          const st = el("div", "text-[9.5px] leading-tight", "online · same WA 98XXXXXX10");
-          st.style.color = "#86EFAC";
-          meta.appendChild(nm);
-          meta.appendChild(st);
-          who.appendChild(av);
-          who.appendChild(meta);
-          wh.appendChild(who);
-          wa.appendChild(wh);
-
-          const chat = el("div", "pf-wa-chat");
-          chat.appendChild(el("div", "pf-msg-out", "Sent 2 pilgrims for 24 Mar · SED ₹300 ✓✓"));
-          const typing = el("div", "pf-typing-bar");
-          typing.appendChild(el("span", "mr-1", "QR ready"));
-          typing.appendChild(el("span", "pf-typing-dot"));
-          typing.appendChild(el("span", "pf-typing-dot"));
-          typing.appendChild(el("span", "pf-typing-dot"));
-          chat.appendChild(typing);
-
-          const incoming = el("div", "pf-msg-in");
-          const qThumb = el("div", "pf-qr-thumb");
-          qThumb.appendChild(makeMiniQrSvg(64));
-          incoming.appendChild(qThumb);
-          const bTxt = el("div", "min-w-0 space-y-0.5");
-          const bt = el("div", "text-[11px] font-bold leading-tight", "TTD Payment QR · ₹600");
-          bt.style.color = "#FFFFFF";
-          const bs = el("div", "text-[9.5px] leading-snug", "2 × SED ₹300 · Tap to pay directly on TTD");
-          bs.style.color = "#CBD5E1";
-          const tmRow = el("div", "flex items-center justify-between gap-2 pt-0.5 text-[9px]");
-          const tmr = el("span", "font-mono font-semibold", "04:52 left");
-          tmr.style.color = "#FDE68A";
-          const dlv = el("span", "font-semibold", "10:02 AM ✓✓");
-          dlv.style.color = "#53BDEB";
-          tmRow.appendChild(tmr);
-          tmRow.appendChild(dlv);
-          bTxt.appendChild(bt);
-          bTxt.appendChild(bs);
-          bTxt.appendChild(tmRow);
-          incoming.appendChild(bTxt);
-          chat.appendChild(incoming);
-          wa.appendChild(chat);
-          wrap.appendChild(wa);
-        } else if (idx === 2) {
-          // Realistic ivory official-style TTD UPI Checkout with live laser scan & UPI apps
-          const ck = el("div", "pf-checkout");
-          const bar = el("div", "pf-browser-bar");
-          const dots = el("div", "pf-win-dots");
-          ["#EF4444", "#F59E0B", "#22C55E"].forEach((c) => {
-            const d = el("i", "");
-            d.style.background = c;
-            dots.appendChild(d);
-          });
-          bar.appendChild(dots);
-          const url = el("div", "flex items-center gap-1 text-[9.5px] font-semibold min-w-0");
-          url.style.color = "#86EFAC";
-          const lk = svgEl("svg", { width: "10", height: "10", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.3" });
-          lk.appendChild(svgEl("rect", { x: "5", y: "11", width: "14", height: "10", rx: "2" }));
-          lk.appendChild(svgEl("path", { d: "M8 11V7a4 4 0 0 1 8 0v4" }));
-          url.appendChild(lk);
-          url.appendChild(el("span", "truncate", "Official TTD Portal"));
-          bar.appendChild(url);
-          const tmr = el("span", "text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0", "04:41");
-          tmr.style.cssText = "background: rgba(248, 223, 149, 0.16); color: #F8DF95;";
-          bar.appendChild(tmr);
-          ck.appendChild(bar);
-
-          const body = el("div", "pf-checkout-body");
-          const scanWrap = el("div", "pf-qr-scan-wrap");
-          scanWrap.appendChild(makeMiniQrSvg(82));
-          scanWrap.appendChild(el("div", "pf-qr-center-rupee", "₹"));
-          scanWrap.appendChild(el("div", "pf-scan-beam"));
-          body.appendChild(scanWrap);
-
-          const right = el("div", "min-w-0");
-          const merch = el("div", "text-[9px] font-bold uppercase tracking-[0.08em]", "TTD · Special Entry");
-          merch.style.color = "#9A7122";
-          const amt = el("div", "font-display text-xl font-bold leading-tight tabular-nums", "₹600.00");
-          amt.style.color = "#5E1118";
-          const brk = el("div", "text-[9.5px]", "2 Pilgrims × ₹300 · ₹0 extra");
-          brk.style.color = "#523D33";
-          const upi = el("div", "pf-upi-row");
-          ["GPay", "PhonePe", "Paytm", "BHIM"].forEach((app) => upi.appendChild(el("span", "pf-upi-pill", app)));
-          right.appendChild(merch);
-          right.appendChild(amt);
-          right.appendChild(brk);
-          right.appendChild(upi);
-          body.appendChild(right);
-          ck.appendChild(body);
-          wrap.appendChild(ck);
-        } else {
-          // Realistic Heirloom Confirmed Darshan E-Ticket Receipt
-          const tkt = el("div", "pf-ticket");
-          const tTop = el("div", "pf-ticket-top");
-          const brand = el("div", "font-display text-[10px] font-semibold tracking-[0.12em]", "TTD · E-TICKET");
-          const samp = el("span", "text-[8.5px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded", "Sample");
-          samp.style.cssText = "background: rgba(248, 223, 149, 0.16); color: #F8DF95;";
-          tTop.appendChild(brand);
-          tTop.appendChild(samp);
-          tkt.appendChild(tTop);
-
-          const tb = el("div", "pf-ticket-body");
-          const stamp = el("div", "pf-stamp");
-          const cSvg = svgEl("svg", { width: "11", height: "11", viewBox: "0 0 24 24", fill: "none", stroke: "#15803D", "stroke-width": "3.2", "stroke-linecap": "round", "stroke-linejoin": "round" });
-          cSvg.appendChild(svgEl("path", { d: "M5 12.5l4.5 4.5L19 7.5", class: "pf-check-path" }));
-          stamp.appendChild(cSvg);
-          stamp.appendChild(el("span", "", "Confirmed"));
-          tb.appendChild(stamp);
-
-          const h = el("div", "font-display text-[13.5px] font-bold leading-tight", "Special Entry Darshan");
-          h.style.color = "#5E1118";
-          const paid = el("div", "text-[10.5px] font-semibold mt-0.5", "₹600 Paid Direct to TTD");
-          paid.style.color = "#195E36";
-          tb.appendChild(h);
-          tb.appendChild(paid);
-
-          const grid = el("div", "pf-ticket-grid");
-          [
-            ["Booking ID", "SED-2403-8841"],
-            ["Slot Time", "24 Mar · 09:00 AM"],
-            ["Pilgrims", "Ravi K. · Sita D."],
-            ["Receipt", "Saved on WA"],
-          ].forEach(([k, v]) => {
-            const cell = el("div", "");
-            cell.appendChild(el("div", "pf-ticket-k", k));
-            cell.appendChild(el("div", "pf-ticket-v", v));
-            grid.appendChild(cell);
-          });
-          tb.appendChild(grid);
-          tb.appendChild(el("div", "pf-ticket-perf"));
-          tb.appendChild(makeBarcodeSvg());
-          tkt.appendChild(tb);
-          wrap.appendChild(tkt);
-        }
-        return wrap;
-      }
-
-      function buildPaymentFlowShowcase(steps) {
+      function buildPaymentFlowShowcase() {
         const copy = PAY_FLOW_COPY[activeLang] || PAY_FLOW_COPY.en;
         const shell = el("section", "pf-shell");
         shell.setAttribute("aria-label", copy.heading);
 
-        let cur = 0;
-        let paused = false;
-        let timer = 0;
-        const DURATION = 4400;
         const reduced = (() => {
           try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
           catch (_) { return false; }
@@ -3873,57 +3123,50 @@
         head.appendChild(hLeft);
 
         const hRight = el("div", "pf-head-right");
-        const counter = el("span", "pf-counter", "01 / 04");
         const toggleBtn = el("button", "pf-toggle-btn");
         toggleBtn.type = "button";
         const tIcon = svgEl("svg", { width: "10", height: "10", viewBox: "0 0 12 12", fill: "currentColor", "aria-hidden": "true" });
         const tLbl = el("span", "", copy.pause);
         toggleBtn.appendChild(tIcon);
         toggleBtn.appendChild(tLbl);
-        hRight.appendChild(counter);
+
+        const fsBtn = el("button", "pf-toggle-btn pf-icon-btn");
+        fsBtn.type = "button";
+        fsBtn.setAttribute("aria-label", copy.fullscreen);
+        fsBtn.title = copy.fullscreen;
+        const fsIcon = svgEl("svg", { width: "11", height: "11", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        fsIcon.appendChild(svgEl("path", { d: "M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" }));
+        fsBtn.appendChild(fsIcon);
+
         hRight.appendChild(toggleBtn);
+        hRight.appendChild(fsBtn);
         head.appendChild(hRight);
         shell.appendChild(head);
 
-        // Keynote stage
-        const stage = el("div", "pf-stage");
-        const slides = [];
-        steps.forEach((s, i) => {
-          const slide = el("div", "pf-slide" + (i === 0 ? " is-active" : ""));
-          const col = el("div", "pf-copy");
-          col.appendChild(el("span", "pf-step-badge", s[0]));
-          col.appendChild(el("div", "pf-title", s[1]));
-          col.appendChild(el("div", "pf-sub-pill", s[2]));
-          col.appendChild(el("p", "pf-desc", copy.descs[i] || ""));
-          slide.appendChild(col);
-          slide.appendChild(buildPaymentFlowVisual(i));
-          stage.appendChild(slide);
-          slides.push(slide);
-        });
-        stage.appendChild(el("div", "pf-preview-tag", copy.preview));
-        shell.appendChild(stage);
+        // Auto-looping 16:9 silent walkthrough video
+        const videoWrap = el("div", "pf-video-wrap");
+        const video = document.createElement("video");
+        video.className = "pf-video";
+        video.src = "./assets/how-payment-works.mp4";
+        video.poster = "./assets/how-payment-works-poster.jpg";
+        video.autoplay = !reduced;
+        video.loop = true;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "true");
+        video.setAttribute("muted", "");
+        video.setAttribute("loop", "");
+        if (!reduced) video.setAttribute("autoplay", "");
+        video.setAttribute("aria-label", copy.heading);
+        videoWrap.appendChild(video);
+        shell.appendChild(videoWrap);
 
-        // Interactive 4-step rail
-        const rail = el("div", "pf-rail");
-        const tabs = [];
-        steps.forEach((s, i) => {
-          const btn = el("button", "pf-tab");
-          btn.type = "button";
-          btn.appendChild(el("div", "pf-tab-no", s[0]));
-          btn.appendChild(el("div", "pf-tab-lbl", s[1]));
-          btn.appendChild(el("div", "pf-tab-sub", s[2]));
-          const bar = el("div", "pf-tab-bar");
-          bar.appendChild(el("span", "pf-tab-fill"));
-          btn.appendChild(bar);
-          btn.addEventListener("click", () => showStep(i, true));
-          rail.appendChild(btn);
-          tabs.push(btn);
-        });
-        shell.appendChild(rail);
-
-        function paintToggle() {
+        function paintToggle(isPaused) {
           while (tIcon.firstChild) tIcon.removeChild(tIcon.firstChild);
-          if (paused) {
+          if (isPaused) {
             tIcon.appendChild(svgEl("path", { d: "M3 2l7 4-7 4V2Z" }));
             tLbl.textContent = copy.play;
           } else {
@@ -3931,46 +3174,39 @@
             tIcon.appendChild(svgEl("rect", { x: "7", y: "2", width: "3", height: "8", rx: "0.7" }));
             tLbl.textContent = copy.pause;
           }
-          shell.classList.toggle("is-paused", paused);
+          shell.classList.toggle("is-paused", isPaused);
         }
 
-        function scheduleNext() {
-          clearTimeout(timer);
-          if (paused || reduced) return;
-          timer = setTimeout(() => showStep((cur + 1) % steps.length, false), DURATION);
+        function togglePlayback() {
+          if (video.paused) {
+            const p = video.play();
+            if (p && typeof p.catch === "function") p.catch(() => paintToggle(true));
+          } else {
+            video.pause();
+          }
         }
 
-        function showStep(idx, restartBar) {
-          cur = idx;
-          counter.textContent = "0" + (cur + 1) + " / 0" + steps.length;
-          slides.forEach((sl, i) => sl.classList.toggle("is-active", i === cur));
-          tabs.forEach((tb, i) => {
-            tb.classList.toggle("is-done", i < cur);
-            if (i === cur) {
-              tb.classList.remove("is-active");
-              if (restartBar || true) void tb.offsetWidth;
-              tb.classList.add("is-active");
-            } else {
-              tb.classList.remove("is-active");
-            }
-          });
-          scheduleNext();
-        }
-
-        toggleBtn.addEventListener("click", () => {
-          paused = !paused;
-          paintToggle();
-          if (paused) clearTimeout(timer);
-          else showStep(cur, true);
+        video.addEventListener("play", () => paintToggle(false));
+        video.addEventListener("pause", () => paintToggle(true));
+        video.addEventListener("click", togglePlayback);
+        toggleBtn.addEventListener("click", togglePlayback);
+        fsBtn.addEventListener("click", () => {
+          if (typeof video.requestFullscreen === "function") {
+            const p = video.requestFullscreen();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else if (typeof video.webkitEnterFullscreen === "function") {
+            try { video.webkitEnterFullscreen(); } catch (_) {}
+          }
         });
 
-        paused = reduced;
-        paintToggle();
-        showStep(0, true);
+        paintToggle(reduced);
+        if (!reduced) {
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => paintToggle(true));
+        }
 
         stopActivePaymentFlow = () => {
-          clearTimeout(timer);
-          timer = 0;
+          try { video.pause(); } catch (_) {}
         };
         return shell;
       }
@@ -4285,7 +3521,7 @@
           const frag = buildSimpleChapter({
             num: "X", title: t("payTitle"), subtitle: t("paySub"),
             pills: [{ text: t("trustTitle"), tone: "ok" }, { text: pm.pillSame, tone: "gold" }],
-            customTop: buildPaymentFlowShowcase(pm.stats),
+            customTop: buildPaymentFlowShowcase(),
             rules: t("payRules"),
             checklist: pm.checklist,
             callout: { title: pm.calloutTitle, text: pm.calloutText },
