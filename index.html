@@ -99,9 +99,15 @@
 
     * { box-sizing: border-box; }
 
+    html {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       padding: 0;
+      overflow-x: clip;
       background-color: var(--bg);
       background-image: var(--bg-mesh);
       color: var(--ink);
@@ -668,6 +674,139 @@
       .open-dot-ring { animation: none !important; }
     }
 
+    /* Mobile-First Breathing Room & Touch Ergonomics (< 640px) */
+    .table-swipe-hint {
+      display: none;
+    }
+    .temple-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .folio-turn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+    }
+    .folio-turn-bar .folio-counter { text-align: center; }
+    @media (max-width: 639px) {
+      /* Compact decorative corners so they never overlap text */
+      .filigree { width: 18px; height: 18px; opacity: 0.65; }
+      .fil-tl { top: 5px; left: 5px; }
+      .fil-tr { top: 5px; right: 5px; }
+      .fil-bl { bottom: 5px; left: 5px; }
+      .fil-br { bottom: 5px; right: 5px; }
+
+      /* Wider comfortable folio sheet edge-to-edge */
+      .folio-sheet { border-radius: 14px; }
+
+      /* Subtle horizontal scroll hint on wide ledger tables */
+      .table-swipe-hint {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--ink-mut);
+        text-align: right;
+        margin-bottom: 4px;
+      }
+      .ledger th,
+      .ledger td {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
+      }
+      .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Single-row swipeable temple selector instead of tall pill wall */
+      .temple-pill-strip {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        margin-left: -14px;
+        margin-right: -14px;
+        padding: 2px 14px 6px;
+      }
+      .temple-pill-strip::-webkit-scrollbar { display: none; }
+      .temple-pill-strip > button {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        white-space: nowrap;
+        min-height: 36px;
+      }
+
+      /* Single-line swipeable room location filter bar (prevents tall pill balloon) */
+      .seg-track {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+        border-radius: 999px;
+      }
+      .seg-track::-webkit-scrollbar { display: none; }
+      .seg-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 11px;
+      }
+
+      /* Balanced 2-button mobile Folio Turn Bar with centered counter above */
+      .folio-turn-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .folio-turn-bar .folio-counter {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+      .folio-turn-bar button {
+        width: 100%;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        min-height: 44px;
+        justify-content: center;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      /* Compact booking alert bar on narrow screens */
+      .booking-alert-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .booking-alert-actions {
+        width: 100%;
+        margin-left: 0;
+      }
+      .booking-alert-actions .booking-alert-pill {
+        flex: 1;
+        justify-content: center;
+        height: 32px;
+      }
+    }
+
+    /* Non-sticky folio rail bar styling so header stays slim while scrolling */
+    .mobile-folio-rail-wrap {
+      background: var(--bar-bg);
+      border-bottom: 1px solid rgba(234, 208, 144, 0.16);
+    }
+
     /* FAQ smooth disclosure */
     .faq-item {
       border-bottom: 1px solid var(--gold-line);
@@ -979,18 +1118,20 @@
       </div>
     </div>
 
-    <!-- One-Tap Horizontal Folio Rail (phones & tablets only) -->
-    <nav id="mobileFolioRail" class="lg:hidden mobile-folio-rail" aria-label="Quick folio navigation"></nav>
-
     <div class="gold-rule"></div>
     <div class="w-full h-[2px] overflow-hidden" style="background: rgba(0, 0, 0, 0.45);">
       <div id="progressBar" class="h-[2px]" style="background: linear-gradient(90deg, #B8872B, #F6DD93);"></div>
     </div>
   </header>
 
+  <!-- One-Tap Horizontal Folio Rail (non-sticky so scrolling stays spacious on phones) -->
+  <div class="lg:hidden mobile-folio-rail-wrap relative z-20">
+    <nav id="mobileFolioRail" class="mobile-folio-rail" aria-label="Quick folio navigation"></nav>
+  </div>
+
   <!-- Live Booking Availability Banner -->
   <div id="bookingAlertBanner" class="booking-alert-bar relative z-20" role="status" aria-live="polite">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="booking-alert-inner max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="relative inline-flex w-2.5 h-2.5 shrink-0 items-center justify-center" aria-hidden="true">
           <span class="open-dot-ring absolute inset-0 rounded-full" style="background: #4ADE80;"></span>
@@ -1002,7 +1143,7 @@
           <span><strong>Arjitha Seva (March)</strong> &amp; <strong>SED ₹300</strong> available for bookings</span>
         </span>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+      <div class="booking-alert-actions flex items-center gap-1.5 shrink-0 ml-auto">
         <button type="button" data-banner-jump="arjitha" class="booking-alert-pill">Arjitha Seva →</button>
         <button type="button" data-banner-jump="sed" class="booking-alert-pill booking-alert-pill-alt">SED ₹300 →</button>
         <button
@@ -1021,7 +1162,7 @@
   </div>
 
   <!-- Main Editorial Spread -->
-  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7 flex flex-col lg:flex-row gap-5 lg:gap-7">
+  <div class="relative z-10 max-w-6xl mx-auto px-2 sm:px-6 py-3 sm:py-7 flex flex-col lg:flex-row gap-4 lg:gap-7">
     <!-- Left Hardbound Folio Index -->
     <aside class="hidden lg:block lg:w-64 shrink-0">
       <div class="sticky top-24 space-y-4">
@@ -1086,11 +1227,11 @@
       </article>
 
       <!-- Folio Turn Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-2">
+      <div class="folio-turn-bar">
         <button id="prevBtn" type="button" class="px-5 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-outline-gold">
           ← Previous Folio
         </button>
-        <div id="pageCounter" class="font-display text-xs uppercase tracking-[0.2em] font-semibold tabular-nums" style="color: var(--gold);"></div>
+        <div id="pageCounter" class="folio-counter font-display text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-semibold tabular-nums" style="color: var(--gold);"></div>
         <button id="nextBtn" type="button" class="px-6 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood">
           Next Folio →
         </button>
@@ -1605,7 +1746,7 @@
       };
 
       function buildCoverHero() {
-        const hero = el("div", "relative overflow-hidden px-6 sm:px-10 pt-10 pb-12 text-center");
+        const hero = el("div", "relative overflow-hidden px-4 sm:px-10 pt-7 sm:pt-10 pb-8 sm:pb-12 text-center");
         hero.style.background = "var(--hero-bg)";
         hero.style.color = "#F5E6C1";
 
@@ -1696,13 +1837,13 @@
         const content = el("div", "relative z-10 flex flex-col items-center space-y-4 max-w-2xl mx-auto");
 
         // Shankha · Sacred Namam · Chakra crest trio
-        const trio = el("div", "flex items-center justify-center gap-6 sm:gap-8");
+        const trio = el("div", "flex items-center justify-center gap-4 sm:gap-8");
         const conch = svgEl("svg", { width: "30", height: "30", viewBox: "0 0 36 36", fill: "none", opacity: "0.9", "aria-hidden": "true" });
         conch.appendChild(svgEl("path", { d: "M18 4C11 9 8 16 11 24C12.5 28 15 31 18 32C21 31 23.5 28 25 24C28 16 25 9 18 4Z", stroke: "#EAD090", "stroke-width": "1.35", fill: "rgba(234,208,144,0.06)" }));
         conch.appendChild(svgEl("path", { d: "M12.5 18C15.5 15.8 20.5 15.8 23.5 18M12.5 22.5C15.5 20.7 20.5 20.7 23.5 22.5", stroke: "#EAD090", "stroke-width": "1.2", "stroke-linecap": "round" }));
         trio.appendChild(conch);
 
-        const med = el("div", "w-24 h-24 rounded-full overflow-hidden relative crest-ring");
+        const med = el("div", "w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden relative crest-ring");
         const heroPortrait = document.createElement("img");
         const sharedFace = document.getElementById("curtainFaceImg");
         if (sharedFace && sharedFace.src) heroPortrait.src = sharedFace.src;
@@ -1719,22 +1860,22 @@
         trio.appendChild(chakra);
         content.appendChild(trio);
 
-        const inv = el("div", "text-xs uppercase tracking-[0.32em] font-medium", "Sri Srinivasa · Heritage Edition");
+        const inv = el("div", "text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.32em] font-medium", "Sri Srinivasa · Heritage Edition");
         inv.style.color = "#E3C57E";
         content.appendChild(inv);
 
-        content.appendChild(el("h1", "font-display text-3xl sm:text-5xl font-semibold tracking-tight gold-foil leading-[1.12]", t("heroTitle")));
+        content.appendChild(el("h1", "font-display text-[26px] sm:text-5xl font-semibold tracking-normal sm:tracking-tight gold-foil leading-[1.16]", t("heroTitle")));
 
         const mantra = el("div", "font-editorial text-sm tracking-wide", "ఓం నమో వేంకటేశాయ");
         mantra.style.color = "rgba(246, 221, 147, 0.86)";
         content.appendChild(mantra);
 
-        const p = el("p", "text-xs sm:text-sm max-w-lg leading-relaxed", t("heroDesc"));
+        const p = el("p", "text-[13px] sm:text-sm max-w-lg leading-relaxed", t("heroDesc"));
         p.style.color = "rgba(245, 230, 193, 0.78)";
         content.appendChild(p);
 
         // Zero Advance / Direct Official TTD Payment Trust Seal
-        const trust = el("div", "w-full max-w-xl px-4 py-2.5 rounded-xl flex items-center justify-center gap-2.5 text-left border");
+        const trust = el("div", "w-full max-w-xl px-3 sm:px-4 py-2.5 rounded-xl flex items-start sm:items-center justify-center gap-2.5 text-left border");
         trust.style.cssText = "background: rgba(25, 94, 54, 0.28); border-color: rgba(134, 239, 172, 0.45); color: #DCFCE7;";
         const sh = makeIcon("shield", 18);
         sh.style.cssText = "color: #86EFAC; flex-shrink: 0;";
@@ -1749,11 +1890,11 @@
         langs.style.color = "rgba(234, 208, 144, 0.84)";
         content.appendChild(langs);
 
-        const actions = el("div", "flex flex-wrap items-center justify-center gap-3 pt-1");
-        const primary = el("button", "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
+        const actions = el("div", "flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1");
+        const primary = el("button", "px-6 py-3 sm:py-2.5 w-full sm:w-auto rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
         primary.type = "button";
         primary.addEventListener("click", () => goTo("checker"));
-        const secondary = el("button", "px-6 py-2.5 rounded-full text-xs font-medium tracking-wide transition hover:opacity-90", t("ctaRooms"));
+        const secondary = el("button", "px-6 py-3 sm:py-2.5 w-full sm:w-auto rounded-full text-xs font-medium tracking-wide transition hover:opacity-90", t("ctaRooms"));
         secondary.type = "button";
         secondary.style.cssText = "color: #F5E6C1; border: 1px solid rgba(234, 208, 144, 0.45); background: rgba(255, 248, 224, 0.06);";
         secondary.addEventListener("click", () => goTo("rooms"));
@@ -1766,13 +1907,13 @@
       }
 
       function buildChapterBanner(num, title, subtitle, pills = []) {
-        const b = el("div", "px-6 sm:px-10 pt-8 pb-6 text-center space-y-3 border-b", "");
+        const b = el("div", "px-4 sm:px-10 pt-6 sm:pt-8 pb-5 sm:pb-6 text-center space-y-2.5 sm:space-y-3 border-b", "");
         b.style.borderColor = "var(--gold-line)";
         const top = el("div", "flex flex-wrap items-center justify-center gap-2");
         top.appendChild(makePill("Folio " + num, "gold"));
         pills.forEach((p) => top.appendChild(makePill(p.text, p.tone)));
         b.appendChild(top);
-        const h = el("h1", "font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight", title);
+        const h = el("h1", "font-display text-[22px] sm:text-4xl font-semibold tracking-tight leading-tight", title);
         h.style.color = "var(--crimson)";
         b.appendChild(h);
         if (subtitle) {
@@ -1787,9 +1928,9 @@
       function buildOverview() {
         const frag = document.createDocumentFragment();
         frag.appendChild(buildCoverHero());
-        const body = el("div", "p-6 sm:p-8 space-y-7");
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-7");
 
-        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         stats.appendChild(makeMetric("SED & SPAT", "1–6", "Single ticket"));
         stats.appendChild(makeMetric("Seva & APD", "1–2", "Couple or solo"));
         stats.appendChild(makeMetric("Rooms", "2–4", "2 linked · 2–4 free"));
@@ -1809,7 +1950,7 @@
           ["03:00 PM", "Rooms Drop"],
           ["Hourly", "SPAT Slots"],
         ].forEach(([tm, lb]) => {
-          const cell = el("div", "py-2 px-2 rounded-lg border");
+          const cell = el("div", "py-2 px-2 rounded-lg border" + (lb === "SPAT Slots" ? " col-span-2 sm:col-span-1" : ""));
           cell.style.cssText = "background: var(--paper-elev); border-color: var(--gold-line);";
           const tEl = el("div", "font-semibold", tm);
           tEl.style.color = "var(--crimson)";
@@ -1826,10 +1967,10 @@
 
         const grid = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
         SERVICES.forEach((s) => {
-          const card = el("button", "text-left p-5 rounded-xl lux-card lux-card-hover space-y-3.5");
+          const card = el("button", "text-left p-3.5 sm:p-5 rounded-xl lux-card lux-card-hover space-y-3");
           card.type = "button";
 
-          const top = el("div", "flex items-start justify-between gap-3");
+          const top = el("div", "flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3");
           const left = el("div", "flex items-center gap-3 min-w-0");
           const icoBox = el("div", "w-9 h-9 rounded-full flex items-center justify-center shrink-0 border");
           icoBox.style.cssText = "background: var(--gold-soft); border-color: var(--gold-line-hi); color: var(--gold);";
@@ -1838,12 +1979,12 @@
           const titWrap = el("div", "min-w-0");
           const kicker = el("div", "text-xs font-mono tracking-wider", s.no);
           kicker.style.color = "var(--gold)";
-          const nm = el("div", "font-display text-base font-semibold leading-snug truncate", s.name);
+          const nm = el("div", "font-display text-[15px] sm:text-base font-semibold leading-snug", s.name);
           nm.style.color = "var(--ink)";
           titWrap.appendChild(kicker);
           titWrap.appendChild(nm);
           left.appendChild(titWrap);
-          const pillWrap = el("div", "flex flex-col items-end gap-1.5 shrink-0");
+          const pillWrap = el("div", "flex flex-row flex-wrap sm:flex-col items-center sm:items-end gap-1.5 shrink-0");
           if (s.popular) pillWrap.appendChild(makePill(s.popular, s.popular === "Most Popular" ? "warn" : "gold"));
           pillWrap.appendChild(makePill(s.fee, s.fee === "Complimentary" ? "ok" : "neutral"));
           top.appendChild(left);
@@ -1852,11 +1993,11 @@
 
           card.appendChild(el("div", "gold-rule-h"));
 
-          const meta = el("div", "grid grid-cols-3 gap-2 text-xs tabular-nums");
+          const meta = el("div", "grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2 text-xs tabular-nums");
           [["CAPACITY", s.count], ["AGE", s.age], ["RELEASE", s.drop]].forEach(([k, v]) => {
-            const cell = el("div");
-            const kl = el("div", "tracking-[0.12em] uppercase", k);
-            kl.style.cssText = "color: var(--ink-mut); font-size: 12px;";
+            const cell = el("div", k === "RELEASE" ? "col-span-2 sm:col-span-1" : "");
+            const kl = el("div", "tracking-[0.10em] uppercase", k);
+            kl.style.cssText = "color: var(--ink-mut); font-size: 11px;";
             const vl = el("div", "font-semibold mt-0.5", v);
             vl.style.color = "var(--ink)";
             cell.appendChild(kl);
@@ -1885,8 +2026,8 @@
       function buildSimpleChapter(cfg) {
         const frag = document.createDocumentFragment();
         frag.appendChild(buildChapterBanner(cfg.num, cfg.title, cfg.subtitle, cfg.pills));
-        const body = el("div", "p-6 sm:p-8 space-y-6");
-        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         cfg.stats.forEach((s) => stats.appendChild(makeMetric(s[0], s[1], s[2])));
         body.appendChild(stats);
         const cols = el("div", "grid grid-cols-1 md:grid-cols-2 gap-4");
@@ -1915,9 +2056,9 @@
           "Browse all 13 TTD Arjitha Seva temples with exact seva fees, pilgrim counts (1 or 2), and reporting times.",
           [{ text: "Most Popular", tone: "warn" }, { text: "13 Temples", tone: "gold" }, { text: "10:00 AM Release", tone: "neutral" }]
         ));
-        const body = el("div", "p-6 sm:p-8 space-y-6");
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
 
-        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         stats.appendChild(makeMetric("Temples", "13", "Tirumala + 12 sub-temples"));
         stats.appendChild(makeMetric("Capacity", "1 or 2", "Exact per seva"));
         stats.appendChild(makeMetric("ID Type", "Aadhaar", "12-digit valid"));
@@ -1926,7 +2067,7 @@
 
         body.appendChild(makeOrnament("Select Temple"));
 
-        const pillGrid = el("div", "flex flex-wrap justify-center gap-2");
+        const pillGrid = el("div", "temple-pill-strip");
         const detailHost = el("div", "space-y-4");
 
         function renderTempleDetail() {
@@ -1951,9 +2092,12 @@
           metaCard.appendChild(makePill(temple.sevas.length + " seva(s)", "neutral"));
           detailHost.appendChild(metaCard);
 
+          
+
+          detailHost.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
           const wrap = el("div", "overflow-x-auto rounded-xl border");
           wrap.style.borderColor = "var(--gold-line-hi)";
-          const tbl = el("table", "w-full text-xs border-collapse min-w-[520px] ledger");
+          const tbl = el("table", "w-full text-xs border-collapse min-w-[460px] ledger");
           const thead = el("thead");
           const hr = el("tr");
           [["Seva Name", "text-left"], ["Tag", "text-left"], ["Fee", "text-right"], ["Pilgrims", "text-center"], ["Reporting", "text-right"]].forEach(([h, al]) => {
@@ -2032,7 +2176,7 @@
           "Tirumala Hill Top requires a confirmed Darshan ticket. Tirupati, Talakona & Vontimitta welcome standalone bookings.",
           [{ text: "3:00 PM Release", tone: "gold" }, { text: "17 Room Types", tone: "neutral" }]
         ));
-        const body = el("div", "p-6 sm:p-8 space-y-6");
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
 
         const cards = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
         cards.appendChild(makeDossier("Tirumala · Linked Only", [
@@ -2079,9 +2223,11 @@
         barWrap.appendChild(bar);
         body.appendChild(barWrap);
 
+        
+
         const wrap = el("div", "overflow-x-auto rounded-xl border");
         wrap.style.borderColor = "var(--gold-line-hi)";
-        const tbl = el("table", "w-full text-xs border-collapse min-w-[560px] ledger");
+        const tbl = el("table", "w-full text-xs border-collapse min-w-[490px] ledger");
         const thead = el("thead");
         const hr = el("tr");
         [["Code", "text-left"], ["Location", "text-left"], ["Tariff", "text-right"], ["GST", "text-right"], ["Deposit", "text-right"], ["Accommodation", "text-left"]].forEach(([h, al]) => {
@@ -2112,6 +2258,7 @@
         fillRoomRows(tbody);
         tbl.appendChild(tbody);
         wrap.appendChild(tbl);
+        body.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
         body.appendChild(wrap);
         if (typeof requestAnimationFrame === "function") {
           requestAnimationFrame(() => positionSegGlider(bar, segGlider));
@@ -2131,17 +2278,19 @@
           "Seven-day devotional service at Tirumala or Tirupati as an Individual (1) or Group (10–15).",
           [{ text: "Complimentary", tone: "ok" }, { text: "7 Days", tone: "gold" }]
         ));
-        const body = el("div", "p-6 sm:p-8 space-y-6");
-        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-6");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         stats.appendChild(makeMetric("Individual", "1", "Self profile"));
         stats.appendChild(makeMetric("Group", "10–15", "Min 10 · Max 15"));
         stats.appendChild(makeMetric("Srivari Age", "18–60", "Both F&M / Male"));
         stats.appendChild(makeMetric("Navaneeta Age", "35–50", "Female only"));
         body.appendChild(stats);
 
+        
+
         const wrap = el("div", "overflow-x-auto rounded-xl border");
         wrap.style.borderColor = "var(--gold-line-hi)";
-        const tbl = el("table", "w-full text-xs border-collapse min-w-[520px] ledger");
+        const tbl = el("table", "w-full text-xs border-collapse min-w-[460px] ledger");
         const thead = el("thead");
         const hr = el("tr");
         ["Preset", "Location", "Gender", "Age", "Days", "Reporting"].forEach((h) => {
@@ -2169,6 +2318,7 @@
         });
         tbl.appendChild(tbody);
         wrap.appendChild(tbl);
+        body.appendChild(el("div", "table-swipe-hint", "Swipe table →"));
         body.appendChild(wrap);
         frag.appendChild(body);
         return frag;
@@ -2182,7 +2332,7 @@
           "Validate party size, youngest age, and laddu add-ons instantly, then copy a structured WhatsApp request. Zero Aadhaar collected here.",
           [{ text: "Live Validator", tone: "gold" }, { text: "Private On-Device", tone: "ok" }]
         ));
-        const body = el("div", "p-6 sm:p-8 space-y-5");
+        const body = el("div", "p-3.5 sm:p-8 space-y-4 sm:space-y-5");
 
         const form = el("div", "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5");
         const mkField = (label, input) => {
@@ -2194,7 +2344,7 @@
           return w;
         };
 
-        const svcSel = el("select", "w-full px-3 py-2 text-xs rounded-lg sacred-input");
+        const svcSel = el("select", "w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs rounded-lg sacred-input");
         [
           ["sed", "SED ₹300 Darshan (1–6)"],
           ["spat", "SPAT Padmavathi (1–6)"],
@@ -2212,7 +2362,7 @@
         });
 
         const mkNum = (min, max, val) => {
-          const i = el("input", "w-full px-3 py-2 text-xs rounded-lg tabular-nums sacred-input");
+          const i = el("input", "w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs rounded-lg tabular-nums sacred-input");
           i.type = "number"; i.min = String(min); i.max = String(max); i.value = String(val);
           return i;
         };
@@ -2229,7 +2379,7 @@
         const resultBox = el("div", "p-5 rounded-xl lux-card space-y-2");
         const msgBox = el("pre", "p-4 rounded-xl border text-xs whitespace-pre-wrap font-mono overflow-x-auto leading-relaxed");
         msgBox.style.cssText = "background: var(--paper-soft); border-color: var(--gold-line); color: var(--ink);";
-        const copyBtn = el("button", "px-6 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", "Copy WhatsApp Request");
+        const copyBtn = el("button", "w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", "Copy WhatsApp Request");
         copyBtn.type = "button";
 
         function evaluate() {
@@ -2405,7 +2555,7 @@
             callout: { title: "Zero Advance Guarantee:", text: "Never pay an advance deposit to anyone. Pay the exact official TTD tariff directly on the official TTD payment page/QR sent to your same WhatsApp number once generated." },
           });
           // Rich expandable FAQ accordion appended cleanly
-          const faqWrap = el("div", "px-6 sm:px-8 pb-8 space-y-4");
+          const faqWrap = el("div", "px-3.5 sm:px-8 pb-6 sm:pb-8 space-y-3.5 sm:space-y-4");
           faqWrap.appendChild(makeOrnament("Frequently Asked Questions"));
           const faqCard = el("div", "rounded-xl lux-card overflow-hidden");
           const faqs = [
