@@ -1987,7 +1987,7 @@
     }
     .rt-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       padding: 12px 14px;
     }
@@ -2007,9 +2007,9 @@
       box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.25);
     }
     .rt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .rt-card-time { font-size: 11px; font-weight: 700; color: var(--crimson); }
+    .rt-card-time { font-size: 10.5px; font-weight: 700; color: var(--crimson); }
     .rt-badge-next {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -2017,27 +2017,46 @@
       background: var(--ok-bg);
       padding: 1px 6px;
       border-radius: 999px;
+      white-space: nowrap;
     }
-    .rt-card-lbl { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+    .rt-badge-tba {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rt-card-lbl { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.25; }
     .rt-card-rem {
-      margin-top: 5px;
+      margin-top: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--gold);
     }
+    .rt-card-rem.is-open { color: var(--ok); }
+    .rt-card-rem.is-tba { color: var(--warn); font-size: 11px; }
     .rt-foot {
       padding: 0 14px 11px;
       text-align: center;
       font-size: 11px;
       color: var(--ink-mut);
     }
+    @media (max-width: 768px) {
+      .rt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 639px) {
       .rt-hero { flex-direction: column; align-items: center; text-align: center; padding: 14px; }
-      .rt-digits { justify-content: center; }
-      .rt-box { min-width: 56px; }
-      .rt-grid { grid-template-columns: 1fr; padding: 10px 12px; }
+      .rt-digits { justify-content: center; gap: 4px; }
+      .rt-box { min-width: 48px; padding: 6px 5px 5px; }
+      .rt-num { font-size: 19px; }
+      .rt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; }
+      .rt-card { padding: 9px 10px; }
     }
   </style>
 </head>
@@ -3979,13 +3998,117 @@
         glider.style.transform = "translate3d(" + activeBtn.offsetLeft + "px," + activeBtn.offsetTop + "px,0)";
       }
 
+      // Verified March 2027 TTD quota dates (December 2026 IST releases — no e-DIP)
+      const RELEASE_EVENTS = [
+        { id: "arjitha", iso: "2026-12-22T10:00:00+05:30", dateShort: "22 Dec · 10 AM" },
+        { id: "apd", iso: "2026-12-23T10:00:00+05:30", dateShort: "23 Dec · 10 AM" },
+        { id: "sed", iso: "2026-12-24T10:00:00+05:30", dateShort: "24 Dec · 10 AM" },
+        { id: "srivari", iso: null, dateShort: "TBA" },
+      ];
+
       const RELEASE_TIMER_COPY = {
-        en: { heading: "Upcoming Releases (IST)", next: "NEXT DROP", units: ["HRS", "MIN", "SEC"], inWord: "in", foot: "SPAT slots open hourly · Exact monthly quota dates follow the official TTD calendar.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD Slot", desc: "Angapradakshinam · Free · Age 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "Arjitha & SED ₹300", desc: "13 temples & Special Entry Darshan" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "Saptagiri Rooms", desc: "Tirumala linked & standalone rooms" }] },
-        kn: { heading: "ಮುಂಬರುವ ಬಿಡುಗಡೆಗಳು (IST)", next: "ಮುಂದಿನ ಸ್ಲಾಟ್", units: ["ಗಂ", "ನಿ", "ಸೆ"], inWord: "ಇನ್ನು", foot: "SPAT ಸ್ಲಾಟ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ ತೆರೆಯುತ್ತವೆ · ನಿಖರ ಮಾಸಿಕ ದಿನಾಂಕಗಳು ಅಧಿಕೃತ TTD ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD ಸ್ಲಾಟ್", desc: "ಅಂಗಪ್ರದಕ್ಷಿಣಂ · ಉಚಿತ · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "ಅರ್ಜಿತ & SED ₹300", desc: "13 ದೇವಾಲಯಗಳು & ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "ಸಪ್ತಗಿರಿ ಕೊಠಡಿಗಳು", desc: "ತಿರುಮಲ ಲಿಂಕ್ಡ್ & ಸ್ವತಂತ್ರ ಕೊಠಡಿಗಳು" }] },
-        te: { heading: "రాబోయే విడుదలలు (IST)", next: "తదుపరి స్లాట్", units: ["గం", "ని", "సె"], inWord: "మరి", foot: "SPAT స్లాట్‌లు ప్రతి గంటకు తెరుచుకుంటాయి · నెలవారీ తేదీలు అధికారిక TTD క్యాలెండర్ ప్రకారం.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD స్లాట్", desc: "అంగప్రదక్షిణం · ఉచితం · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "అర్జిత & SED ₹300", desc: "13 ఆలయాలు & ప్రత్యేక ప్రవేశ దర్శనం" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "సప్తగిరి గదులు", desc: "తిరుమల లింక్డ్ & స్వతంత్ర గదులు" }] },
-        hi: { heading: "आगामी बुकिंग समय (IST)", next: "अगला स्लॉट", units: ["घं", "मि", "से"], inWord: "शेष", foot: "SPAT स्लॉट हर घंटे खुलते हैं · मासिक तिथियाँ आधिकारिक TTD कैलेंडर के अनुसार होती हैं।", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD स्लॉट", desc: "अंगप्रदक्षिणम · निःशुल्क · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "अर्जित & SED ₹300", desc: "13 मंदिर व विशेष प्रवेश दर्शन" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "सप्तगिरि कमरे", desc: "तिरुमला लिंक्ड व स्वतंत्र कमरे" }] },
-        mr: { heading: "पुढील बुकिंग वेळा (IST)", next: "पुढील स्लॉट", units: ["तास", "मि", "से"], inWord: "बाकी", foot: "SPAT स्लॉट दर तासाला उघडतात · मासिक तारखा अधिकृत TTD कॅलेंडरनुसार असतात.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD स्लॉट", desc: "अंगप्रदक्षिणम · मोफत · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "अर्जित & SED ₹300", desc: "13 मंदिरे व विशेष प्रवेश दर्शन" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "सप्तगिरी खोल्या", desc: "तिरुमला लिंक्ड व स्वतंत्र खोल्या" }] },
-        ml: { heading: "വരാനിരിക്കുന്ന ബുക്കിംഗ് (IST)", next: "അടുത്ത സ്ലോട്ട്", units: ["മണി", "മി", "സെ"], inWord: "ബാക്കി", foot: "SPAT സ്ലോട്ടുകൾ ഓരോ മണിക്കൂറിലും തുറക്കുന്നു · മാസത്തീയതികൾ ഔദ്യോഗിക TTD കലണ്ടർ പ്രകാരം.", slots: [{ id: "apd", h: 1, m: 0, time: "01:00 AM IST", label: "APD സ്ലോട്ട്", desc: "അംഗപ്രദക്ഷിണം · സൗജന്യം · 12+" }, { id: "arjitha", h: 10, m: 0, time: "10:00 AM IST", label: "അർജിത & SED ₹300", desc: "13 ക്ഷേത്രങ്ങളും പ്രത്യേക ദർശനവും" }, { id: "rooms", h: 15, m: 0, time: "03:00 PM IST", label: "സപ്തഗിരി മുറികൾ", desc: "തിരുമല ലിങ്ക്ഡ് & സ്വതന്ത്ര മുറികൾ" }] },
+        en: {
+          heading: "March 2027 Quota Releases (IST)",
+          next: "NEXT DROP",
+          open: "OPEN NOW",
+          tba: "DATE TBA",
+          allDone: "March 2027 Quota Live",
+          allDoneSub: "All listed dated drops have started. Check Srivari Seva official update.",
+          units: ["DAYS", "HRS", "MIN", "SEC"],
+          foot: "Srivari Seva, Arjitha Seva, APD & SED ₹300 only (no e-DIP) · Verify final dates on tirumala.org.",
+          labels: {
+            arjitha: ["Arjitha Seva", "Kalyanotsavam, Unjal, Sahasra & more · General"],
+            apd: ["Angapradakshinam", "APD free tokens · Age 12+ · 1–2 pilgrims"],
+            sed: ["SED ₹300 Darshan", "Special Entry Darshan · 1–6 pilgrims"],
+            srivari: ["Srivari Seva", "7-day voluntary seva · Official date TBA"],
+          },
+          tbaNote: "Official date TBA",
+        },
+        kn: {
+          heading: "ಮಾರ್ಚ್ 2027 ಕೋಟಾ ಬಿಡುಗಡೆ (IST)",
+          next: "ಮುಂದಿನ ಸ್ಲಾಟ್",
+          open: "ತೆರೆದಿದೆ",
+          tba: "ದಿನಾಂಕ TBA",
+          allDone: "ಮಾರ್ಚ್ 2027 ಕೋಟಾ ಪ್ರಾರಂಭವಾಗಿದೆ",
+          allDoneSub: "ಪಟ್ಟಿಮಾಡಿದ ಎಲ್ಲಾ ದಿನಾಂಕಗಳು ಪ್ರಾರಂಭವಾಗಿವೆ. ಶ್ರೀವಾರಿ ಸೇವಾ ಅಧಿಕೃತ ಅಪ್‌ಡೇಟ್ ನೋಡಿ.",
+          units: ["ದಿನ", "ಗಂ", "ನಿ", "ಸೆ"],
+          foot: "ಶ್ರೀವಾರಿ ಸೇವಾ, ಅರ್ಜಿತ ಸೇವಾ, APD ಮತ್ತು SED ₹300 ಮಾತ್ರ (e-DIP ಇಲ್ಲ) · ಅಂತಿಮ ದಿನಾಂಕ tirumala.org ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+          labels: {
+            arjitha: ["ಅರ್ಜಿತ ಸೇವಾ", "ಕಲ್ಯಾಣೋತ್ಸವಂ, ಊಂಜಲ್, ಸಹಸ್ರ · ಸಾಮಾನ್ಯ"],
+            apd: ["ಅಂಗಪ್ರದಕ್ಷಿಣಂ", "APD ಉಚಿತ ಟೋಕನ್ · 12+ · 1–2 ಭಕ್ತರು"],
+            sed: ["SED ₹300 ದರ್ಶನ", "ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ · 1–6 ಭಕ್ತರು"],
+            srivari: ["ಶ್ರೀವಾರಿ ಸೇವಾ", "7 ದಿನದ ಸ್ವಯಂಸೇವಾ · ಅಧಿಕೃತ ದಿನಾಂಕ TBA"],
+          },
+          tbaNote: "ಅಧಿಕೃತ ದಿನಾಂಕ TBA",
+        },
+        te: {
+          heading: "మార్చి 2027 కోటా విడుదలలు (IST)",
+          next: "తదుపరి స్లాట్",
+          open: "తెరిచింది",
+          tba: "తేదీ TBA",
+          allDone: "మార్చి 2027 కోటా ప్రారంభమైంది",
+          allDoneSub: "జాబితాలోని అన్ని తేదీలు ప్రారంభమయ్యాయి. శ్రీవారి సేవ అధికారిక అప్‌డేట్ చూడండి.",
+          units: ["రోజు", "గం", "ని", "సె"],
+          foot: "శ్రీవారి సేవ, అర్జిత సేవ, APD & SED ₹300 మాత్రమే (e-DIP లేదు) · తుది తేదీలు tirumala.org లో చూడండి.",
+          labels: {
+            arjitha: ["అర్జిత సేవ", "కళ్యాణోత్సవం, ఊంజల్, సహస్ర · సాధారణ"],
+            apd: ["అంగప్రదక్షిణం", "APD ఉచిత టోకెన్లు · 12+ · 1–2 భక్తులు"],
+            sed: ["SED ₹300 దర్శనం", "ప్రత్యేక ప్రవేశ దర్శనం · 1–6 భక్తులు"],
+            srivari: ["శ్రీవారి సేవ", "7 రోజుల స్వచ్ఛంద సేవ · అధికారిక తేదీ TBA"],
+          },
+          tbaNote: "అధికారిక తేదీ TBA",
+        },
+        hi: {
+          heading: "मार्च 2027 कोटा रिलीज़ (IST)",
+          next: "अगला स्लॉट",
+          open: "खुल चुका है",
+          tba: "तिथि TBA",
+          allDone: "मार्च 2027 कोटा शुरू हो चुका है",
+          allDoneSub: "सभी निर्धारित रिलीज़ शुरू हो चुकी हैं। श्रीवारी सेवा की आधिकारिक तिथि देखें।",
+          units: ["दिन", "घं", "मि", "से"],
+          foot: "केवल श्रीवारी सेवा, अर्जित सेवा, APD व SED ₹300 (e-DIP नहीं) · अंतिम तिथियाँ tirumala.org पर देखें।",
+          labels: {
+            arjitha: ["अर्जित सेवा", "कल्याणोत्सवम, उंजल, सहस्र · सामान्य"],
+            apd: ["अंगप्रदक्षिणम", "APD निःशुल्क टोकन · 12+ · 1–2 श्रद्धालु"],
+            sed: ["SED ₹300 दर्शन", "विशेष प्रवेश दर्शन · 1–6 श्रद्धालु"],
+            srivari: ["श्रीवारी सेवा", "7 दिवसीय स्वयंसेवा · आधिकारिक तिथि TBA"],
+          },
+          tbaNote: "आधिकारिक तिथि TBA",
+        },
+        mr: {
+          heading: "मार्च 2027 कोटा रिलीज (IST)",
+          next: "पुढील स्लॉट",
+          open: "सुरू आहे",
+          tba: "तारीख TBA",
+          allDone: "मार्च 2027 कोटा सुरू झाला आहे",
+          allDoneSub: "सर्व निश्चित तारखा सुरू झाल्या आहेत. श्रीवारी सेवेची अधिकृत तारीख तपासा.",
+          units: ["दिवस", "तास", "मि", "से"],
+          foot: "फक्त श्रीवारी सेवा, अर्जित सेवा, APD व SED ₹300 (e-DIP नाही) · अंतिम तारखा tirumala.org वर पहा.",
+          labels: {
+            arjitha: ["अर्जित सेवा", "कल्याणोत्सवम, उंजल, सहस्र · सामान्य"],
+            apd: ["अंगप्रदक्षिणम", "APD मोफत टोकन · 12+ · 1–2 भाविक"],
+            sed: ["SED ₹300 दर्शन", "विशेष प्रवेश दर्शन · 1–6 भाविक"],
+            srivari: ["श्रीवारी सेवा", "7 दिवसांची स्वयंसेवा · अधिकृत तारीख TBA"],
+          },
+          tbaNote: "अधिकृत तारीख TBA",
+        },
+        ml: {
+          heading: "മാർച്ച് 2027 ക്വോട്ട റിലീസ് (IST)",
+          next: "അടുത്ത സ്ലോട്ട്",
+          open: "തുറന്നു",
+          tba: "തീയതി TBA",
+          allDone: "മാർച്ച് 2027 ക്വോട്ട ആരംഭിച്ചു",
+          allDoneSub: "ലിസ്റ്റ് ചെയ്ത തീയതികളെല്ലാം ആരംഭിച്ചു. ശ്രീവാരി സേവ അപ്‌ഡേറ്റ് പരിശോധിക്കുക.",
+          units: ["ദിവ", "മണി", "മി", "സെ"],
+          foot: "ശ്രീവാരി സേവ, അർജിത സേവ, APD, SED ₹300 മാത്രം (e-DIP ഇല്ല) · tirumala.org-ൽ സ്ഥിരീകരിക്കുക.",
+          labels: {
+            arjitha: ["അർജിത സേവ", "കല്യാണോത്സവം, ഊഞ്ചൽ, സഹസ്ര · ജനറൽ"],
+            apd: ["അംഗപ്രദക്ഷിണം", "APD സൗജന്യ ടോക്കൺ · 12+ · 1–2 പേർ"],
+            sed: ["SED ₹300 ദർശനം", "പ്രത്യേക പ്രവേശന ദർശനം · 1–6 പേർ"],
+            srivari: ["ശ്രീവാരി സേവ", "7 ദിവസത്തെ സന്നദ്ധ സേവ · തീയതി TBA"],
+          },
+          tbaNote: "ഔദ്യോഗിക തീയതി TBA",
+        },
       };
 
       const IST_OFFSET_MS = 330 * 60 * 1000;
@@ -3998,16 +4121,13 @@
         return { y: d.getUTCFullYear(), m: d.getUTCMonth(), day: d.getUTCDate(), h: d.getUTCHours(), min: d.getUTCMinutes(), sec: d.getUTCSeconds() };
       }
 
-      function msUntilNextIst(nowMs, targetH, targetM) {
-        const p = getIstParts(nowMs);
-        let targetMs = Date.UTC(p.y, p.m, p.day, targetH, targetM, 0) - IST_OFFSET_MS;
-        if (targetMs <= nowMs) targetMs += 86400000;
-        return targetMs - nowMs;
-      }
-
-      function fmtDur(ms) {
+      function fmtEventDur(ms) {
         const total = Math.max(0, Math.floor(ms / 1000));
-        return [pad2(Math.floor(total / 3600)), pad2(Math.floor((total % 3600) / 60)), pad2(total % 60)];
+        const days = Math.floor(total / 86400);
+        const hrs = Math.floor((total % 86400) / 3600);
+        const mins = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+        return [pad2(days), pad2(hrs), pad2(mins), pad2(secs)];
       }
 
       function buildReleaseTimerBoard() {
@@ -4049,20 +4169,22 @@
         board.appendChild(hero);
 
         const grid = el("div", "rt-grid");
-        const cardRefs = copy.slots.map((s) => {
+        const cardRefs = RELEASE_EVENTS.map((ev) => {
+          const [lbl, desc] = copy.labels[ev.id] || [ev.id, ""];
           const btn = el("button", "rt-card");
           btn.type = "button";
-          btn.addEventListener("click", () => goTo(s.id));
+          btn.addEventListener("click", () => goTo(ev.id));
           const top = el("div", "rt-card-top");
-          top.appendChild(el("span", "rt-card-time", s.time));
-          const tag = el("span", "rt-badge-next hidden", copy.next);
+          top.appendChild(el("span", "rt-card-time", ev.dateShort));
+          const tag = el("span", ev.iso ? "rt-badge-next hidden" : "rt-badge-tba", ev.iso ? copy.next : copy.tba);
           top.appendChild(tag);
           btn.appendChild(top);
-          btn.appendChild(el("div", "rt-card-lbl", s.label));
-          const rem = el("div", "rt-card-rem", "--:--:--");
+          btn.appendChild(el("div", "rt-card-lbl", lbl));
+          const rem = el("div", "rt-card-rem", ev.iso ? "--:--:--" : copy.tbaNote);
+          if (!ev.iso) rem.classList.add("is-tba");
           btn.appendChild(rem);
           grid.appendChild(btn);
-          return { slot: s, btn, tag, rem };
+          return { ev, lbl, desc, targetMs: ev.iso ? Date.parse(ev.iso) : null, btn, tag, rem };
         });
         board.appendChild(grid);
         board.appendChild(el("div", "rt-foot", copy.foot));
@@ -4074,29 +4196,51 @@
           const ampm = p.h >= 12 ? "PM" : "AM";
           clockEl.textContent = "IST " + pad2(h12) + ":" + pad2(p.min) + ":" + pad2(p.sec) + " " + ampm;
 
-          let bestIdx = 0;
+          let bestIdx = -1;
           let bestMs = Infinity;
-          const rems = copy.slots.map((s, i) => {
-            const ms = msUntilNextIst(now, s.h, s.m);
-            if (ms < bestMs) { bestMs = ms; bestIdx = i; }
-            return ms;
+          cardRefs.forEach((ref, i) => {
+            if (ref.targetMs === null) return;
+            const diff = ref.targetMs - now;
+            if (diff > 0 && diff < bestMs) {
+              bestMs = diff;
+              bestIdx = i;
+            }
           });
 
-          const best = copy.slots[bestIdx];
-          const [bh, bm, bs] = fmtDur(bestMs);
-          nextBadge.textContent = copy.next + " · " + best.time;
-          nextName.textContent = best.label;
-          nextMeta.textContent = best.desc;
-          numEls[0].textContent = bh;
-          numEls[1].textContent = bm;
-          numEls[2].textContent = bs;
+          if (bestIdx >= 0) {
+            const best = cardRefs[bestIdx];
+            const [bd, bh, bm, bs] = fmtEventDur(bestMs);
+            nextBadge.textContent = copy.next + " · " + best.ev.dateShort + " IST";
+            nextName.textContent = best.lbl;
+            nextMeta.textContent = best.desc;
+            numEls[0].textContent = bd;
+            numEls[1].textContent = bh;
+            numEls[2].textContent = bm;
+            numEls[3].textContent = bs;
+          } else {
+            nextBadge.textContent = copy.open;
+            nextName.textContent = copy.allDone;
+            nextMeta.textContent = copy.allDoneSub;
+            numEls.forEach((n) => { n.textContent = "00"; });
+          }
 
           cardRefs.forEach((ref, i) => {
-            const [ch, cm, cs] = fmtDur(rems[i]);
-            ref.rem.textContent = ch + ":" + cm + ":" + cs;
+            if (ref.targetMs === null) return;
+            const diff = ref.targetMs - now;
             const isN = i === bestIdx;
             ref.btn.classList.toggle("is-next", isN);
-            ref.tag.classList.toggle("hidden", !isN);
+            if (diff <= 0) {
+              ref.rem.textContent = copy.open;
+              ref.rem.classList.add("is-open");
+              ref.tag.textContent = copy.open;
+              ref.tag.classList.remove("hidden");
+            } else {
+              const [d, h, m, s] = fmtEventDur(diff);
+              ref.rem.classList.remove("is-open");
+              ref.rem.textContent = (d === "00" ? "" : d + "d ") + h + ":" + m + ":" + s;
+              ref.tag.textContent = copy.next;
+              ref.tag.classList.toggle("hidden", !isN);
+            }
           });
         }
 
