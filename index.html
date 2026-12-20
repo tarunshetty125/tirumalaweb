@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en" data-t-theme="ivory">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tirumala Grantham — Collector's Edition Handbook</title>
+  <meta name="theme-color" content="#190508" />
+  <meta name="apple-mobile-web-app-title" content="Tirumala Grantham" />
+  <link id="siteFavicon" rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="description" content="Tirumala Pilgrim Grantham — Reference handbook for TTD darshan, 13 Arjitha Seva temples, SED ₹300, SPAT, APD, accommodation tariffs, and direct official TTD payment rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tirumala Pilgrim Grantham" />
+  <meta property="og:description" content="Zero advance collected — check pilgrim limits, age rules, room tariffs, Arjitha Seva temples & direct TTD payment rules in 6 languages." />
+  <meta property="og:image" content="og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="assets/tailwindcss.min.js"></script>
+  <style>
+    html[data-t-theme="ivory"] {
+      --bg: #F6EFE2;
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(196, 152, 69, 0.16), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 8% 92%, rgba(92, 16, 24, 0.06), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 94% 78%, rgba(196, 152, 69, 0.09), transparent 62%);
+      --paper: #FCF9F2;
+      --paper-elev: #FFFFFF;
+      --paper-soft: #F3EBDC;
+      --bar-bg: rgba(25, 5, 8, 0.96);
+      --bar-tx: #F5E6C1;
+      --bar-mut: #C9A968;
+      --crimson: #5E1118;
+      --crimson-soft: rgba(94, 17, 24, 0.065);
+      --gold: #9A7122;
+      --gold-foil: #C89B3C;
+      --gold-light: #EAD090;
+      --gold-line: rgba(154, 113, 34, 0.22);
+      --gold-line-hi: rgba(154, 113, 34, 0.48);
+      --gold-soft: rgba(200, 155, 60, 0.10);
+      --ink: #1F1410;
+      --ink-sec: #523D33;
+      --ink-mut: #7C6658;
+      --ok: #195E36;
+      --ok-bg: rgba(25, 94, 54, 0.085);
+      --warn: #8B4E08;
+      --warn-bg: rgba(168, 102, 18, 0.095);
+      --err: #8A1A20;
+      --err-bg: rgba(138, 26, 32, 0.085);
+      --shadow-book:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 2px 6px rgba(31, 14, 10, 0.045),
+        0 24px 60px -28px rgba(48, 12, 14, 0.26);
+      --shadow-card: 0 1px 3px rgba(31, 14, 10, 0.04), 0 8px 20px -14px rgba(48, 12, 14, 0.18);
+      --hero-bg: radial-gradient(ellipse 85% 75% at 50% 42%, #590E16 0%, #31070C 58%, #1A0306 100%);
+      --paper-grain-opacity: 0.032;
+    }
+
+    html[data-t-theme="sanctum"] {
+      --bg: #0C0706;
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(206, 160, 72, 0.14), transparent 68%),
+        radial-gradient(ellipse 55% 40% at 10% 92%, rgba(116, 22, 30, 0.20), transparent 65%),
+        radial-gradient(ellipse 50% 38% at 92% 82%, rgba(206, 160, 72, 0.07), transparent 60%);
+      --paper: #160F0D;
+      --paper-elev: #1E1411;
+      --paper-soft: #201613;
+      --bar-bg: rgba(13, 7, 6, 0.94);
+      --bar-tx: #F5E6C1;
+      --bar-mut: #C6A45E;
+      --crimson: #E5B968;
+      --crimson-soft: rgba(206, 160, 72, 0.09);
+      --gold: #D5AA52;
+      --gold-foil: #ECCB7B;
+      --gold-light: #F7E1A4;
+      --gold-line: rgba(213, 170, 82, 0.19);
+      --gold-line-hi: rgba(213, 170, 82, 0.46);
+      --gold-soft: rgba(213, 170, 82, 0.09);
+      --ink: #F2E8D8;
+      --ink-sec: #CFC0AB;
+      --ink-mut: #9B8871;
+      --ok: #64D392;
+      --ok-bg: rgba(100, 211, 146, 0.10);
+      --warn: #F0BC61;
+      --warn-bg: rgba(240, 188, 97, 0.10);
+      --err: #F08286;
+      --err-bg: rgba(240, 130, 134, 0.11);
+      --shadow-book:
+        0 1px 0 rgba(247, 225, 164, 0.07) inset,
+        0 4px 14px rgba(0, 0, 0, 0.50),
+        0 30px 70px -28px rgba(0, 0, 0, 0.85);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(247, 225, 164, 0.05);
+      --hero-bg: radial-gradient(ellipse 85% 75% at 50% 42%, #440B12 0%, #240609 58%, #100304 100%);
+      --paper-grain-opacity: 0.04;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      position: relative;
+    }
+
+    /* Ultra-fine archival cotton paper grain (pure inline SVG, zero network) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--paper-grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .font-display {
+      font-family: "Didot", "Bodoni 72", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-feature-settings: "liga" 1, "kern" 1;
+    }
+
+    .font-editorial {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Brushed Gold Leaf Foil */
+    .gold-foil {
+      background: linear-gradient(175deg, #FFF3CE 0%, #E7C472 38%, #C49435 72%, #EED083 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(200, 155, 60, 0.35) 18%, rgba(234, 208, 144, 0.85) 50%, rgba(200, 155, 60, 0.35) 82%, transparent 100%);
+    }
+
+    .gold-rule-h {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-line-hi) 50%, transparent 100%);
+    }
+
+    /* Collector's Hardbound Folio Sheet */
+    .folio-sheet {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--gold-line-hi);
+      box-shadow: var(--shadow-book);
+    }
+    .folio-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid var(--gold-line);
+      border-radius: 13px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lux-card {
+      background: var(--paper-elev);
+      border: 1px solid var(--gold-line);
+      box-shadow: var(--shadow-card);
+      transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lux-card-hover:hover {
+      border-color: var(--gold-line-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 6px rgba(31, 14, 10, 0.05), 0 18px 34px -18px rgba(94, 17, 24, 0.25);
+    }
+
+    .lux-surface {
+      background: var(--paper-soft);
+      border: 1px solid var(--gold-line);
+    }
+
+    /* Subtle rotating Sudarshana mandala watermark */
+    @keyframes slowMandala {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: slowMandala 110s linear infinite;
+      transform-origin: center;
+    }
+    /* Smooth 120Hz GPU-composited transitions (transform & opacity only) */
+    @keyframes folioInRight {
+      from { opacity: 0; transform: translate3d(26px, 0, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes folioInLeft {
+      from { opacity: 0; transform: translate3d(-26px, 0, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes langPulse {
+      from { opacity: 0.35; transform: translate3d(0, 4px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .folio-enter-fwd {
+      will-change: transform, opacity;
+      animation: folioInRight 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .folio-enter-back {
+      will-change: transform, opacity;
+      animation: folioInLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .stagger-card {
+      will-change: transform, opacity;
+      animation: cardRise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .lang-fade {
+      animation: langPulse 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Hardware-accelerated View Transitions for theme switches */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 320ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ScaleX reading progress bar (zero layout reflow) */
+    #progressBar {
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0.1);
+      will-change: transform;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sliding active highlight track for sidebar folio index */
+    .idx-nav-wrap {
+      position: relative;
+    }
+    .idx-glider {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--crimson-soft);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), height 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+    .idx-glider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold-foil));
+    }
+
+    /* Sliding pill track for room location filter tabs */
+    .seg-track {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--gold-line);
+    }
+    .seg-glider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6E151C 0%, #440B10 100%);
+      border: 1px solid rgba(216, 174, 84, 0.58);
+      box-shadow: 0 4px 12px -6px rgba(48, 8, 12, 0.55);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, width, height;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      color: var(--ink-sec);
+      transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seg-btn.is-active {
+      color: #F7E8C3;
+    }
+
+    /* Drawer GPU slide */
+    @keyframes drawerIn {
+      from { transform: translate3d(-100%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .drawer-backdrop { animation: fadeIn 200ms ease both; }
+    .drawer-panel { animation: drawerIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform; }
+
+    /* Heirloom Garbhagriha Sanctum Doors (razor-sharp vector/CSS, 120fps GPU, zero blur/glow) */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      overflow: hidden;
+      cursor: pointer;
+      pointer-events: auto;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .curtain-overlay.is-done {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    .curtain-overlay.is-open {
+      pointer-events: none;
+    }
+    .sd-leaf {
+      position: relative;
+      width: 50.25%;
+      height: 100%;
+      flex-shrink: 0;
+      padding: clamp(14px, 3vw, 34px);
+      display: flex;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1);
+      background: linear-gradient(180deg, #2C060A 0%, #1F0407 52%, #140204 100%);
+    }
+    .sd-left {
+      margin-right: -0.25%;
+      border-right: 1px solid rgba(226, 190, 108, 0.62);
+      box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.72);
+    }
+    .sd-right {
+      margin-left: -0.25%;
+      border-left: 1px solid rgba(226, 190, 108, 0.62);
+      box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.72);
+    }
+    .curtain-overlay.is-open .sd-left {
+      transform: translate3d(-102%, 0, 0);
+    }
+    .curtain-overlay.is-open .sd-right {
+      transform: translate3d(102%, 0, 0);
+    }
+    /* Crisp architectural carved panel frame (razor-sharp at any DPI) */
+    .sd-frame {
+      position: relative;
+      flex: 1;
+      border: 1px solid rgba(226, 190, 108, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 2vw, 20px);
+      padding: clamp(10px, 1.8vw, 18px);
+    }
+    .sd-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(226, 190, 108, 0.14);
+      pointer-events: none;
+    }
+    .sd-panel {
+      position: relative;
+      flex: 1;
+      border: 1px solid rgba(226, 190, 108, 0.24);
+      background: linear-gradient(160deg, rgba(255, 224, 152, 0.035) 0%, rgba(0, 0, 0, 0.18) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sd-panel-top { flex: 1.05; }
+    .sd-panel-bot { flex: 0.78; }
+    .sd-rosette {
+      width: 28px;
+      height: 28px;
+      color: rgba(226, 190, 108, 0.32);
+    }
+    .sd-handle {
+      position: absolute;
+      top: 50%;
+      width: 4px;
+      height: 44px;
+      transform: translateY(-50%);
+      border-radius: 2px;
+      background: linear-gradient(180deg, #B9872B, #F4D88A, #9E6E1C);
+    }
+    .sd-left .sd-handle { right: 8px; }
+    .sd-right .sd-handle { left: 8px; }
+    /* Center crisp emblem lockup */
+    .sd-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px 28px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .curtain-overlay.is-open .sd-seal {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.95);
+    }
+    .sd-portrait-ring {
+      width: 116px;
+      height: 116px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #1B0305;
+      border: 1.5px solid #E5C26E;
+      box-shadow: 0 0 0 6px #1B0305, 0 0 0 7px rgba(229, 194, 110, 0.42), 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .sd-portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #1B0305;
+    }
+    .sd-wordmark {
+      padding: 6px 18px;
+      background: #1B0305;
+      border-top: 1px solid rgba(229, 194, 110, 0.48);
+      border-bottom: 1px solid rgba(229, 194, 110, 0.48);
+    }
+    @media (max-width: 640px) {
+      .sd-portrait-ring { width: 96px; height: 96px; }
+      .sd-rosette { width: 20px; height: 20px; }
+      .sd-handle { height: 32px; }
+    }
+
+    /* Warm subtle flame flicker on hero brass lamps */
+    @keyframes lampFlicker {
+      0%, 100% { opacity: 0.76; transform: scaleY(0.98); }
+      50% { opacity: 1; transform: scaleY(1.08); }
+    }
+    .lamp-flame {
+      transform-origin: center bottom;
+      animation: lampFlicker 2.6s ease-in-out infinite;
+    }
+    .lamp-flame-delay {
+      animation-delay: 1.1s;
+    }
+
+    /* Luxury Responsive Header + Mobile Folio Rail (zero wrap on phones) */
+    .site-header {
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bar-bg);
+      color: var(--bar-tx);
+      box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.72);
+    }
+    .hdr-control {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #F5E6C1;
+      background: rgba(255, 246, 218, 0.08);
+      border: 1px solid rgba(234, 208, 144, 0.30);
+      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hdr-control:hover {
+      background: rgba(234, 208, 144, 0.16);
+      border-color: rgba(234, 208, 144, 0.56);
+    }
+    .hdr-control:active { transform: scale(0.97); }
+    .hdr-control:focus-visible {
+      outline: none;
+      border-color: #F6DD93;
+      box-shadow: 0 0 0 2px rgba(246, 221, 147, 0.32);
+    }
+    .hdr-select {
+      height: 36px;
+      padding: 0 26px 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #F5E6C1;
+      background-color: rgba(234, 208, 144, 0.12);
+      border: 1px solid rgba(234, 208, 144, 0.38);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      max-width: 102px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .hdr-select:hover {
+      background-color: rgba(234, 208, 144, 0.20);
+      border-color: rgba(234, 208, 144, 0.62);
+    }
+    .hdr-select:focus-visible {
+      outline: none;
+      border-color: #F6DD93;
+      box-shadow: 0 0 0 2px rgba(246, 221, 147, 0.32);
+    }
+    .hdr-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 14px 0 34px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #F7EBCC;
+      background: rgba(255, 248, 224, 0.08);
+      border: 1px solid rgba(234, 208, 144, 0.28);
+      transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .hdr-search-input::placeholder { color: rgba(234, 214, 172, 0.56); }
+    .hdr-search-input:focus {
+      outline: none;
+      background: rgba(255, 248, 224, 0.12);
+      border-color: rgba(246, 221, 147, 0.72);
+      box-shadow: 0 0 0 3px rgba(234, 208, 144, 0.16);
+    }
+    .hdr-search-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hdr-search-drawer.is-open { grid-template-rows: 1fr; }
+    .hdr-search-drawer-inner { overflow: hidden; }
+    .hdr-util-group {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 246, 218, 0.07);
+      border: 1px solid rgba(234, 208, 144, 0.32);
+      padding: 0 2px;
+    }
+    .hdr-util-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #F5E6C1;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .hdr-util-btn:hover { background: rgba(234, 208, 144, 0.16); }
+    .hdr-util-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(234, 208, 144, 0.24);
+      flex-shrink: 0;
+    }
+    /* One-tap horizontal Folio Pill Rail for phones & tablets */
+    .mobile-folio-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      padding: 7px 12px;
+      border-top: 1px solid rgba(234, 208, 144, 0.12);
+    }
+    .mobile-folio-rail::-webkit-scrollbar { display: none; }
+    .rail-pill {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: rgba(245, 230, 193, 0.78);
+      background: rgba(255, 248, 224, 0.06);
+      border: 1px solid rgba(234, 208, 144, 0.20);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rail-pill.is-active {
+      color: #2A080A;
+      font-weight: 600;
+      background: linear-gradient(180deg, #F6DD93 0%, #D4A446 100%);
+      border-color: #FFF0C4;
+    }
+    @media (max-width: 1023px) {
+      .hdr-search-input { font-size: 16px; } /* prevents iOS Safari auto-zoom on focus */
+    }
+    @media (max-width: 400px) {
+      .hdr-select { max-width: 82px; padding: 0 22px 0 9px; font-size: 11.5px; }
+      .hdr-brand-sub { display: none; }
+    }
+
+    /* Live Booking Availability Banner */
+    .booking-alert-bar {
+      background: linear-gradient(90deg, #0E261A 0%, #153A27 50%, #0E261A 100%);
+      border-bottom: 1px solid rgba(134, 239, 172, 0.28);
+      color: #ECFDF5;
+    }
+    @keyframes openDotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 0.45; }
+    }
+    .open-dot-ring {
+      animation: openDotPulse 2s ease-in-out infinite;
+    }
+    .booking-alert-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #2A080A;
+      background: linear-gradient(180deg, #F6DD93 0%, #D4A446 100%);
+      border: 1px solid #FFF0C4;
+      transition: filter 150ms ease, transform 120ms ease;
+    }
+    .booking-alert-pill:hover { filter: brightness(1.06); }
+    .booking-alert-pill:active { transform: scale(0.97); }
+    .booking-alert-pill-alt {
+      color: #DCFCE7;
+      background: rgba(134, 239, 172, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.42);
+    }
+    .booking-alert-pill-alt:hover { background: rgba(134, 239, 172, 0.24); }
+    @media (prefers-reduced-motion: reduce) {
+      .open-dot-ring { animation: none !important; }
+    }
+
+    /* FAQ smooth disclosure */
+    .faq-item {
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.is-open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-body-inner {
+      overflow: hidden;
+    }
+    .faq-chev {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.is-open .faq-chev {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mandala-spin, .lamp-flame { animation: none !important; }
+      .folio-enter-fwd, .folio-enter-back, .stagger-card, .lang-fade, .drawer-backdrop, .drawer-panel { animation: none !important; }
+      #progressBar, .idx-glider, .seg-glider, .sd-leaf, .sd-seal, .faq-body, .faq-chev { transition: none !important; }
+    }
+
+    /* Sacred hairline button hierarchy */
+    .btn-foil {
+      background: linear-gradient(175deg, #F6DD93 0%, #D4A446 58%, #B8872B 100%);
+      color: #2A080A;
+      border: 1px solid #FFF2C8;
+      box-shadow: 0 4px 16px -6px rgba(212, 164, 70, 0.55), inset 0 1px 0 rgba(255, 252, 235, 0.75);
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+    .btn-foil:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-oxblood {
+      background: linear-gradient(180deg, #6E151C 0%, #440B10 100%);
+      color: #F7E8C3;
+      border: 1px solid rgba(216, 174, 84, 0.58);
+      box-shadow: 0 6px 18px -8px rgba(48, 8, 12, 0.58), inset 0 1px 0 rgba(255, 240, 196, 0.22);
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+    .btn-oxblood:hover:not(:disabled) { filter: brightness(1.10); transform: translateY(-1px); }
+    .btn-oxblood:disabled { opacity: 0.38; transform: none; cursor: not-allowed; }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--gold-line-hi);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .btn-outline-gold:hover:not(:disabled) { background: var(--gold-soft); }
+    .btn-outline-gold:disabled { opacity: 0.36; cursor: not-allowed; }
+
+    /* Crest Halo */
+    .crest-ring {
+      background: radial-gradient(circle at 38% 30%, #6F151D 0%, #38070B 72%, #240407 100%);
+      border: 1px solid rgba(234, 208, 144, 0.65);
+      box-shadow:
+        0 0 0 5px rgba(234, 208, 144, 0.10),
+        0 0 42px rgba(224, 178, 82, 0.26),
+        inset 0 1px 2px rgba(255, 243, 206, 0.28);
+    }
+
+    /* Corner Filigree */
+    .filigree {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      color: var(--gold-foil);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.85;
+    }
+    .fil-tl { top: 9px; left: 9px; }
+    .fil-tr { top: 9px; right: 9px; transform: scaleX(-1); }
+    .fil-bl { bottom: 9px; left: 9px; transform: scaleY(-1); }
+    .fil-br { bottom: 9px; right: 9px; transform: scale(-1, -1); }
+
+    /* Luxury Ledger Table */
+    .ledger thead {
+      background: var(--paper-soft);
+    }
+    .ledger tbody tr {
+      transition: background-color 140ms ease;
+    }
+    .ledger tbody tr:hover {
+      background: var(--gold-soft);
+    }
+
+    /* Chapter Index Ribbon */
+    .idx-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 12.5px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .idx-btn.is-active {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+    .idx-btn:not(.is-active) {
+      color: var(--ink-mut);
+    }
+    .idx-btn:not(.is-active):hover {
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    /* Crisp subtle field input focus */
+    .sacred-input {
+      background: var(--paper-elev);
+      border: 1px solid var(--gold-line-hi);
+      color: var(--ink);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .sacred-input:focus {
+      outline: none;
+      border-color: var(--gold-foil);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Heirloom Garbhagriha Sanctum Doors (crisp vector/CSS reveal) -->
+  <div id="sanctumCurtain" class="curtain-overlay" role="button" tabindex="0" aria-label="Tap to open Tirumala Pilgrim Grantham">
+    <div class="sd-leaf sd-left" aria-hidden="true">
+      <div class="sd-frame">
+        <div class="sd-panel sd-panel-top">
+          <svg class="sd-rosette" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M16 3l13 13-13 13L3 16 16 3Z"/><rect x="10" y="10" width="12" height="12"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="sd-panel sd-panel-bot">
+          <svg class="sd-rosette" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M16 5l11 11-11 11L5 16 16 5Z"/><circle cx="16" cy="16" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sd-handle"></div>
+    </div>
+
+    <div class="sd-leaf sd-right" aria-hidden="true">
+      <div class="sd-frame">
+        <div class="sd-panel sd-panel-top">
+          <svg class="sd-rosette" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M16 3l13 13-13 13L3 16 16 3Z"/><rect x="10" y="10" width="12" height="12"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="sd-panel sd-panel-bot">
+          <svg class="sd-rosette" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M16 5l11 11-11 11L5 16 16 5Z"/><circle cx="16" cy="16" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sd-handle"></div>
+    </div>
+
+    <div class="sd-seal">
+      <div class="sd-portrait-ring">
+        <div class="sd-portrait-inner">
+          <img id="curtainFaceImg" src="data:image/webp;base64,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" alt="Sri Venkateswara Swamy" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;" />
+        </div>
+      </div>
+      <div class="sd-wordmark">
+        <div class="font-display text-sm sm:text-lg font-semibold tracking-[0.22em] gold-foil">TIRUMALA GRANTHAM</div>
+      </div>
+      <div id="curtainMantraText" class="font-editorial text-xs tracking-[0.22em]" style="color:rgba(242, 214, 150, 0.88);">ఓం నమో వేంకటేశాయ</div>
+    </div>
+  </div>
+
+  <!-- Luxury Mobile-First Header -->
+  <header class="site-header sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 lg:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left: Emblem + Title -->
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink text-left group">
+        <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden shrink-0" style="background: #2A0508; border: 1.5px solid rgba(234, 208, 144, 0.78); box-shadow: 0 0 12px rgba(234, 196, 102, 0.22);">
+          <img id="headerFaceImg" alt="Sri Venkateswara Swamy" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;" />
+        </div>
+        <div class="min-w-0">
+          <div class="font-display text-[13px] sm:text-[15px] tracking-[0.06em] font-semibold leading-tight truncate" style="color: #F7E8C3;">
+            TIRUMALA GRANTHAM
+          </div>
+          <div class="hdr-brand-sub text-[11px] leading-tight truncate mt-0.5" id="brandSubText" style="color: var(--bar-mut);">
+            Om Namo Venkatesaya
+          </div>
+        </div>
+      </button>
+
+      <!-- Center: Desktop Search Bar -->
+      <div class="hidden lg:block flex-1 max-w-xs xl:max-w-sm mx-2">
+        <div class="relative">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: #D4B26A;" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search folio, 12+, Talakona…"
+            autocomplete="off"
+            aria-label="Search guide"
+            class="hdr-search-input pr-10"
+          />
+          <kbd class="hidden xl:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 h-5 rounded text-[10px] font-medium pointer-events-none" style="color: rgba(234, 208, 144, 0.72); border: 1px solid rgba(234, 208, 144, 0.28);">/</kbd>
+        </div>
+      </div>
+
+      <!-- Right: Clean Single-Row Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Mobile Search Toggle -->
+        <button
+          id="mobileSearchBtn"
+          type="button"
+          class="lg:hidden hdr-control w-9 px-0 shrink-0"
+          aria-label="Search guide"
+          aria-expanded="false"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Language Selector (native mobile sheet, compact styled pill) -->
+        <div class="relative shrink-0">
+          <select id="langSelect" aria-label="Choose language" class="hdr-select">
+            <option value="en" style="color:#1F1410;background:#FCF9F2;">English</option>
+            <option value="kn" style="color:#1F1410;background:#FCF9F2;">ಕನ್ನಡ</option>
+            <option value="te" style="color:#1F1410;background:#FCF9F2;">తెలుగు</option>
+            <option value="hi" style="color:#1F1410;background:#FCF9F2;">हिन्दी</option>
+            <option value="mr" style="color:#1F1410;background:#FCF9F2;">मराठी</option>
+            <option value="ml" style="color:#1F1410;background:#FCF9F2;">മലയാളം</option>
+          </select>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: #E3C57E;" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Desktop Grouped Utility Pill (Doors + Theme) -->
+        <div class="hidden lg:inline-flex hdr-util-group">
+          <button
+            id="replayCurtainBtn"
+            type="button"
+            class="hdr-util-btn"
+            style="color: #F1D384;"
+            title="Replay Sanctum Doors reveal"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12M6.2 8v.1M9.8 8v.1" stroke-linecap="round"/>
+            </svg>
+            <span>Doors</span>
+          </button>
+          <span class="hdr-util-sep" aria-hidden="true"></span>
+          <button
+            id="themeBtn"
+            type="button"
+            class="hdr-util-btn"
+            aria-label="Switch manuscript theme"
+          >
+            <span id="themeIconHost" class="inline-flex items-center" aria-hidden="true"></span>
+            <span id="themeBtnText">Sanctum</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu / Folios Button -->
+        <button
+          id="drawerBtn"
+          type="button"
+          class="lg:hidden hdr-control px-2.5 sm:px-3 shrink-0"
+          aria-label="Open folios and options"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/>
+          </svg>
+          <span class="hidden sm:inline">Folios</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Search Drawer -->
+    <div id="mobileSearchDrawer" class="lg:hidden hdr-search-drawer">
+      <div class="hdr-search-drawer-inner">
+        <div class="px-3 pb-2.5 pt-0.5 flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: #D4B26A;" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="mobileSearchInput"
+              type="search"
+              placeholder="Search folio, 12+, Talakona…"
+              autocomplete="off"
+              aria-label="Search guide"
+              class="hdr-search-input"
+            />
+          </div>
+          <button type="button" id="closeMobileSearchBtn" class="hdr-control px-3 shrink-0 text-xs">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-Tap Horizontal Folio Rail (phones & tablets only) -->
+    <nav id="mobileFolioRail" class="lg:hidden mobile-folio-rail" aria-label="Quick folio navigation"></nav>
+
+    <div class="gold-rule"></div>
+    <div class="w-full h-[2px] overflow-hidden" style="background: rgba(0, 0, 0, 0.45);">
+      <div id="progressBar" class="h-[2px]" style="background: linear-gradient(90deg, #B8872B, #F6DD93);"></div>
+    </div>
+  </header>
+
+  <!-- Live Booking Availability Banner -->
+  <div id="bookingAlertBanner" class="booking-alert-bar relative z-20" role="status" aria-live="polite">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="relative inline-flex w-2.5 h-2.5 shrink-0 items-center justify-center" aria-hidden="true">
+          <span class="open-dot-ring absolute inset-0 rounded-full" style="background: #4ADE80;"></span>
+          <span class="relative w-2 h-2 rounded-full" style="background: #86EFAC;"></span>
+        </span>
+        <span class="text-xs leading-snug">
+          <strong class="font-semibold tracking-wide" style="color: #F6DD93;">BOOKING OPEN</strong>
+          <span class="mx-1.5" style="color: rgba(236, 253, 245, 0.45);">·</span>
+          <span><strong>Arjitha Seva (March)</strong> &amp; <strong>SED ₹300</strong> available for bookings</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+        <button type="button" data-banner-jump="arjitha" class="booking-alert-pill">Arjitha Seva →</button>
+        <button type="button" data-banner-jump="sed" class="booking-alert-pill booking-alert-pill-alt">SED ₹300 →</button>
+        <button
+          id="closeBookingBannerBtn"
+          type="button"
+          class="w-7 h-7 rounded-full inline-flex items-center justify-center transition hover:opacity-100 opacity-75"
+          style="color: #DCFCE7; border: 1px solid rgba(220, 252, 231, 0.25);"
+          aria-label="Dismiss booking banner"
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Editorial Spread -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7 flex flex-col lg:flex-row gap-5 lg:gap-7">
+    <!-- Left Hardbound Folio Index -->
+    <aside class="hidden lg:block lg:w-64 shrink-0">
+      <div class="sticky top-24 space-y-4">
+        <div class="rounded-2xl p-5 folio-sheet">
+          <div class="relative z-10">
+            <div id="indexHeading" class="text-xs uppercase tracking-[0.22em] font-semibold text-center mb-3" style="color: var(--gold);">
+              Table of Folios
+            </div>
+            <div class="gold-rule-h mb-3"></div>
+            <div class="idx-nav-wrap">
+              <div id="idxGlider" class="idx-glider" aria-hidden="true" style="opacity: 0;"></div>
+              <nav id="chapterNav" class="space-y-0.5 relative z-10"></nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 text-center space-y-3" style="background: var(--hero-bg); border: 1px solid rgba(234, 208, 144, 0.38); color: #F5E6C1; box-shadow: var(--shadow-book);">
+          <div class="text-xs uppercase tracking-[0.2em]" style="color: #D9B76B;">Concierge Tool</div>
+          <div class="font-display text-base leading-snug">Verify Party Eligibility</div>
+          <div class="gold-rule"></div>
+          <button type="button" data-jump="checker" class="w-full py-2 px-4 rounded-full text-xs font-semibold tracking-wide btn-foil">
+            Open Checker
+          </button>
+          <p class="text-xs leading-relaxed" style="color: rgba(245, 230, 193, 0.72);">
+            Runs privately on device. Zero Aadhaar collected.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Active Folio Spread -->
+    <main class="flex-1 min-w-0 space-y-6">
+      <!-- Search Results Sheet -->
+      <div id="searchResultsBox" class="hidden rounded-2xl p-5 folio-sheet space-y-3">
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <div id="searchResultsTitle" class="text-xs uppercase tracking-[0.16em] font-semibold" style="color: var(--gold);"></div>
+          <button id="clearSearchBtn" type="button" class="text-xs underline" style="color: var(--crimson);">Clear</button>
+        </div>
+        <div id="searchResultsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 relative z-10"></div>
+      </div>
+
+      <!-- Main Illuminated Folio Frame -->
+      <article class="rounded-2xl overflow-hidden folio-sheet">
+        <svg class="filigree fil-tl" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2 22V2h20M2 11h9V2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M6 6C10 6 12 8 12 12C8 12 6 10 6 6Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+        <svg class="filigree fil-tr" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2 22V2h20M2 11h9V2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M6 6C10 6 12 8 12 12C8 12 6 10 6 6Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+        <svg class="filigree fil-bl" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2 22V2h20M2 11h9V2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M6 6C10 6 12 8 12 12C8 12 6 10 6 6Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+        <svg class="filigree fil-br" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2 22V2h20M2 11h9V2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M6 6C10 6 12 8 12 12C8 12 6 10 6 6Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+
+        <div id="chapterPage" class="relative z-10"></div>
+      </article>
+
+      <!-- Folio Turn Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-2">
+        <button id="prevBtn" type="button" class="px-5 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-outline-gold">
+          ← Previous Folio
+        </button>
+        <div id="pageCounter" class="font-display text-xs uppercase tracking-[0.2em] font-semibold tabular-nums" style="color: var(--gold);"></div>
+        <button id="nextBtn" type="button" class="px-6 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood">
+          Next Folio →
+        </button>
+      </div>
+
+      <!-- Heritage Colophon Footer -->
+      <footer class="pt-4 pb-8 text-center space-y-2">
+        <div class="gold-rule-h mb-3"></div>
+        <div class="font-display text-xs uppercase tracking-[0.24em]" style="color: var(--gold);">
+          Sri Srinivasa Sahayam · Zero Advance Guarantee
+        </div>
+        <div class="text-xs leading-relaxed max-w-xl mx-auto" style="color: var(--ink-mut);">
+          No advance booking money is ever asked — pay directly on the official TTD payment page via the QR sent to your same WhatsApp number. Independent pilgrim reference handbook; live TTD rules &amp; tariffs apply.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Folio Drawer (includes quick Theme & Doors actions) -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-40 lg:hidden drawer-backdrop" style="background: rgba(12, 4, 5, 0.72); backdrop-filter: blur(4px);">
+    <div class="w-80 max-w-[86vw] p-5 flex flex-col justify-between gap-5 border-r drawer-panel" style="height: 100%; overflow-y: auto; background: var(--paper); border-color: var(--gold-line-hi); padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom));">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--gold-line);">
+          <span class="font-display text-sm uppercase tracking-[0.18em] font-semibold" style="color: var(--crimson);">Table of Folios</span>
+          <button id="closeDrawerBtn" type="button" class="px-3 py-1.5 text-xs rounded-full btn-outline-gold">Close</button>
+        </div>
+        <nav id="mobileChapterNav" class="space-y-1"></nav>
+      </div>
+      <div class="pt-4 border-t grid grid-cols-2 gap-2" style="border-color: var(--gold-line);">
+        <button id="mobileThemeBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
+          <span id="mobileThemeIconHost" class="inline-flex items-center" aria-hidden="true"></span>
+          <span id="mobileThemeBtnText">Sanctum</span>
+        </button>
+        <button id="mobileDoorsBtn" type="button" class="h-10 px-3 rounded-full text-xs font-medium btn-outline-gold flex items-center justify-center gap-1.5">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12" stroke-linecap="round"/>
+          </svg>
+          <span>Doors</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const svgEl = (tag, attrs = {}) => {
+        const n = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+        return n;
+      };
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      };
+
+      // Consistent antique-gold hairline temple iconography (zero emojis!)
+      function makeIcon(name, size = 18) {
+        const s = svgEl("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        if (name === "flame") {
+          s.appendChild(svgEl("path", { d: "M12 3c1.8 2.8 3.5 4.8 3.5 7.4a3.5 3.5 0 0 1-7 0C8.5 7.8 10.2 5.8 12 3Z" }));
+          s.appendChild(svgEl("path", { d: "M5 17h14l-1.8 3H6.8L5 17Z" }));
+        } else if (name === "gopuram") {
+          s.appendChild(svgEl("path", { d: "M12 2v3M9 6h6l1 4H8l1-4ZM7 10h10l1 4H6l1-4ZM5 14h14l1 6H4l1-6Z" }));
+          s.appendChild(svgEl("path", { d: "M10.5 20v-3h3v3" }));
+        } else if (name === "lotus") {
+          s.appendChild(svgEl("path", { d: "M12 4c2.4 3.2 3.2 6.8 0 11-3.2-4.2-2.4-7.8 0-11Z" }));
+          s.appendChild(svgEl("path", { d: "M12 15c-3.6-.6-6.2-3-7.5-7 3.2.2 5.8 1.9 7.5 7Z" }));
+          s.appendChild(svgEl("path", { d: "M12 15c3.6-.6 6.2-3 7.5-7-3.2.2-5.8 1.9-7.5 7Z" }));
+          s.appendChild(svgEl("path", { d: "M4 17.5c2.6 1.6 5.4 2.3 8 2.3s5.4-.7 8-2.3" }));
+        } else if (name === "chakra") {
+          s.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "7" }));
+          s.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "2.3" }));
+          for (let i = 0; i < 8; i += 1) {
+            const a = (i * Math.PI) / 4;
+            s.appendChild(svgEl("line", {
+              x1: (12 + Math.cos(a) * 7).toFixed(1),
+              y1: (12 + Math.sin(a) * 7).toFixed(1),
+              x2: (12 + Math.cos(a) * 10).toFixed(1),
+              y2: (12 + Math.sin(a) * 10).toFixed(1),
+            }));
+          }
+        } else if (name === "pillar") {
+          s.appendChild(svgEl("path", { d: "M4 8l8-4 8 4M6 8v10M18 8v10M10 18v-5h4v5M3 20h18M4 10h16" }));
+        } else if (name === "garland") {
+          s.appendChild(svgEl("path", { d: "M5 5c0 8 3.2 13 7 15 3.8-2 7-7 7-15" }));
+          s.appendChild(svgEl("circle", { cx: "8.3", cy: "11", r: "1.3" }));
+          s.appendChild(svgEl("circle", { cx: "15.7", cy: "11", r: "1.3" }));
+          s.appendChild(svgEl("circle", { cx: "12", cy: "15.8", r: "1.5" }));
+        } else if (name === "moon") {
+          s.appendChild(svgEl("path", { d: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" }));
+        } else if (name === "sun") {
+          s.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "4" }));
+          s.appendChild(svgEl("path", { d: "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" }));
+        } else if (name === "diamond") {
+          s.appendChild(svgEl("path", { d: "M12 3l8 9-8 9-8-9 8-9Z" }));
+        } else if (name === "scroll") {
+          s.appendChild(svgEl("path", { d: "M6 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" }));
+          s.appendChild(svgEl("path", { d: "M8 9h7M8 13h7M8 17h4" }));
+        } else if (name === "shield") {
+          s.appendChild(svgEl("path", { d: "M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z" }));
+          s.appendChild(svgEl("path", { d: "M9 12l2 2 4-4" }));
+        }
+        return s;
+      }
+
+      const I18N = {
+        en: {
+          brandSub: "Om Namo Venkatesaya",
+          heroTitle: "Tirumala Pilgrim Grantham",
+          heroDesc: "Official-aligned reference for darshan, seva, accommodation tariffs, pilgrim counts, age limits, and direct TTD payment protocol.",
+          trustTitle: "Zero Advance Collected",
+          trustDesc: "No advance booking money is ever asked. Pay only directly on the official TTD payment page once your slot opens.",
+          ctaCheck: "Verify Eligibility",
+          ctaRooms: "Room Tariff Ledger",
+          dirLabel: "Service Directory",
+          indexLabel: "Table of Folios",
+          prevFolio: "← Previous Folio",
+          nextFolio: "Next Folio →",
+          payRules: [
+            "No advance booking money is ever collected before your slot opens.",
+            "Pay directly on the official TTD payment page / verified QR once your ticket is generated.",
+            "Always confirm the official TTD merchant name and exact tariff amount before paying via UPI.",
+            "Do not double-pay if UPI shows pending; reply on WhatsApp to confirm status.",
+          ],
+          payTitle: "Direct TTD Payment & Zero Advance",
+          paySub: "Zero advance booking money asked — pay directly to the official TTD payment page before the countdown timer ends.",
+          langNote: "Support available in English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+        kn: {
+          brandSub: "ಓಂ ನಮೋ ವೇಂಕಟೇಶಾಯ · ಕನ್ನಡ",
+          heroTitle: "ತಿರುಮಲ ಯಾತ್ರಿ ಗ್ರಂಥ",
+          heroDesc: "ದರ್ಶನ, ಸೇವೆ, ವಸತಿ ದರಗಳು, ಯಾತ್ರಿಕರ ಮಿತಿ, ವಯಸ್ಸಿನ ನಿಯಮಗಳು ಮತ್ತು ನೇರ TTD ಪಾವತಿ ಮಾರ್ಗದರ್ಶಿ.",
+          trustTitle: "ಮುಂಗಡ ಹಣ ಬೇಡ",
+          trustDesc: "ಯಾವುದೇ ಮುಂಗಡ ಬುಕಿಂಗ್ ಹಣ ಕೇಳುವುದಿಲ್ಲ. ಸ್ಲಾಟ್ ತೆರೆದ ನಂತರ ನೇರವಾಗಿ ಅಧಿಕೃತ TTD ಪಾವತಿ ಪುಟದಲ್ಲೇ ಪಾವತಿಸಿ.",
+          ctaCheck: "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ",
+          ctaRooms: "ಕೊಠಡಿ ದರ ಪಟ್ಟಿ",
+          dirLabel: "ಸೇವಾ ಪಟ್ಟಿ",
+          indexLabel: "ಪರಿವಿಡಿ",
+          prevFolio: "← ಹಿಂದಿನ ಪುಟ",
+          nextFolio: "ಮುಂದಿನ ಪುಟ →",
+          payRules: [
+            "ಸ್ಲಾಟ್ ತೆರೆಯುವ ಮೊದಲು ಯಾವುದೇ ಮುಂಗಡ ಬುಕಿಂಗ್ ಹಣ ಕೇಳುವುದಿಲ್ಲ.",
+            "ಟಿಕೆಟ್ ರಚನೆಯಾದ ನಂತರ ನೇರವಾಗಿ ಅಧಿಕೃತ TTD ಪಾವತಿ ಪುಟ / ಪರಿಶೀಲಿತ QR ಮೂಲಕ ಪಾವತಿಸಿ.",
+            "UPI ಪಾವತಿ ಮಾಡುವ ಮೊದಲು ಅಧಿಕೃತ TTD ಹೆಸರು ಮತ್ತು ನಿಖರ ಮೊತ್ತವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+            "UPI ಪೆಂಡಿಂಗ್ ತೋರಿಸಿದರೆ ಮತ್ತೊಮ್ಮೆ ಪಾವತಿಸಬೇಡಿ; WhatsApp ನಲ್ಲಿ ತಿಳಿಸಿ.",
+          ],
+          payTitle: "ನೇರ TTD ಪಾವತಿ — ಮುಂಗಡ ಹಣ ಬೇಡ",
+          paySub: "ಮುಂಗಡ ಹಣವಿಲ್ಲ — ಟೈಮರ್ ಮುಗಿಯುವ ಮೊದಲು ನೇರವಾಗಿ ಅಧಿಕೃತ TTD ಪಾವತಿ ಪುಟದಲ್ಲಿ ಪಾವತಿಸಿ.",
+          langNote: "ಸೇವೆ ಲಭ್ಯವಿರುವ ಭಾಷೆಗಳು: English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+        te: {
+          brandSub: "ఓం నమో వేంకటేశాయ · తెలుగు",
+          heroTitle: "తిరుమల యాత్రీ గ్రంథం",
+          heroDesc: "దర్శనం, సేవలు, గదుల ధరలు, భక్తుల సంఖ్య, వయస్సు నిబంధనలు మరియు నేరుగా TTD చెల్లింపు మార్గదర్శి.",
+          trustTitle: "ముందస్తు డబ్బు అవసరం లేదు",
+          trustDesc: "ముందస్తు బుకింగ్ డబ్బు ఎప్పుడూ అడగబడదు. స్లాట్ తెరిచిన తర్వాత నేరుగా అధికారిక TTD పేమెంట్ పేజీలోనే చెల్లించండి.",
+          ctaCheck: "అర్హత తనిఖీ",
+          ctaRooms: "గదుల ధరలు",
+          dirLabel: "సేవల జాబితా",
+          indexLabel: "విషయ సూచిక",
+          prevFolio: "← మునుపటి పేజీ",
+          nextFolio: "తదుపరి పేజీ →",
+          payRules: [
+            "స్లాట్ తెరవకముందు ఎటువంటి ముందస్తు బుకింగ్ డబ్బు అడగబడదు.",
+            "టికెట్ వచ్చిన తర్వాత నేరుగా అధికారిక TTD పేమెంట్ పేజీ / QR ద్వారా చెల్లించండి.",
+            "UPI చెల్లింపు చేసే ముందు అధికారిక TTD పేరు మరియు సరైన మొత్తాన్ని సరిచూసుకోండి.",
+            "UPI పెండింగ్ చూపితే మళ్లీ చెల్లించకండి; WhatsApp లో తెలియజేయండి.",
+          ],
+          payTitle: "నేరుగా TTD చెల్లింపు — ముందస్తు లేదు",
+          paySub: "ముందస్తు డబ్బు అడగము — టైమర్ ముగిసేలోపు అధికారిక TTD పేమెంట్ పేజీలో చెల్లించండి.",
+          langNote: "అందుబాటులో ఉన్న భాషలు: English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+        hi: {
+          brandSub: "ॐ नमो वेंकटेशाय · हिन्दी",
+          heroTitle: "तिरुमला यात्री ग्रंथ",
+          heroDesc: "दर्शन, सेवा, कमरों के शुल्क, यात्री संख्या सीमा, आयु नियम और सीधे TTD भुगतान की संपूर्ण मार्गदर्शिका।",
+          trustTitle: "कोई अग्रिम राशि नहीं",
+          trustDesc: "बुकिंग से पहले कोई अग्रिम पैसा नहीं मांगा जाता। स्लॉट खुलने पर सीधे आधिकारिक TTD भुगतान पेज पर भुगतान करें।",
+          ctaCheck: "पात्रता जांचें",
+          ctaRooms: "कमरे और शुल्क",
+          dirLabel: "सेवा निर्देशिका",
+          indexLabel: "अनुक्रमणिका",
+          prevFolio: "← पिछला पृष्ठ",
+          nextFolio: "अगला पृष्ठ →",
+          payRules: [
+            "स्लॉट खुलने से पहले कोई भी अग्रिम बुकिंग राशि नहीं ली जाती।",
+            "टिकट बनने के बाद सीधे आधिकारिक TTD भुगतान पेज / सत्यापित QR से भुगतान करें।",
+            "UPI भुगतान से पहले आधिकारिक TTD नाम और सटीक राशि अवश्य जांचें।",
+            "यदि UPI पेंडिंग दिखे तो दोबारा भुगतान न करें; WhatsApp पर पुष्टि करें।",
+          ],
+          payTitle: "सीधे TTD भुगतान — कोई अग्रिम नहीं",
+          paySub: "कोई अग्रिम शुल्क नहीं — टाइमर समाप्त होने से पहले सीधे आधिकारिक TTD पेज पर भुगतान करें।",
+          langNote: "उपलब्ध भाषाएं: English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+        mr: {
+          brandSub: "ॐ नमो वेंकटेशाय · मराठी",
+          heroTitle: "तिरुमला यात्री ग्रंथ",
+          heroDesc: "दर्शन, सेवा, खोलीचे दर, भाविक संख्या मर्यादा, वय नियम आणि थेट TTD पेमेंटची संपूर्ण माहिती.",
+          trustTitle: "आगाऊ रक्कम नाही",
+          trustDesc: "बुकिंगपूर्वी कोणतीही आगाऊ रक्कम मागितली जात नाही. स्लॉट उघडल्यावर थेट अधिकृत TTD पेमेंट पेजवर पैसे भरा.",
+          ctaCheck: "पात्रता तपासा",
+          ctaRooms: "खोलीचे दरपत्रक",
+          dirLabel: "सेवा सूची",
+          indexLabel: "अनुक्रमणिका",
+          prevFolio: "← मागील पान",
+          nextFolio: "पुढील पान →",
+          payRules: [
+            "स्लॉट उघडण्यापूर्वी कोणतीही आगाऊ बुकिंग रक्कम घेतली जात नाही.",
+            "तिकीट तयार झाल्यावर थेट अधिकृत TTD पेमेंट पेज / QR द्वारे पैसे भरा.",
+            "UPI पेमेंट करण्यापूर्वी अधिकृत TTD नाव व अचूक रक्कम तपासून पहा.",
+            "UPI पेंडिंग दिसल्यास पुन्हा पैसे भरू नका; WhatsApp वर कळवा.",
+          ],
+          payTitle: "थेट TTD पेमेंट — आगाऊ पैसे नाहीत",
+          paySub: "आगाऊ रक्कम नाही — टायमर संपण्यापूर्वी थेट अधिकृत TTD पेमेंट पेजवर पैसे भरा.",
+          langNote: "उपलब्ध भाषा: English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+        ml: {
+          brandSub: "ഓം നമോ വെങ്കടേശായ · മലയാളം",
+          heroTitle: "തിരുമല തീർത്ഥാടന ഗ്രന്ഥം",
+          heroDesc: "ദർശനം, സേവകൾ, മുറി നിരക്കുകൾ, തീർത്ഥാടക പരിധി, പ്രായ നിയമങ്ങൾ, നേരിട്ടുള്ള TTD പേയ്‌മെന്റ് വഴികാട്ടി.",
+          trustTitle: "മുൻകൂർ പണം വേണ്ട",
+          trustDesc: "യാതൊരു മുൻകൂർ ബുക്കിംഗ് തുകയും ചോദിക്കുന്നില്ല. സ്ലോട്ട് തുറന്നാൽ നേരിട്ട് ഔദ്യോഗിക TTD പേയ്‌മെന്റ് പേജിൽ അടയ്ക്കുക.",
+          ctaCheck: "യോഗ്യത പരിശോധിക്കുക",
+          ctaRooms: "മുറി നിരക്കുകൾ",
+          dirLabel: "സേവന പട്ടിക",
+          indexLabel: "ഉള്ളടക്കം",
+          prevFolio: "← മുൻ പേജ്",
+          nextFolio: "അടുത്ത പേജ് →",
+          payRules: [
+            "സ്ലോട്ട് തുറക്കുന്നതിന് മുമ്പ് യാതൊരു മുൻകൂർ പണവും വാങ്ങുന്നില്ല.",
+            "ടിക്കറ്റ് ലഭിച്ചശേഷം നേരിട്ട് ഔദ്യോഗിക TTD പേയ്‌മെന്റ് പേജ് / QR വഴി അടയ്ക്കുക.",
+            "UPI അടയ്ക്കുന്നതിന് മുമ്പ് ഔദ്യോഗിക TTD പേരും കൃത്യമായ തുകയും ഉറപ്പാക്കുക.",
+            "UPI പെൻഡിംഗ് കാണിച്ചാൽ വീണ്ടും അടയ്ക്കരുത്; WhatsApp-ൽ അറിയിക്കുക.",
+          ],
+          payTitle: "നേരിട്ട് TTD പേയ്‌മെന്റ് — മുൻകൂർ വേണ്ട",
+          paySub: "മുൻകൂർ തുകയില്ല — ടൈമർ അവസാനിക്കുന്നതിന് മുമ്പ് ഔദ്യോഗിക TTD പേജിൽ അടയ്ക്കുക.",
+          langNote: "ലഭ്യമായ ഭാഷകൾ: English · ಕನ್ನಡ · తెలుగు · हिन्दी · मराठी · മലയാളം",
+        },
+      };
+
+      let activeLang = "en";
+      const t = (key) => (I18N[activeLang] && I18N[activeLang][key]) || I18N.en[key];
+
+      const ROOMS = [
+        { id: "001", loc: "TIRUMALA", tariff: "₹100.00", gst: "₹0.00", dep: "₹501", ac: "Non-A/C", desc: "2 beds, attached bath" },
+        { id: "002", loc: "TIRUMALA", tariff: "₹999.00", gst: "₹0.00", dep: "₹1,000", ac: "Non-A/C", desc: "2 beds, attached bath" },
+        { id: "003", loc: "TIRUMALA", tariff: "₹1,523.80", gst: "₹76.20", dep: "₹1,601", ac: "A/C", desc: "2 beds, attached bath" },
+        { id: "004", loc: "TIRUPATI", tariff: "₹504.76", gst: "₹25.24", dep: "₹531", ac: "Non-A/C", desc: "Vishnunivasam · 2 rooms, 4 beds" },
+        { id: "005", loc: "TIRUPATI", tariff: "₹800.00", gst: "₹40.00", dep: "₹841", ac: "A/C", desc: "Vishnunivasam · Double cot" },
+        { id: "006", loc: "TIRUPATI", tariff: "₹1,304.76", gst: "₹65.24", dep: "₹1,371", ac: "A/C", desc: "Vishnunivasam · 2 A/C rooms" },
+        { id: "007", loc: "TIRUPATI", tariff: "₹304.76", gst: "₹15.24", dep: "₹321", ac: "Non-A/C", desc: "Vishnunivasam · 2 beds" },
+        { id: "008", loc: "TALAKONA", tariff: "₹257.14", gst: "₹12.86", dep: "₹0", ac: "Non-A/C", desc: "Rest House · 05:00–11:59 / 12:00–19:59" },
+        { id: "009", loc: "TIRUPATI", tariff: "₹200.00", gst: "₹10.00", dep: "₹211", ac: "Non-A/C", desc: "Srinivasam · 2 beds" },
+        { id: "010", loc: "TIRUPATI", tariff: "₹400.00", gst: "₹20.00", dep: "₹421", ac: "A/C", desc: "Srinivasam · 2 beds" },
+        { id: "011", loc: "TIRUPATI", tariff: "₹600.00", gst: "₹30.00", dep: "₹631", ac: "A/C", desc: "Srinivasam · 2 beds" },
+        { id: "012", loc: "TIRUPATI", tariff: "₹800.00", gst: "₹40.00", dep: "₹841", ac: "A/C", desc: "Madhavam · 2 beds" },
+        { id: "013", loc: "TIRUPATI", tariff: "₹1,000.00", gst: "₹50.00", dep: "₹1,051", ac: "A/C", desc: "Madhavam · 2 beds" },
+        { id: "014", loc: "TIRUPATI", tariff: "₹100.00", gst: "₹5.00", dep: "₹106", ac: "Non-A/C", desc: "Thollappagarden · 2 beds" },
+        { id: "015", loc: "TIRUPATI", tariff: "₹304.76", gst: "₹15.24", dep: "₹321", ac: "A/C", desc: "Thollappagarden · 2 beds" },
+        { id: "016", loc: "VONTIMITTA", tariff: "₹761.90", gst: "₹38.10", dep: "₹801", ac: "A/C Single", desc: "Single room" },
+        { id: "017", loc: "VONTIMITTA", tariff: "₹1,523.80", gst: "₹76.20", dep: "₹1,601", ac: "A/C Suite", desc: "Suite · 4 beds" },
+      ];
+
+      const CHAPTERS = [
+        { id: "overview", num: "I", title: "Grand Overview", keywords: "all summary compare matrix min max overview fee drop timing saptagiri" },
+        { id: "arjitha", num: "II", title: "Arjitha Seva", keywords: "kalyanotsavam couple 2 suprabhatham archana thomala homam gothram 10am seva" },
+        { id: "sed", num: "III", title: "SED ₹300 Darshan", keywords: "special entry darshan 300 6 pilgrims laddu 50 slots 10am" },
+        { id: "spat", num: "IV", title: "SPAT · Padmavathi", keywords: "sri padmavathi ammavari temple tiruchanur 6 pilgrims address optional" },
+        { id: "apd", num: "V", title: "Angapradakshinam", keywords: "apd free 12+ 1 2 age email plus pincode 1am unique aadhaar" },
+        { id: "rooms", num: "VI", title: "Saptagiri Rooms", keywords: "accommodation tirumala tirupati talakona vontimitta linked standalone deposit tariff 3pm 30-day" },
+        { id: "srivari", num: "VII", title: "Srivari Seva", keywords: "volunteer free group 10 15 individual 1 18 60 navaneeta female 35 50 7 days" },
+        { id: "checklist", num: "VIII", title: "Pilgrim Standards", keywords: "name age gender aadhaar 12 digits email pincode city state laddu hundi" },
+        { id: "checker", num: "IX", title: "Eligibility Checker", keywords: "check calculator validate whatsapp copy template" },
+        { id: "payment", num: "X", title: "QR Payment & FAQ", keywords: "whatsapp qr timer pay confirm faq" },
+      ];
+
+      const SERVICES = [
+        { id: "arjitha", no: "01", icon: "flame", name: "Arjitha Seva", fee: "₹10–₹10,000", count: "1 or 2", age: "1–120", drop: "10:00 AM", popular: "Most Popular", note: "13 temples incl. Tirumala, Tiruchanoor, Srinivasamangapuram & more" },
+        { id: "sed", no: "02", icon: "gopuram", name: "Special Entry Darshan", fee: "₹300", count: "1–6", age: "1–120", drop: "10:00 AM", popular: "Most Popular", note: "Tirumala · Single ticket · Extra laddus ₹50 each (0–10)" },
+        { id: "spat", no: "03", icon: "lotus", name: "Padmavathi Ammavari", fee: "₹200", count: "1–6", age: "1–120", drop: "Hourly", popular: "", note: "Tiruchanur · Gate No. 3 · Extra laddu ₹25 · Address optional" },
+        { id: "apd", no: "04", icon: "chakra", name: "Angapradakshinam", fee: "Complimentary", count: "1–2", age: "12+", drop: "01:00 AM", popular: "", note: "Unique Aadhaar · Letters-only name · Email without +" },
+        { id: "rooms", no: "05", icon: "pillar", name: "Accommodation", fee: "₹100–₹1,524+", count: "2 / 2–4", age: "12+ free", drop: "3:00 PM", popular: "Popular", note: "Tirumala linked only (2) · Tirupati / Talakona / Vontimitta standalone" },
+        { id: "srivari", no: "06", icon: "garland", name: "Srivari Seva", fee: "Complimentary", count: "1 / 10–15", age: "18–60*", drop: "Catalog", popular: "", note: "7-day voluntary seva · Navaneeta: Female only, age 35–50" },
+      ];
+
+      // All 13 real TTD Arjitha Seva temples (verified from TTD get_temples master catalog)
+      const ARJITHA_TEMPLES = [
+        {
+          id: "1", name: "Srivari Temple", location: "Tirumala", badge: "Most Popular",
+          note: "Extra Laddus & Hundi available here only.",
+          sevas: [
+            ["Kalyanotsavam", "₹1,000", "2", "10:00 AM", "Most Popular"],
+            ["Unjal Seva", "₹500", "1", "11:00 AM", "Popular"],
+            ["Arjitha Brahmotsavam", "₹500", "1", "02:30 PM", "Popular"],
+            ["Sahasra Deepalankara Seva", "₹500", "1", "04:30 PM", "Most Popular"],
+            ["Salakatla Vasanthotsavam", "₹300", "1", "01:00 PM", "Popular"],
+            ["Jyestabhishekam", "₹400", "1", "07:30 AM", ""],
+            ["Pushpayagam", "₹700", "1", "08:00 AM", ""],
+            ["Float Festival", "₹500", "1", "06:00 PM", ""],
+            ["Pavithrotsavam", "₹2,500", "1", "07:00 AM", ""],
+          ],
+        },
+        {
+          id: "4", name: "Sri Padmavathi Ammavari Temple", location: "Tiruchanoor", badge: "Most Popular",
+          note: "36 seasonal & daily sevas (key sevas shown below).",
+          sevas: [
+            ["Kalyanotsavam", "₹500", "2", "09:30 AM", "Most Popular"],
+            ["Suprabhatham (Daily / Friday)", "₹50", "1", "04:00 AM / 03:00 AM", "Popular"],
+            ["Varalakshmi Vratham", "₹1,000", "2", "09:00 AM", "Popular"],
+            ["Astadala Pada Padmaradhanam", "₹300", "1", "06:30 AM", ""],
+            ["Abhishekam", "₹500", "1", "05:00 AM", ""],
+            ["Laksha Kumkumarchana", "₹1,000", "2", "07:30 AM", ""],
+            ["Thiruppavada", "₹1,000", "1", "06:30 AM", ""],
+            ["Vastralankara Seva", "₹10,000", "2", "05:00 AM", ""],
+            ["Pushpayagam", "₹500", "2", "04:30 PM", ""],
+            ["Lakshmi Puja", "₹100", "1", "09:00 AM", ""],
+            ["Pushpanjali Seva", "₹300", "1", "06:30 AM", ""],
+            ["Vasanthotsavam", "₹150", "1", "02:00 PM", ""],
+            ["Pavitrotsavam", "₹750", "1", "06:30 AM", ""],
+          ],
+        },
+        {
+          id: "2", name: "Sapthagiri Gau Pradakshina Shala", location: "Tirupati", badge: "Popular",
+          note: "Gothram required for Homam booking.",
+          sevas: [
+            ["Sri Srinivasa Divyaanugraha Homam", "₹1,600", "2", "08:30 AM", "Most Popular"],
+          ],
+        },
+        {
+          id: "5", name: "Sri Kalyana Venkateswara Swamy", location: "Srinivasamangapuram", badge: "Popular",
+          note: "13 active sevas incl. early-morning slots.",
+          sevas: [
+            ["Kalyanotsavam", "₹500", "2", "10:00 AM", "Popular"],
+            ["Swarna Pushpaarchana", "₹516", "2", "09:00 AM", ""],
+            ["Veda Ashirvachanam", "₹500", "2", "07:30 AM", ""],
+            ["Astothara Satha Kalasabhishekam", "₹516", "2", "08:00 AM", ""],
+            ["Thiruppavada", "₹516", "2", "09:00 AM", ""],
+            ["Abhishekam to Moolavaru", "₹500", "1", "05:00 AM", ""],
+            ["Vasthralankara Seva", "₹7,000", "2", "05:00 AM", ""],
+            ["Pavithrotsavam", "₹516", "2", "09:30 AM", ""],
+            ["Kalyana Kankanam", "₹20", "1", "11:00 AM", ""],
+          ],
+        },
+        {
+          id: "3", name: "Sri Govindarajaswamy Temple", location: "Tirupati", badge: "",
+          note: "Historic town temple near Tirupati railway station.",
+          sevas: [
+            ["Kumkumarchana", "₹250", "2", "09:45 AM", ""],
+            ["Veda Ashirvachanam", "₹500", "2", "10:00 AM – 05:00 PM", ""],
+            ["Unjal Seva", "₹116", "2", "05:15 PM", ""],
+            ["Pavithrotsavam", "₹500", "2", "08:50 AM", ""],
+          ],
+        },
+        {
+          id: "6", name: "Sri Prasanna Venkateswara Swamy", location: "Appalayagunta", badge: "",
+          note: "8 active sevas incl. Pavitrotsavams.",
+          sevas: [
+            ["Kalyanotsavam", "₹300", "2", "10:00 AM", "Popular"],
+            ["Arjitha Kalyanotsavam", "₹500", "2", "04:00 PM", ""],
+            ["Abhishekam", "₹30", "1", "06:30 AM", ""],
+            ["Astadala Padapadmaradhana", "₹300", "2", "07:30 AM", ""],
+            ["Astothara Satakalishabhishekam", "₹516", "2", "07:30 AM", ""],
+            ["Vastralankarana Seva", "₹3,000", "2", "06:30 AM", ""],
+          ],
+        },
+        {
+          id: "9", name: "Sri Kalyana Venkateswara Swamy", location: "Narayanavanam", badge: "",
+          note: "Sacred wedding shrine of Lord Venkateswara.",
+          sevas: [
+            ["Kalyanotsavam", "₹500", "2", "10:00 AM", ""],
+            ["Abhishekam (Swamy Varu)", "₹30", "1", "06:30 AM", ""],
+            ["Abhishekam (Padmavathi Ammavaru)", "₹30", "1", "07:30 AM", ""],
+            ["Astadalapada Padmaradhana", "₹10", "1", "09:45 AM", ""],
+          ],
+        },
+        {
+          id: "11", name: "Sri Kodanda Rama Swamy Temple", location: "Tirupati", badge: "",
+          note: "11 active sevas incl. Punarvasu & Amavasya specials.",
+          sevas: [
+            ["Special Kalyanotsavam", "₹1,000", "2", "05:30 PM", "Popular"],
+            ["Kalyanotsavam (Punarvasu)", "₹500", "2", "10:30 AM", ""],
+            ["Pattabishekam", "₹1,000", "2", "05:30 PM", ""],
+            ["Pushpayagam", "₹1,000", "2", "03:30 PM", ""],
+            ["Spl. Abhishekam to Moolavarulu", "₹2,500", "2", "01:30 AM", ""],
+            ["Vaikunta Dwadasi Spl. Abhishekam", "₹2,500", "2", "03:30 AM", ""],
+            ["Sahasra Kalasabhishekam (Amavasya)", "₹500", "2", "08:00 AM", ""],
+            ["Ashtothara Satha Kalasabhishekam", "₹50", "1", "09:00 AM", ""],
+            ["Moolavarala Abhishekam", "₹20", "1", "05:30 AM", ""],
+            ["Pavithrotsavam", "₹500", "2", "10:30 AM", ""],
+          ],
+        },
+        {
+          id: "10", name: "Sri Kodanda Rama Swamy Temple", location: "Vontimitta", badge: "",
+          note: "Historic Vijayanagara-era temple (Kadapa).",
+          sevas: [
+            ["Kalyanotsavam on Pournami Day", "₹1,000", "2", "09:00 AM", ""],
+            ["Abhishekam on Saturday", "₹150", "2", "05:30 AM", ""],
+            ["Swarna Pushpaarchana on Sunday", "₹250", "1", "08:00 AM", ""],
+          ],
+        },
+        {
+          id: "12", name: "Sri Chennakeshava Swamy Temple", location: "Thallapaka", badge: "",
+          note: "Birthplace of Saint Annamacharya.",
+          sevas: [
+            ["Arjitha Kalyanotsavam", "₹300", "2", "04:30 PM", ""],
+          ],
+        },
+        {
+          id: "13", name: "Sri Venugopala Swamy Temple", location: "Karvetinagaram", badge: "",
+          note: "3 active sevas incl. Varamahalakshmi Vratham.",
+          sevas: [
+            ["Arjitha Kalyanotsavam", "₹750", "2", "04:00 PM", ""],
+            ["Arjitha Kalyanotsavam (Sri Ramula)", "₹500", "2", "03:30 PM", ""],
+            ["Sri Varamahalakshmi Vratham", "₹500", "2", "09:30 AM", ""],
+          ],
+        },
+        {
+          id: "7", name: "Surya Narayana Swamy Temple", location: "Tiruchanoor", badge: "",
+          note: "Sub-temple in Tiruchanoor.",
+          sevas: [
+            ["Abhishekam to Moolavarlu", "₹30", "1", "06:30 AM", ""],
+          ],
+        },
+        {
+          id: "8", name: "Srinivasa Temple", location: "Tiruchanoor", badge: "",
+          note: "Sub-temple in Tiruchanoor.",
+          sevas: [
+            ["Abhishekam to Moolavarlu", "₹30", "1", "07:30 AM", ""],
+          ],
+        },
+      ];
+
+      const makeOrnament = (labelText) => {
+        const row = el("div", "flex items-center gap-3.5");
+        row.appendChild(el("span", "flex-1 gold-rule-h"));
+        if (labelText) {
+          const lbl = el("span", "font-display text-xs uppercase tracking-[0.24em] font-semibold whitespace-nowrap", labelText);
+          lbl.style.color = "var(--gold)";
+          row.appendChild(lbl);
+        } else {
+          const mid = el("span", "inline-flex items-center gap-1.5");
+          mid.style.color = "var(--gold-foil)";
+          const dot1 = svgEl("svg", { width: "5", height: "5", viewBox: "0 0 6 6" });
+          dot1.appendChild(svgEl("circle", { cx: "3", cy: "3", r: "2", fill: "currentColor" }));
+          const star = svgEl("svg", { width: "16", height: "12", viewBox: "0 0 20 14" });
+          star.appendChild(svgEl("path", { d: "M10 1L12.5 5.8L19 7L12.5 8.2L10 13L7.5 8.2L1 7L7.5 5.8L10 1Z", fill: "currentColor" }));
+          const dot2 = svgEl("svg", { width: "5", height: "5", viewBox: "0 0 6 6" });
+          dot2.appendChild(svgEl("circle", { cx: "3", cy: "3", r: "2", fill: "currentColor" }));
+          mid.appendChild(dot1);
+          mid.appendChild(star);
+          mid.appendChild(dot2);
+          row.appendChild(mid);
+        }
+        row.appendChild(el("span", "flex-1 gold-rule-h"));
+        return row;
+      };
+
+      const makePill = (text, tone = "gold") => {
+        const map = {
+          gold: "background: var(--gold-soft); color: var(--gold); border-color: var(--gold-line-hi);",
+          ok: "background: var(--ok-bg); color: var(--ok); border-color: var(--ok);",
+          warn: "background: var(--warn-bg); color: var(--warn); border-color: var(--warn);",
+          err: "background: var(--err-bg); color: var(--err); border-color: var(--err);",
+          neutral: "background: var(--paper-soft); color: var(--ink-sec); border-color: var(--gold-line);",
+        };
+        const p = el("span", "inline-flex items-center px-2.5 py-0.5 rounded-full border text-xs font-medium tracking-wide whitespace-nowrap", text);
+        p.style.cssText = map[tone] || map.gold;
+        return p;
+      };
+
+      const makeMetric = (label, value, sub) => {
+        const box = el("div", "p-4 rounded-xl lux-card text-center space-y-1");
+        const l = el("div", "text-xs uppercase tracking-[0.14em] font-medium", label);
+        l.style.color = "var(--gold)";
+        const v = el("div", "font-display text-2xl font-semibold tabular-nums leading-tight", value);
+        v.style.color = "var(--ink)";
+        box.appendChild(l);
+        box.appendChild(v);
+        if (sub) {
+          const s = el("div", "text-xs", sub);
+          s.style.color = "var(--ink-mut)";
+          box.appendChild(s);
+        }
+        return box;
+      };
+
+      const makeDossier = (title, items) => {
+        const box = el("div", "p-5 rounded-xl lux-card space-y-3");
+        const head = el("div", "space-y-2");
+        const h = el("h3", "font-display text-sm uppercase tracking-[0.16em] font-semibold", title);
+        h.style.color = "var(--crimson)";
+        head.appendChild(h);
+        head.appendChild(el("div", "gold-rule-h"));
+        box.appendChild(head);
+        const ul = el("ul", "space-y-2.5 text-xs leading-relaxed");
+        items.forEach((txt) => {
+          const li = el("li", "flex gap-3 items-start");
+          const ic = svgEl("svg", { width: "10", height: "10", viewBox: "0 0 10 10", class: "mt-1.5 shrink-0" });
+          ic.appendChild(svgEl("path", { d: "M5 0.5L9.5 5L5 9.5L0.5 5Z", fill: "currentColor" }));
+          ic.style.color = "var(--gold-foil)";
+          const sp = el("span", "", txt);
+          sp.style.color = "var(--ink-sec)";
+          li.appendChild(ic);
+          li.appendChild(sp);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        return box;
+      };
+
+      function buildCoverHero() {
+        const hero = el("div", "relative overflow-hidden px-6 sm:px-10 pt-10 pb-12 text-center");
+        hero.style.background = "var(--hero-bg)";
+        hero.style.color = "#F5E6C1";
+
+        // Dravidian cusped arch + rotating mandala + Saptagiri horizon + Ananda Nilayam silhouette
+        const art = svgEl("svg", {
+          viewBox: "0 0 800 360",
+          class: "absolute inset-0 w-full h-full pointer-events-none",
+          preserveAspectRatio: "xMidYMid slice",
+          "aria-hidden": "true",
+        });
+        const defs = svgEl("defs");
+        const aura = svgEl("radialGradient", { id: "sanctumAura", cx: "50%", cy: "36%", r: "46%" });
+        aura.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#F3D380", "stop-opacity": "0.30" }));
+        aura.appendChild(svgEl("stop", { offset: "48%", "stop-color": "#C9983A", "stop-opacity": "0.09" }));
+        aura.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#1A0306", "stop-opacity": "0" }));
+        defs.appendChild(aura);
+        art.appendChild(defs);
+        art.appendChild(svgEl("circle", { cx: "400", cy: "130", r: "260", fill: "url(#sanctumAura)" }));
+
+        // Slow rotating sacred Sudarshana Mandala
+        const mandala = svgEl("g", { class: "mandala-spin", opacity: "0.14", style: "transform-origin: 400px 128px;" });
+        mandala.appendChild(svgEl("circle", { cx: "400", cy: "128", r: "148", stroke: "#EAD090", "stroke-width": "0.8", fill: "none" }));
+        mandala.appendChild(svgEl("circle", { cx: "400", cy: "128", r: "118", stroke: "#EAD090", "stroke-width": "0.7", "stroke-dasharray": "3 5", fill: "none" }));
+        for (let i = 0; i < 24; i += 1) {
+          const a = (i * Math.PI) / 12;
+          mandala.appendChild(svgEl("line", {
+            x1: (400 + Math.cos(a) * 118).toFixed(1),
+            y1: (128 + Math.sin(a) * 118).toFixed(1),
+            x2: (400 + Math.cos(a) * 158).toFixed(1),
+            y2: (128 + Math.sin(a) * 158).toFixed(1),
+            stroke: "#EAD090", "stroke-width": "0.7",
+          }));
+        }
+        for (let i = 0; i < 12; i += 1) {
+          const a = (i * Math.PI) / 6;
+          const px = 400 + Math.cos(a) * 134;
+          const py = 128 + Math.sin(a) * 134;
+          mandala.appendChild(svgEl("circle", { cx: px.toFixed(1), cy: py.toFixed(1), r: "2", fill: "#F6DD93" }));
+        }
+        art.appendChild(mandala);
+
+        // Cusped Dravidian Prabhavali arch outline framing the hero
+        art.appendChild(svgEl("path", {
+          d: "M70 350 L70 112 Q70 34 210 34 Q330 34 400 10 Q470 34 590 34 Q730 34 730 112 L730 350",
+          fill: "none", stroke: "rgba(234,208,144,0.22)", "stroke-width": "1",
+        }));
+
+        // Scalloped Toranam festoon garland across the top edge
+        let torD = "M0 0";
+        for (let x = 0; x < 800; x += 40) {
+          torD += " Q" + (x + 20) + " 20 " + (x + 40) + " 0";
+        }
+        art.appendChild(svgEl("path", { d: torD, fill: "rgba(234,208,144,0.12)", stroke: "rgba(234,208,144,0.34)", "stroke-width": "0.9" }));
+
+        // Hanging brass temple Deepam lamps flanking the sanctum arch
+        [142, 658].forEach((lx, idx) => {
+          art.appendChild(svgEl("line", { x1: lx, y1: "0", x2: lx, y2: "118", stroke: "rgba(234,208,144,0.38)", "stroke-width": "1" }));
+          art.appendChild(svgEl("path", { d: "M" + (lx - 14) + " 126 Q" + lx + " 140 " + (lx + 14) + " 126 Z", fill: "rgba(217,173,68,0.38)", stroke: "rgba(246,221,147,0.65)", "stroke-width": "1" }));
+          art.appendChild(svgEl("circle", { cx: lx, cy: "118", r: "18", fill: "rgba(246,214,120,0.16)" }));
+          art.appendChild(svgEl("path", {
+            d: "M" + lx + " 106 Q" + (lx + 5) + " 117 " + lx + " 125 Q" + (lx - 5) + " 117 " + lx + " 106 Z",
+            fill: "#FFE799",
+            class: idx === 0 ? "lamp-flame" : "lamp-flame lamp-flame-delay",
+            style: "transform-origin:" + lx + "px 124px;",
+          }));
+        });
+
+        // Seven Hills (Saptagiri) layered silhouettes
+        art.appendChild(svgEl("path", { d: "M0 296 Q115 222 230 272 Q350 198 465 268 Q595 206 710 264 Q760 238 800 258 L800 360 L0 360 Z", fill: "rgba(200,155,60,0.09)" }));
+        art.appendChild(svgEl("path", { d: "M0 320 Q150 258 300 306 Q440 238 580 300 Q700 256 800 294 L800 360 L0 360 Z", fill: "rgba(234,208,144,0.12)" }));
+
+        // Refined Ananda Nilayam Gopuram silhouette
+        const gBase = [
+          [356, 224, 88, 22],
+          [340, 246, 120, 22],
+          [322, 268, 156, 26],
+          [304, 294, 192, 30],
+        ];
+        art.appendChild(svgEl("path", { d: "M372 224 Q400 162 428 224 Z", fill: "rgba(234,208,144,0.10)", stroke: "rgba(234,208,144,0.28)", "stroke-width": "1" }));
+        art.appendChild(svgEl("line", { x1: "400", y1: "152", x2: "400", y2: "172", stroke: "rgba(246,221,147,0.52)", "stroke-width": "1.5" }));
+        art.appendChild(svgEl("circle", { cx: "400", cy: "174", r: "3.5", fill: "rgba(246,221,147,0.50)" }));
+        gBase.forEach(([x, y, w, h]) => {
+          art.appendChild(svgEl("rect", { x, y, width: w, height: h, fill: "rgba(24,4,7,0.52)", stroke: "rgba(234,208,144,0.22)", "stroke-width": "0.9" }));
+        });
+        art.appendChild(svgEl("path", { d: "M0 336 Q220 314 400 334 Q590 312 800 338 L800 360 L0 360 Z", fill: "rgba(18,3,5,0.68)" }));
+        hero.appendChild(art);
+
+        const content = el("div", "relative z-10 flex flex-col items-center space-y-4 max-w-2xl mx-auto");
+
+        // Shankha · Sacred Namam · Chakra crest trio
+        const trio = el("div", "flex items-center justify-center gap-6 sm:gap-8");
+        const conch = svgEl("svg", { width: "30", height: "30", viewBox: "0 0 36 36", fill: "none", opacity: "0.9", "aria-hidden": "true" });
+        conch.appendChild(svgEl("path", { d: "M18 4C11 9 8 16 11 24C12.5 28 15 31 18 32C21 31 23.5 28 25 24C28 16 25 9 18 4Z", stroke: "#EAD090", "stroke-width": "1.35", fill: "rgba(234,208,144,0.06)" }));
+        conch.appendChild(svgEl("path", { d: "M12.5 18C15.5 15.8 20.5 15.8 23.5 18M12.5 22.5C15.5 20.7 20.5 20.7 23.5 22.5", stroke: "#EAD090", "stroke-width": "1.2", "stroke-linecap": "round" }));
+        trio.appendChild(conch);
+
+        const med = el("div", "w-24 h-24 rounded-full overflow-hidden relative crest-ring");
+        const heroPortrait = document.createElement("img");
+        const sharedFace = document.getElementById("curtainFaceImg");
+        if (sharedFace && sharedFace.src) heroPortrait.src = sharedFace.src;
+        heroPortrait.alt = "Sri Venkateswara Swamy";
+        heroPortrait.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;";
+        med.appendChild(heroPortrait);
+        const rimGlow = el("div", "absolute inset-0 rounded-full pointer-events-none");
+        rimGlow.style.boxShadow = "inset 0 0 14px rgba(28,3,5,0.5)";
+        med.appendChild(rimGlow);
+        trio.appendChild(med);
+
+        const chakra = makeIcon("chakra", 30);
+        chakra.style.color = "#EAD090";
+        trio.appendChild(chakra);
+        content.appendChild(trio);
+
+        const inv = el("div", "text-xs uppercase tracking-[0.32em] font-medium", "Sri Srinivasa · Heritage Edition");
+        inv.style.color = "#E3C57E";
+        content.appendChild(inv);
+
+        content.appendChild(el("h1", "font-display text-3xl sm:text-5xl font-semibold tracking-tight gold-foil leading-[1.12]", t("heroTitle")));
+
+        const mantra = el("div", "font-editorial text-sm tracking-wide", "ఓం నమో వేంకటేశాయ");
+        mantra.style.color = "rgba(246, 221, 147, 0.86)";
+        content.appendChild(mantra);
+
+        const p = el("p", "text-xs sm:text-sm max-w-lg leading-relaxed", t("heroDesc"));
+        p.style.color = "rgba(245, 230, 193, 0.78)";
+        content.appendChild(p);
+
+        // Zero Advance / Direct Official TTD Payment Trust Seal
+        const trust = el("div", "w-full max-w-xl px-4 py-2.5 rounded-xl flex items-center justify-center gap-2.5 text-left border");
+        trust.style.cssText = "background: rgba(25, 94, 54, 0.28); border-color: rgba(134, 239, 172, 0.45); color: #DCFCE7;";
+        const sh = makeIcon("shield", 18);
+        sh.style.cssText = "color: #86EFAC; flex-shrink: 0;";
+        trust.appendChild(sh);
+        const trustTxt = el("div", "text-xs leading-snug");
+        trustTxt.appendChild(el("strong", "font-semibold", t("trustTitle") + " — "));
+        trustTxt.appendChild(document.createTextNode(t("trustDesc")));
+        trust.appendChild(trustTxt);
+        content.appendChild(trust);
+
+        const langs = el("div", "text-xs tracking-wide", t("langNote"));
+        langs.style.color = "rgba(234, 208, 144, 0.84)";
+        content.appendChild(langs);
+
+        const actions = el("div", "flex flex-wrap items-center justify-center gap-3 pt-1");
+        const primary = el("button", "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide btn-foil", t("ctaCheck"));
+        primary.type = "button";
+        primary.addEventListener("click", () => goTo("checker"));
+        const secondary = el("button", "px-6 py-2.5 rounded-full text-xs font-medium tracking-wide transition hover:opacity-90", t("ctaRooms"));
+        secondary.type = "button";
+        secondary.style.cssText = "color: #F5E6C1; border: 1px solid rgba(234, 208, 144, 0.45); background: rgba(255, 248, 224, 0.06);";
+        secondary.addEventListener("click", () => goTo("rooms"));
+        actions.appendChild(primary);
+        actions.appendChild(secondary);
+        content.appendChild(actions);
+
+        hero.appendChild(content);
+        return hero;
+      }
+
+      function buildChapterBanner(num, title, subtitle, pills = []) {
+        const b = el("div", "px-6 sm:px-10 pt-8 pb-6 text-center space-y-3 border-b", "");
+        b.style.borderColor = "var(--gold-line)";
+        const top = el("div", "flex flex-wrap items-center justify-center gap-2");
+        top.appendChild(makePill("Folio " + num, "gold"));
+        pills.forEach((p) => top.appendChild(makePill(p.text, p.tone)));
+        b.appendChild(top);
+        const h = el("h1", "font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight", title);
+        h.style.color = "var(--crimson)";
+        b.appendChild(h);
+        if (subtitle) {
+          const p = el("p", "text-xs sm:text-sm max-w-xl mx-auto leading-relaxed", subtitle);
+          p.style.color = "var(--ink-mut)";
+          b.appendChild(p);
+        }
+        b.appendChild(el("div", "pt-2")).appendChild(makeOrnament());
+        return b;
+      }
+
+      function buildOverview() {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildCoverHero());
+        const body = el("div", "p-6 sm:p-8 space-y-7");
+
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        stats.appendChild(makeMetric("SED & SPAT", "1–6", "Single ticket"));
+        stats.appendChild(makeMetric("Seva & APD", "1–2", "Couple or solo"));
+        stats.appendChild(makeMetric("Rooms", "2–4", "2 linked · 2–4 free"));
+        stats.appendChild(makeMetric("Srivari Seva", "1 / 10–15", "Voluntary"));
+        body.appendChild(stats);
+
+        // Daily Release Schedule Ribbon
+        const sched = el("div", "p-4 rounded-xl lux-surface space-y-3");
+        const sHead = el("div", "font-display text-xs uppercase tracking-[0.2em] font-semibold text-center", "Daily TTD Release & Slot Rhythm (IST)");
+        sHead.style.color = "var(--gold)";
+        sched.appendChild(sHead);
+        const sRow = el("div", "grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs tabular-nums");
+        [
+          ["01:00 AM", "APD Slot"],
+          ["10:00 AM", "Arjitha Drop"],
+          ["10:00 AM", "SED ₹300 Drop"],
+          ["03:00 PM", "Rooms Drop"],
+          ["Hourly", "SPAT Slots"],
+        ].forEach(([tm, lb]) => {
+          const cell = el("div", "py-2 px-2 rounded-lg border");
+          cell.style.cssText = "background: var(--paper-elev); border-color: var(--gold-line);";
+          const tEl = el("div", "font-semibold", tm);
+          tEl.style.color = "var(--crimson)";
+          const lEl = el("div", "mt-0.5", lb);
+          lEl.style.color = "var(--ink-mut)";
+          cell.appendChild(tEl);
+          cell.appendChild(lEl);
+          sRow.appendChild(cell);
+        });
+        sched.appendChild(sRow);
+        body.appendChild(sched);
+
+        body.appendChild(makeOrnament(t("dirLabel")));
+
+        const grid = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
+        SERVICES.forEach((s) => {
+          const card = el("button", "text-left p-5 rounded-xl lux-card lux-card-hover space-y-3.5");
+          card.type = "button";
+
+          const top = el("div", "flex items-start justify-between gap-3");
+          const left = el("div", "flex items-center gap-3 min-w-0");
+          const icoBox = el("div", "w-9 h-9 rounded-full flex items-center justify-center shrink-0 border");
+          icoBox.style.cssText = "background: var(--gold-soft); border-color: var(--gold-line-hi); color: var(--gold);";
+          icoBox.appendChild(makeIcon(s.icon, 17));
+          left.appendChild(icoBox);
+          const titWrap = el("div", "min-w-0");
+          const kicker = el("div", "text-xs font-mono tracking-wider", s.no);
+          kicker.style.color = "var(--gold)";
+          const nm = el("div", "font-display text-base font-semibold leading-snug truncate", s.name);
+          nm.style.color = "var(--ink)";
+          titWrap.appendChild(kicker);
+          titWrap.appendChild(nm);
+          left.appendChild(titWrap);
+          const pillWrap = el("div", "flex flex-col items-end gap-1.5 shrink-0");
+          if (s.popular) pillWrap.appendChild(makePill(s.popular, s.popular === "Most Popular" ? "warn" : "gold"));
+          pillWrap.appendChild(makePill(s.fee, s.fee === "Complimentary" ? "ok" : "neutral"));
+          top.appendChild(left);
+          top.appendChild(pillWrap);
+          card.appendChild(top);
+
+          card.appendChild(el("div", "gold-rule-h"));
+
+          const meta = el("div", "grid grid-cols-3 gap-2 text-xs tabular-nums");
+          [["CAPACITY", s.count], ["AGE", s.age], ["RELEASE", s.drop]].forEach(([k, v]) => {
+            const cell = el("div");
+            const kl = el("div", "tracking-[0.12em] uppercase", k);
+            kl.style.cssText = "color: var(--ink-mut); font-size: 12px;";
+            const vl = el("div", "font-semibold mt-0.5", v);
+            vl.style.color = "var(--ink)";
+            cell.appendChild(kl);
+            cell.appendChild(vl);
+            meta.appendChild(cell);
+          });
+          card.appendChild(meta);
+
+          const nt = el("div", "text-xs leading-relaxed", s.note);
+          nt.style.color = "var(--ink-mut)";
+          card.appendChild(nt);
+          card.addEventListener("click", () => goTo(s.id));
+          grid.appendChild(card);
+        });
+        body.appendChild(grid);
+
+        const colophon = el("div", "text-center font-editorial italic text-xs pt-1");
+        colophon.style.color = "var(--gold)";
+        colophon.textContent = "“Venkatadri Samam Sthanam Brahmande Nasti Kinchana” — Select any service to read its complete folio.";
+        body.appendChild(colophon);
+
+        frag.appendChild(body);
+        return frag;
+      }
+
+      function buildSimpleChapter(cfg) {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildChapterBanner(cfg.num, cfg.title, cfg.subtitle, cfg.pills));
+        const body = el("div", "p-6 sm:p-8 space-y-6");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        cfg.stats.forEach((s) => stats.appendChild(makeMetric(s[0], s[1], s[2])));
+        body.appendChild(stats);
+        const cols = el("div", "grid grid-cols-1 md:grid-cols-2 gap-4");
+        cols.appendChild(makeDossier("Eligibility & Limits", cfg.rules));
+        cols.appendChild(makeDossier("Preparation Checklist", cfg.checklist));
+        body.appendChild(cols);
+        if (cfg.callout) {
+          const note = el("div", "p-4 rounded-xl border text-xs leading-relaxed");
+          note.style.cssText = "background: var(--warn-bg); border-color: var(--gold-line-hi); color: var(--ink-sec);";
+          const st = el("strong", "font-display uppercase tracking-wider font-semibold mr-1.5", cfg.callout.title);
+          st.style.color = "var(--warn)";
+          note.appendChild(st);
+          note.appendChild(document.createTextNode(cfg.callout.text));
+          body.appendChild(note);
+        }
+        frag.appendChild(body);
+        return frag;
+      }
+
+      let selectedTempleId = "1";
+      function buildArjitha() {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildChapterBanner(
+          "II",
+          "Arjitha Seva — 13 Temples",
+          "Browse all 13 TTD Arjitha Seva temples with exact seva fees, pilgrim counts (1 or 2), and reporting times.",
+          [{ text: "Most Popular", tone: "warn" }, { text: "13 Temples", tone: "gold" }, { text: "10:00 AM Release", tone: "neutral" }]
+        ));
+        const body = el("div", "p-6 sm:p-8 space-y-6");
+
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        stats.appendChild(makeMetric("Temples", "13", "Tirumala + 12 sub-temples"));
+        stats.appendChild(makeMetric("Capacity", "1 or 2", "Exact per seva"));
+        stats.appendChild(makeMetric("ID Type", "Aadhaar", "12-digit valid"));
+        stats.appendChild(makeMetric("Release", "10:00 AM", "IST"));
+        body.appendChild(stats);
+
+        body.appendChild(makeOrnament("Select Temple"));
+
+        const pillGrid = el("div", "flex flex-wrap justify-center gap-2");
+        const detailHost = el("div", "space-y-4");
+
+        function renderTempleDetail() {
+          const temple = ARJITHA_TEMPLES.find((x) => x.id === selectedTempleId) || ARJITHA_TEMPLES[0];
+          detailHost.textContent = "";
+          detailHost.classList.remove("lang-fade");
+          void detailHost.offsetWidth;
+          detailHost.classList.add("lang-fade");
+
+          const metaCard = el("div", "p-4 rounded-xl lux-surface flex flex-wrap items-center justify-between gap-3");
+          const left = el("div", "space-y-0.5 min-w-0");
+          const tRow = el("div", "flex flex-wrap items-center gap-2");
+          const title = el("span", "font-display text-lg font-semibold", temple.name);
+          title.style.color = "var(--crimson)";
+          tRow.appendChild(title);
+          if (temple.badge) tRow.appendChild(makePill(temple.badge, temple.badge === "Most Popular" ? "warn" : "gold"));
+          left.appendChild(tRow);
+          const sub = el("div", "text-xs", temple.location + "  ·  " + temple.note);
+          sub.style.color = "var(--ink-mut)";
+          left.appendChild(sub);
+          metaCard.appendChild(left);
+          metaCard.appendChild(makePill(temple.sevas.length + " seva(s)", "neutral"));
+          detailHost.appendChild(metaCard);
+
+          const wrap = el("div", "overflow-x-auto rounded-xl border");
+          wrap.style.borderColor = "var(--gold-line-hi)";
+          const tbl = el("table", "w-full text-xs border-collapse min-w-[520px] ledger");
+          const thead = el("thead");
+          const hr = el("tr");
+          [["Seva Name", "text-left"], ["Tag", "text-left"], ["Fee", "text-right"], ["Pilgrims", "text-center"], ["Reporting", "text-right"]].forEach(([h, al]) => {
+            const th = el("th", al + " font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
+            th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
+            hr.appendChild(th);
+          });
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+
+          const tbody = el("tbody");
+          temple.sevas.forEach(([nm, fee, cnt, time, tag]) => {
+            const tr = el("tr", "border-b last:border-b-0");
+            tr.style.borderColor = "var(--gold-line)";
+            const c0 = el("td", "px-3.5 py-2.5 font-semibold", nm);
+            c0.style.color = "var(--ink)";
+            const c1 = el("td", "px-3.5 py-2.5");
+            if (tag) c1.appendChild(makePill(tag, tag === "Most Popular" ? "warn" : "gold"));
+            else c1.appendChild(el("span", "text-xs", "—")).style.color = "var(--ink-mut)";
+            const c2 = el("td", "px-3.5 py-2.5 text-right tabular-nums font-semibold", fee);
+            c2.style.color = "var(--crimson)";
+            const c3 = el("td", "px-3.5 py-2.5 text-center tabular-nums font-medium", cnt);
+            const c4 = el("td", "px-3.5 py-2.5 text-right tabular-nums", time);
+            c4.style.color = "var(--ink-sec)";
+            [c0, c1, c2, c3, c4].forEach((c) => tr.appendChild(c));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          detailHost.appendChild(wrap);
+        }
+
+        ARJITHA_TEMPLES.forEach((tp) => {
+          const active = tp.id === selectedTempleId;
+          const b = el("button", "px-3.5 py-1.5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition " + (active ? "btn-oxblood" : "btn-outline-gold"));
+          b.type = "button";
+          b.appendChild(el("span", "", tp.location === "Tirumala" ? "Tirumala (Srivari)" : (tp.name.includes("Padmavathi") ? "Tiruchanoor (Padmavathi)" : (tp.name.includes("Gau") ? "Gau Shala Homam" : tp.location + (tp.name.includes("Kodanda") ? " (Rama)" : tp.name.includes("Govinda") ? " (Govinda)" : tp.name.includes("Surya") ? " (Surya)" : tp.name.includes("Srinivasa Temple") ? " (Srinivasa)" : "")))));
+          if (tp.badge === "Most Popular") {
+            const dot = svgEl("svg", { width: "7", height: "7", viewBox: "0 0 8 8", "aria-hidden": "true" });
+            dot.appendChild(svgEl("path", { d: "M4 0L5.2 2.8L8 4L5.2 5.2L4 8L2.8 5.2L0 4L2.8 2.8Z", fill: active ? "#F6DD93" : "#C89B3C" }));
+            b.appendChild(dot);
+          }
+          b.addEventListener("click", () => {
+            selectedTempleId = tp.id;
+            Array.from(pillGrid.children).forEach((btn, idx) => {
+              const isSel = ARJITHA_TEMPLES[idx].id === selectedTempleId;
+              btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition " + (isSel ? "btn-oxblood" : "btn-outline-gold");
+            });
+            renderTempleDetail();
+          });
+          pillGrid.appendChild(b);
+        });
+
+        body.appendChild(pillGrid);
+        renderTempleDetail();
+        body.appendChild(detailHost);
+
+        const note = el("div", "p-4 rounded-xl border text-xs leading-relaxed");
+        note.style.cssText = "background: var(--warn-bg); border-color: var(--gold-line-hi); color: var(--ink-sec);";
+        const st = el("strong", "font-display uppercase tracking-wider font-semibold mr-1.5", "Important:");
+        st.style.color = "var(--warn)";
+        note.appendChild(st);
+        note.appendChild(document.createTextNode("Extra Laddus & Hundi offerings apply only to Srivari Temple (Tirumala). Sub-temple sevas vary seasonally — live TTD availability and tariffs apply at booking time."));
+        body.appendChild(note);
+
+        frag.appendChild(body);
+        return frag;
+      }
+
+      let roomFilter = "ALL";
+      function buildRooms() {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildChapterBanner(
+          "VI",
+          "Saptagiri Accommodation",
+          "Tirumala Hill Top requires a confirmed Darshan ticket. Tirupati, Talakona & Vontimitta welcome standalone bookings.",
+          [{ text: "3:00 PM Release", tone: "gold" }, { text: "17 Room Types", tone: "neutral" }]
+        ));
+        const body = el("div", "p-6 sm:p-8 space-y-6");
+
+        const cards = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
+        cards.appendChild(makeDossier("Tirumala · Linked Only", [
+          "Confirmed Darshan Ticket ID required (SED, Arjitha, Divyang/Sr. PLD, APD, Virtual Seva, or EDIP).",
+          "Strictly 2 pilgrims drawn from that confirmed booking.",
+          "30-day Aadhaar cooldown enforced by TTD.",
+        ]));
+        cards.appendChild(makeDossier("Tirupati · Talakona · Vontimitta", [
+          "Standalone booking without Darshan ticket for 2–4 pilgrims, Age 12+.",
+          "Tirupati also supports linked bookings (strictly 2 pilgrims).",
+          "Talakona check-in windows: 05:00–11:59 and 12:00–19:59.",
+        ]));
+        body.appendChild(cards);
+
+        body.appendChild(makeOrnament("Tariff & Deposit Ledger"));
+
+        const bar = el("div", "seg-track");
+        const segGlider = el("div", "seg-glider");
+        segGlider.setAttribute("aria-hidden", "true");
+        bar.appendChild(segGlider);
+        const segBtns = [];
+        ["ALL", "TIRUMALA", "TIRUPATI", "TALAKONA", "VONTIMITTA"].forEach((loc) => {
+          const active = roomFilter === loc;
+          const b = el("button", "seg-btn" + (active ? " is-active" : ""), loc === "ALL" ? "All Sites (17)" : loc);
+          b.type = "button";
+          b.setAttribute("data-loc", loc);
+          b.addEventListener("click", () => {
+            if (roomFilter === loc) return;
+            roomFilter = loc;
+            segBtns.forEach((x) => x.classList.toggle("is-active", x.getAttribute("data-loc") === loc));
+            positionSegGlider(bar, segGlider);
+            const tbody = wrap.querySelector("tbody");
+            if (tbody) {
+              fillRoomRows(tbody);
+              tbody.classList.remove("lang-fade");
+              void tbody.offsetWidth;
+              tbody.classList.add("lang-fade");
+            }
+          });
+          segBtns.push(b);
+          bar.appendChild(b);
+        });
+        const barWrap = el("div", "flex justify-center");
+        barWrap.appendChild(bar);
+        body.appendChild(barWrap);
+
+        const wrap = el("div", "overflow-x-auto rounded-xl border");
+        wrap.style.borderColor = "var(--gold-line-hi)";
+        const tbl = el("table", "w-full text-xs border-collapse min-w-[560px] ledger");
+        const thead = el("thead");
+        const hr = el("tr");
+        [["Code", "text-left"], ["Location", "text-left"], ["Tariff", "text-right"], ["GST", "text-right"], ["Deposit", "text-right"], ["Accommodation", "text-left"]].forEach(([h, al]) => {
+          const th = el("th", al + " font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
+          th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
+          hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+
+        function fillRoomRows(tb) {
+          tb.textContent = "";
+          ROOMS.filter((r) => roomFilter === "ALL" || r.loc === roomFilter).forEach((r) => {
+            const tr = el("tr", "border-b last:border-b-0");
+            tr.style.borderColor = "var(--gold-line)";
+            const c0 = el("td", "px-3.5 py-2.5 font-mono tabular-nums", r.id); c0.style.color = "var(--gold)";
+            const c1 = el("td", "px-3.5 py-2.5 font-semibold tracking-wide", r.loc);
+            const c2 = el("td", "px-3.5 py-2.5 text-right tabular-nums font-semibold", r.tariff); c2.style.color = "var(--crimson)";
+            const c3 = el("td", "px-3.5 py-2.5 text-right tabular-nums", r.gst); c3.style.color = "var(--ink-mut)";
+            const c4 = el("td", "px-3.5 py-2.5 text-right tabular-nums", r.dep);
+            const c5 = el("td", "px-3.5 py-2.5", r.ac + " — " + r.desc); c5.style.color = "var(--ink-sec)";
+            [c0, c1, c2, c3, c4, c5].forEach((c) => tr.appendChild(c));
+            tb.appendChild(tr);
+          });
+        }
+
+        const tbody = el("tbody");
+        fillRoomRows(tbody);
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        body.appendChild(wrap);
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(() => positionSegGlider(bar, segGlider));
+        }
+        const fn = el("p", "text-xs text-center italic font-editorial", "Reference tariff snapshot — live TTD rates and availability apply at booking time.");
+        fn.style.color = "var(--ink-mut)";
+        body.appendChild(fn);
+        frag.appendChild(body);
+        return frag;
+      }
+
+      function buildSrivari() {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildChapterBanner(
+          "VII",
+          "Srivari Seva (Voluntary)",
+          "Seven-day devotional service at Tirumala or Tirupati as an Individual (1) or Group (10–15).",
+          [{ text: "Complimentary", tone: "ok" }, { text: "7 Days", tone: "gold" }]
+        ));
+        const body = el("div", "p-6 sm:p-8 space-y-6");
+        const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-3.5");
+        stats.appendChild(makeMetric("Individual", "1", "Self profile"));
+        stats.appendChild(makeMetric("Group", "10–15", "Min 10 · Max 15"));
+        stats.appendChild(makeMetric("Srivari Age", "18–60", "Both F&M / Male"));
+        stats.appendChild(makeMetric("Navaneeta Age", "35–50", "Female only"));
+        body.appendChild(stats);
+
+        const wrap = el("div", "overflow-x-auto rounded-xl border");
+        wrap.style.borderColor = "var(--gold-line-hi)";
+        const tbl = el("table", "w-full text-xs border-collapse min-w-[520px] ledger");
+        const thead = el("thead");
+        const hr = el("tr");
+        ["Preset", "Location", "Gender", "Age", "Days", "Reporting"].forEach((h) => {
+          const th = el("th", "text-left font-display uppercase tracking-[0.12em] font-semibold px-3.5 py-3 border-b", h);
+          th.style.cssText = "border-color: var(--gold-line); color: var(--gold);";
+          hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        [
+          ["Srivari Seva (Both F & M)", "Tirumala / Tirupati", "Both", "18–60", "7", "12:00 PM"],
+          ["Srivari Seva (Male Only)", "Tirumala / Tirupati", "Male Only", "18–60", "7", "12:00 PM"],
+          ["Navaneeta Seva", "Tirumala", "Female Only", "35–50", "7", "2:00–4:00 PM"],
+        ].forEach((cols) => {
+          const tr = el("tr", "border-b last:border-b-0");
+          tr.style.borderColor = "var(--gold-line)";
+          cols.forEach((v, i) => {
+            const td = el("td", "px-3.5 py-3 " + (i === 0 ? "font-semibold" : "tabular-nums"), v);
+            td.style.color = i === 0 ? "var(--crimson)" : "var(--ink-sec)";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+        body.appendChild(wrap);
+        frag.appendChild(body);
+        return frag;
+      }
+
+      function buildChecker() {
+        const frag = document.createDocumentFragment();
+        frag.appendChild(buildChapterBanner(
+          "IX",
+          "Eligibility Checker & Message Builder",
+          "Validate party size, youngest age, and laddu add-ons instantly, then copy a structured WhatsApp request. Zero Aadhaar collected here.",
+          [{ text: "Live Validator", tone: "gold" }, { text: "Private On-Device", tone: "ok" }]
+        ));
+        const body = el("div", "p-6 sm:p-8 space-y-5");
+
+        const form = el("div", "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5");
+        const mkField = (label, input) => {
+          const w = el("label", "block space-y-1.5 text-xs");
+          const s = el("span", "font-display uppercase tracking-[0.14em] font-semibold block", label);
+          s.style.color = "var(--gold)";
+          w.appendChild(s);
+          w.appendChild(input);
+          return w;
+        };
+
+        const svcSel = el("select", "w-full px-3 py-2 text-xs rounded-lg sacred-input");
+        [
+          ["sed", "SED ₹300 Darshan (1–6)"],
+          ["spat", "SPAT Padmavathi (1–6)"],
+          ["kalyan", "Arjitha — Kalyanotsavam (2)"],
+          ["supra", "Arjitha — Suprabhatham / Archana (1)"],
+          ["apd", "Angapradakshinam APD (1–2, 12+)"],
+          ["room_tm", "Room — Tirumala Linked (2)"],
+          ["room_free", "Room — Tirupati / Talakona / Vontimitta (2–4, 12+)"],
+          ["srivari_grp", "Srivari Seva — Group (10–15, 18–60)"],
+          ["navaneeta", "Navaneeta Seva — Female (35–50)"],
+        ].forEach(([v, l]) => {
+          const o = el("option", "", l);
+          o.value = v;
+          svcSel.appendChild(o);
+        });
+
+        const mkNum = (min, max, val) => {
+          const i = el("input", "w-full px-3 py-2 text-xs rounded-lg tabular-nums sacred-input");
+          i.type = "number"; i.min = String(min); i.max = String(max); i.value = String(val);
+          return i;
+        };
+        const countInp = mkNum(1, 20, 2);
+        const minAgeInp = mkNum(1, 120, 28);
+        const ladduInp = mkNum(0, 10, 0);
+
+        form.appendChild(mkField("Service", svcSel));
+        form.appendChild(mkField("Pilgrims", countInp));
+        form.appendChild(mkField("Youngest Age", minAgeInp));
+        form.appendChild(mkField("Extra Laddus (₹50)", ladduInp));
+        body.appendChild(form);
+
+        const resultBox = el("div", "p-5 rounded-xl lux-card space-y-2");
+        const msgBox = el("pre", "p-4 rounded-xl border text-xs whitespace-pre-wrap font-mono overflow-x-auto leading-relaxed");
+        msgBox.style.cssText = "background: var(--paper-soft); border-color: var(--gold-line); color: var(--ink);";
+        const copyBtn = el("button", "px-6 py-2.5 text-xs font-semibold tracking-wide rounded-full btn-oxblood", "Copy WhatsApp Request");
+        copyBtn.type = "button";
+
+        function evaluate() {
+          const svc = svcSel.value;
+          const cnt = Math.floor(Number(countInp.value) || 0);
+          const age = Math.floor(Number(minAgeInp.value) || 0);
+          const laddu = Math.max(0, Math.min(10, Math.floor(Number(ladduInp.value) || 0)));
+          const issues = [];
+          const label = svcSel.options[svcSel.selectedIndex].textContent;
+
+          if (svc === "sed" || svc === "spat") {
+            if (cnt < 1 || cnt > 6) issues.push("Must be 1 to 6 pilgrims.");
+            if (age < 1 || age > 120) issues.push("Age must be between 1 and 120.");
+          } else if (svc === "kalyan") {
+            if (cnt !== 2) issues.push("Kalyanotsavam requires strictly 2 pilgrims (couple).");
+          } else if (svc === "supra") {
+            if (cnt !== 1) issues.push("Suprabhatham / Archana / Thomala allows strictly 1 pilgrim.");
+          } else if (svc === "apd") {
+            if (cnt < 1 || cnt > 2) issues.push("APD supports 1 to 2 pilgrims only.");
+            if (age < 12) issues.push("APD requires minimum age 12+.");
+          } else if (svc === "room_tm") {
+            if (cnt !== 2) issues.push("Tirumala room requires strictly 2 pilgrims from a confirmed Darshan Ticket.");
+          } else if (svc === "room_free") {
+            if (cnt < 2 || cnt > 4) issues.push("Standalone room requires 2 to 4 pilgrims.");
+            if (age < 12) issues.push("Standalone room requires age 12+.");
+          } else if (svc === "srivari_grp") {
+            if (cnt < 10 || cnt > 15) issues.push("Srivari Group Seva requires 10 to 15 sevaks.");
+            if (age < 18 || age > 60) issues.push("Age must be 18 to 60.");
+          } else if (svc === "navaneeta") {
+            if (cnt !== 1 && (cnt < 10 || cnt > 15)) issues.push("Choose 1 (Individual) or 10–15 (Group).");
+            if (age < 35 || age > 50) issues.push("Navaneeta Seva requires Female age 35 to 50.");
+          }
+
+          resultBox.textContent = "";
+          const head = el("div", "flex flex-wrap items-center gap-2.5");
+          head.appendChild(makePill(issues.length === 0 ? "ELIGIBLE" : "REVIEW RULES", issues.length === 0 ? "ok" : "err"));
+          head.appendChild(el("span", "font-display text-sm font-semibold", issues.length === 0 ? "Ready to prepare your booking details" : issues.length + " requirement(s) to address"));
+          resultBox.appendChild(head);
+          if (issues.length > 0) {
+            issues.forEach((m) => {
+              const e = el("div", "text-xs font-medium", "— " + m);
+              e.style.color = "var(--err)";
+              resultBox.appendChild(e);
+            });
+          } else {
+            const note = el("div", "text-xs tabular-nums", "Pilgrims: " + cnt + "  ·  Youngest age: " + age + (laddu > 0 ? "  ·  Extra Laddus: " + laddu + " (+₹" + (laddu * 50) + ")" : ""));
+            note.style.color = "var(--ink-mut)";
+            resultBox.appendChild(note);
+          }
+
+          msgBox.textContent = [
+            "Om Namo Venkatesaya — Booking Request",
+            "Contact Person: <Full Name>",
+            "WhatsApp Number (for payment QR): <10-digit mobile>",
+            "Service / Temple / Seva: " + label,
+            "Preferred Date / Slot: <dd Mon yyyy / time> (Backup: <optional>)",
+            "Pilgrims: " + cnt + " (Youngest age: " + age + ")",
+            "Email (no +): <you@gmail.com>",
+            "City / State / Pincode: <City, State, 6-digit Pincode>",
+            "Extra Laddus: " + laddu + " (₹" + (laddu * 50) + ") | Hundi: ₹0",
+            "Pilgrim List (repeat for each): Name, Age, Gender, 12-digit Aadhaar (share privately on WhatsApp)",
+            "Payment: Zero advance — payment QR arrives on the SAME WhatsApp number above; pay directly on the official TTD payment page.",
+          ].join("\n");
+        }
+
+        [svcSel, countInp, minAgeInp, ladduInp].forEach((n) => n.addEventListener("input", evaluate));
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msgBox.textContent).catch(() => {});
+          }
+          copyBtn.textContent = "Copied to Clipboard";
+          setTimeout(() => { copyBtn.textContent = "Copy WhatsApp Request"; }, 1400);
+        });
+
+        evaluate();
+        body.appendChild(resultBox);
+        body.appendChild(makeOrnament("WhatsApp Template"));
+        body.appendChild(msgBox);
+        body.appendChild(copyBtn);
+        frag.appendChild(body);
+        return frag;
+      }
+
+      let activeId = "overview";
+      let lastChapterIdx = 0;
+
+      function positionIdxGlider() {
+        const glider = document.getElementById("idxGlider");
+        const nav = document.getElementById("chapterNav");
+        if (!glider || !nav) return;
+        const activeBtn = nav.querySelector(".idx-btn.is-active");
+        if (!activeBtn) { glider.style.opacity = "0"; return; }
+        glider.style.opacity = "1";
+        glider.style.height = activeBtn.offsetHeight + "px";
+        glider.style.transform = "translate3d(0," + activeBtn.offsetTop + "px,0)";
+      }
+
+      function positionSegGlider(bar, glider) {
+        if (!bar || !glider) return;
+        const activeBtn = bar.querySelector(".seg-btn.is-active");
+        if (!activeBtn) return;
+        glider.style.width = activeBtn.offsetWidth + "px";
+        glider.style.height = activeBtn.offsetHeight + "px";
+        glider.style.transform = "translate3d(" + activeBtn.offsetLeft + "px," + activeBtn.offsetTop + "px,0)";
+      }
+
+      function renderChapter({ dir = 1, langSwitch = false } = {}) {
+        const page = document.getElementById("chapterPage");
+        const idx = CHAPTERS.findIndex((c) => c.id === activeId);
+        page.textContent = "";
+        page.classList.remove("folio-enter-fwd", "folio-enter-back", "lang-fade");
+        void page.offsetWidth;
+        if (langSwitch) {
+          page.classList.add("lang-fade");
+        } else {
+          page.classList.add(dir < 0 ? "folio-enter-back" : "folio-enter-fwd");
+        }
+        lastChapterIdx = idx >= 0 ? idx : 0;
+
+        if (activeId === "overview") page.appendChild(buildOverview());
+        else if (activeId === "arjitha") page.appendChild(buildArjitha());
+        else if (activeId === "sed") page.appendChild(buildSimpleChapter({
+          num: "III", title: "Special Entry Darshan (₹300)", subtitle: "Srivari Temple Darshan for families and groups up to six under one ticket.",
+          pills: [{ text: "₹300 / Pilgrim", tone: "gold" }, { text: "Max 6", tone: "ok" }],
+          stats: [["Capacity", "1–6", "Single ticket"], ["Ticket Fee", "₹300", "Per pilgrim"], ["Extra Laddus", "0–10", "₹50 each"], ["Release", "10:00 AM", "IST"]],
+          rules: ["Book 1 to 6 pilgrims under one single ticket.", "Hourly slots released across Morning, Afternoon & Evening.", "Aadhaar only; valid Email, 6-digit Pincode, City & State required."],
+          checklist: ["Up to 6 pilgrims: Name, Age, Gender & Aadhaar", "Standard Email, City, State & Pincode", "Optional Extra Laddus & Hundi amount", "WhatsApp number for payment QR"],
+        }));
+        else if (activeId === "spat") page.appendChild(buildSimpleChapter({
+          num: "IV", title: "Padmavathi Ammavari Temple (SPAT)", subtitle: "Special Entry Darshan slots at Tiruchanur with relaxed address requirements.",
+          pills: [{ text: "₹200 / Pilgrim", tone: "gold" }, { text: "1–6 Pilgrims", tone: "ok" }, { text: "Gate No. 3", tone: "neutral" }],
+          stats: [["Capacity", "1–6", "Per booking"], ["Ticket Fee", "₹200", "Per pilgrim"], ["Extra Laddu", "₹25", "Per laddu"], ["Reporting", "Gate No. 3", "Tiruchanur"]],
+          rules: ["Supports 1 to 6 pilgrims per ticket.", "Aadhaar only (12-digit valid).", "Email, Pincode, City & State are not mandatory for SPAT."],
+          checklist: ["Pilgrim Names, Ages & Genders", "12-digit Aadhaar per pilgrim", "Preferred Date & Time Slot (07:00–22:00)", "WhatsApp contact number"],
+        }));
+        else if (activeId === "apd") page.appendChild(buildSimpleChapter({
+          num: "V", title: "General Angapradakshinam", subtitle: "Early-morning complimentary seva with strict age, name, email & unique Aadhaar rules.",
+          pills: [{ text: "Complimentary", tone: "ok" }, { text: "Age 12+", tone: "warn" }],
+          stats: [["Capacity", "1–2", "Strict max"], ["Min Age", "12+", "No children <12"], ["Slot", "01:00 AM", "Early morning"], ["Fee", "₹0", "Free seva"]],
+          rules: ["Strictly 1–2 pilgrims, Age 12 or older.", "Unique 12-digit Aadhaar per pilgrim (no duplicates).", "Name: 2–81 letters and spaces only (no dots or digits).", "Standard email without '+' and 2–4 letter TLD (.com/.in/.org)."],
+          checklist: ["Exact Aadhaar-matching letters-only names", "Standard email (e.g. name@gmail.com)", "6-digit Indian pincode starting 1–9", "City & State (letters/spaces only)"],
+          callout: { title: "Frequent Rejection:", text: "Emails containing '+', initials with a dot ('.'), digits in a name, or anyone under age 12." },
+        }));
+        else if (activeId === "rooms") page.appendChild(buildRooms());
+        else if (activeId === "srivari") page.appendChild(buildSrivari());
+        else if (activeId === "checklist") page.appendChild(buildSimpleChapter({
+          num: "VIII", title: "Details Required & Validation Rules", subtitle: "Share these details once in the exact format below so every submission passes TTD checks cleanly. The official TTD payment QR arrives on the same WhatsApp number you share.",
+          pills: [{ text: "Same WhatsApp = Payment QR", tone: "ok" }, { text: "First-Try Pass", tone: "gold" }],
+          stats: [["Contact", "1 Number", "Receives payment QR"], ["Aadhaar", "12 digits", "Unique per pilgrim"], ["Pincode", "6 digits", "Starts 1–9"], ["Laddus", "0–10", "₹50 SED / ₹25 SPAT"]],
+          rules: [
+            "Contact Person & WhatsApp Number: Share the active 10-digit WhatsApp mobile — the official TTD payment QR/link is sent to this SAME number.",
+            "Booking Preference: Exact Service / Temple / Seva (or Room location & type; confirmed Darshan Ticket ID for Tirumala Rooms) plus Date & Slot (+ optional backup).",
+            "Address & Email (optional for SPAT): Standard email without '+' and 2–4 letter domain (e.g. name@gmail.com); City (2–50 letters), State (3–50 letters), 6-digit Pincode starting 1–9.",
+            "Pilgrim Names (APD & Rooms): 2–81 letters and spaces only — match Aadhaar, no dots or digits.",
+          ],
+          checklist: [
+            "1. Contact Person Name + Active 10-digit WhatsApp Number",
+            "2. Service / Temple / Seva + Preferred Date & Slot (+ backup)",
+            "3. Email + City, State & 6-digit Pincode (optional for SPAT)",
+            "4. For each pilgrim: Full Name, Age, Gender (Male/Female/Transgender) & unique 12-digit Aadhaar",
+            "5. Optional Add-ons: Extra Laddus (₹50 SED/Srivari · ₹25 SPAT) & Hundi Offering (₹0+)",
+          ],
+          callout: { title: "Payment Number Rule:", text: "Always provide the WhatsApp number you will keep open at release time (10:00 AM / 3:00 PM IST) — the official TTD payment QR arrives on that same number, with zero advance asked." },
+        }));
+        else if (activeId === "checker") page.appendChild(buildChecker());
+        else if (activeId === "payment") {
+          const frag = buildSimpleChapter({
+            num: "X", title: t("payTitle"), subtitle: t("paySub"),
+            pills: [{ text: t("trustTitle"), tone: "ok" }, { text: "Same WhatsApp Number", tone: "gold" }],
+            stats: [["01", "Zero Advance", "₹0 asked upfront"], ["02", "Same Number", "QR sent to your WA"], ["03", "Pay Direct", "Official TTD page"], ["04", "Confirm", "Receipt saved"]],
+            rules: t("payRules"),
+            checklist: ["Keep the SAME WhatsApp number you provided open at 10:00 AM / 3:00 PM IST", "Verify the official TTD merchant name & exact tariff before confirming UPI", "Support in English, ಕನ್ನಡ, తెలుగు, हिन्दी, मराठी, മലയാളം"],
+            callout: { title: "Zero Advance Guarantee:", text: "Never pay an advance deposit to anyone. Pay the exact official TTD tariff directly on the official TTD payment page/QR sent to your same WhatsApp number once generated." },
+          });
+          // Rich expandable FAQ accordion appended cleanly
+          const faqWrap = el("div", "px-6 sm:px-8 pb-8 space-y-4");
+          faqWrap.appendChild(makeOrnament("Frequently Asked Questions"));
+          const faqCard = el("div", "rounded-xl lux-card overflow-hidden");
+          const faqs = [
+            ["Do I need to pay any advance booking money?", "No — ₹0 advance is ever asked. You pay only after your slot/ticket is generated, directly on the official TTD payment page / verified QR."],
+            ["Which WhatsApp number receives the payment QR?", "The exact 10-digit WhatsApp number you shared with your details. Keep notifications ON during 10:00 AM / 3:00 PM IST so you don't miss the timer."],
+            ["What if my UPI app shows 'Pending'?", "Do not pay a second time. Reply on WhatsApp immediately so status is checked before the payment timer ends."],
+            ["Can I book Tirumala accommodation without a Darshan ticket?", "No — Tirumala Hill Top rooms strictly require a confirmed Darshan Ticket ID and strictly 2 pilgrims from that ticket. For standalone rooms (2–4 pilgrims, age 12+), choose Tirupati, Talakona, or Vontimitta."],
+            ["Which languages are supported?", "Full guidance is available in English, ಕನ್ನಡ (Kannada), తెలుగు (Telugu), हिन्दी (Hindi), मराठी (Marathi), and മലയാളം (Malayalam)."],
+          ];
+          faqs.forEach(([q, a], qi) => {
+            const item = el("div", "faq-item" + (qi === 0 ? " is-open" : ""));
+            const btn = el("button", "w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left transition hover:opacity-90");
+            btn.type = "button";
+            const qEl = el("span", "font-display text-sm font-semibold", q);
+            qEl.style.color = "var(--crimson)";
+            const chev = svgEl("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", class: "faq-chev shrink-0" });
+            chev.appendChild(svgEl("path", { d: "M6 9l6 6 6-6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+            chev.style.color = "var(--gold)";
+            btn.appendChild(qEl);
+            btn.appendChild(chev);
+            const bodyWrap = el("div", "faq-body");
+            const inner = el("div", "faq-body-inner");
+            const ans = el("p", "px-5 pb-4 text-xs leading-relaxed", a);
+            ans.style.color = "var(--ink-sec)";
+            inner.appendChild(ans);
+            bodyWrap.appendChild(inner);
+            btn.addEventListener("click", () => item.classList.toggle("is-open"));
+            item.appendChild(btn);
+            item.appendChild(bodyWrap);
+            faqCard.appendChild(item);
+          });
+          faqWrap.appendChild(faqCard);
+          frag.appendChild(faqWrap);
+          page.appendChild(frag);
+        }
+
+        document.querySelectorAll("[data-chapter-id]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-chapter-id") === activeId);
+        });
+        document.querySelectorAll("[data-rail-id]").forEach((pill) => {
+          const isAct = pill.getAttribute("data-rail-id") === activeId;
+          pill.classList.toggle("is-active", isAct);
+          if (isAct && typeof pill.scrollIntoView === "function") {
+            try { pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
+          }
+        });
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(() => {
+            positionIdxGlider();
+            // Gentle GPU stagger on cards inside the new folio
+            page.querySelectorAll(".lux-card").forEach((c, i) => {
+              c.classList.add("stagger-card");
+              c.style.animationDelay = Math.min(i * 35, 210) + "ms";
+            });
+          });
+        }
+        const scale = Math.max(0.08, (idx + 1) / CHAPTERS.length);
+        document.getElementById("progressBar").style.transform = "scaleX(" + scale.toFixed(4) + ")";
+        document.getElementById("pageCounter").textContent = "Folio " + CHAPTERS[idx].num + " · " + (idx + 1) + " of " + CHAPTERS.length;
+        document.getElementById("prevBtn").textContent = t("prevFolio");
+        document.getElementById("nextBtn").textContent = t("nextFolio");
+        document.getElementById("prevBtn").disabled = idx <= 0;
+        document.getElementById("nextBtn").disabled = idx >= CHAPTERS.length - 1;
+      }
+
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        activeLang = e.target.value || "en";
+        const subEl = document.getElementById("brandSubText");
+        if (subEl) subEl.textContent = t("brandSub");
+        const idxEl = document.getElementById("indexHeading");
+        if (idxEl) idxEl.textContent = t("indexLabel");
+        const mantraEl = document.getElementById("curtainMantraText");
+        if (mantraEl) mantraEl.textContent = activeLang === "en" ? "ఓం నమో వేంకటేశాయ" : String(t("brandSub")).split(" · ")[0];
+        renderChapter({ langSwitch: true });
+      });
+
+      function goTo(id) {
+        if (id === activeId) {
+          document.getElementById("mobileDrawer").classList.add("hidden");
+          return;
+        }
+        const nextIdx = CHAPTERS.findIndex((c) => c.id === id);
+        const dir = nextIdx >= lastChapterIdx ? 1 : -1;
+        activeId = id;
+        document.getElementById("mobileDrawer").classList.add("hidden");
+        renderChapter({ dir });
+        if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function fillNav(container) {
+        CHAPTERS.forEach((c) => {
+          const b = el("button", "idx-btn");
+          b.type = "button";
+          b.setAttribute("data-chapter-id", c.id);
+          const n = el("span", "font-display font-semibold w-7 shrink-0", c.num);
+          n.style.color = "var(--gold)";
+          b.appendChild(n);
+          b.appendChild(el("span", "truncate", c.title));
+          b.addEventListener("click", () => goTo(c.id));
+          container.appendChild(b);
+        });
+      }
+
+      fillNav(document.getElementById("chapterNav"));
+      fillNav(document.getElementById("mobileChapterNav"));
+
+      const mobileRail = document.getElementById("mobileFolioRail");
+      if (mobileRail) {
+        CHAPTERS.forEach((c) => {
+          const p = el("button", "rail-pill", c.num + " · " + c.title.replace("₹300 Darshan", "₹300").replace(" - Padmavathi", ""));
+          p.type = "button";
+          p.setAttribute("data-rail-id", c.id);
+          p.addEventListener("click", () => goTo(c.id));
+          mobileRail.appendChild(p);
+        });
+      }
+
+      const syncThemeIcon = (theme) => {
+        const label = theme === "ivory" ? "Sanctum" : "Ivory";
+        const iconName = theme === "ivory" ? "moon" : "sun";
+        const host = document.getElementById("themeIconHost");
+        if (host) { host.textContent = ""; host.appendChild(makeIcon(iconName, 14)); }
+        const txt = document.getElementById("themeBtnText");
+        if (txt) txt.textContent = label;
+        const mHost = document.getElementById("mobileThemeIconHost");
+        if (mHost) { mHost.textContent = ""; mHost.appendChild(makeIcon(iconName, 14)); }
+        const mTxt = document.getElementById("mobileThemeBtnText");
+        if (mTxt) mTxt.textContent = label;
+      };
+      syncThemeIcon("ivory");
+
+      const toggleTheme = () => {
+        const cur = document.documentElement.getAttribute("data-t-theme") || "ivory";
+        const next = cur === "ivory" ? "sanctum" : "ivory";
+        const apply = () => {
+          document.documentElement.setAttribute("data-t-theme", next);
+          syncThemeIcon(next);
+          positionIdxGlider();
+        };
+        if (typeof document.startViewTransition === "function") {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
+      };
+      document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+      const mThemeBtn = document.getElementById("mobileThemeBtn");
+      if (mThemeBtn) mThemeBtn.addEventListener("click", toggleTheme);
+
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("resize", () => {
+          positionIdxGlider();
+          document.querySelectorAll(".seg-track").forEach((bar) => {
+            const g = bar.querySelector(".seg-glider");
+            if (g) positionSegGlider(bar, g);
+          });
+        });
+      }
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => goTo("overview"));
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        const i = CHAPTERS.findIndex((c) => c.id === activeId);
+        if (i > 0) goTo(CHAPTERS[i - 1].id);
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        const i = CHAPTERS.findIndex((c) => c.id === activeId);
+        if (i < CHAPTERS.length - 1) goTo(CHAPTERS[i + 1].id);
+      });
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => goTo(btn.getAttribute("data-jump")));
+      });
+      document.querySelectorAll("[data-banner-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => goTo(btn.getAttribute("data-banner-jump")));
+      });
+      const closeBannerBtn = document.getElementById("closeBookingBannerBtn");
+      const bookingBanner = document.getElementById("bookingAlertBanner");
+      if (closeBannerBtn && bookingBanner) {
+        closeBannerBtn.addEventListener("click", () => bookingBanner.classList.add("hidden"));
+      }
+      const drawerEl = document.getElementById("mobileDrawer");
+      document.getElementById("drawerBtn").addEventListener("click", () => {
+        drawerEl.classList.remove("hidden");
+      });
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+        drawerEl.classList.add("hidden");
+      });
+      drawerEl.addEventListener("click", (e) => {
+        if (e.target === drawerEl) drawerEl.classList.add("hidden");
+      });
+
+      const searchInp = document.getElementById("searchInput");
+      const mSearchInp = document.getElementById("mobileSearchInput");
+      const mSearchBtn = document.getElementById("mobileSearchBtn");
+      const mSearchDrawer = document.getElementById("mobileSearchDrawer");
+      const closeMSearchBtn = document.getElementById("closeMobileSearchBtn");
+      const searchBox = document.getElementById("searchResultsBox");
+      const searchList = document.getElementById("searchResultsList");
+      const searchTitle = document.getElementById("searchResultsTitle");
+
+      const runSearch = (rawVal) => {
+        const q = String(rawVal || "").trim().toLowerCase();
+        searchList.textContent = "";
+        if (!q) { searchBox.classList.add("hidden"); return; }
+        const hits = CHAPTERS.filter((c) => (c.title + " " + c.keywords).toLowerCase().includes(q));
+        searchBox.classList.remove("hidden");
+        searchTitle.textContent = hits.length + " matching folio(s) for \"" + q + "\"";
+        hits.forEach((h) => {
+          const b = el("button", "text-left p-3 rounded-xl lux-card lux-card-hover text-xs");
+          b.type = "button";
+          const n = el("span", "font-display font-semibold mr-2", "Folio " + h.num);
+          n.style.color = "var(--gold)";
+          b.appendChild(n);
+          b.appendChild(el("span", "font-medium", h.title));
+          b.addEventListener("click", () => {
+            searchBox.classList.add("hidden");
+            if (searchInp) searchInp.value = "";
+            if (mSearchInp) mSearchInp.value = "";
+            setMobileSearchOpen(false);
+            goTo(h.id);
+          });
+          searchList.appendChild(b);
+        });
+      };
+      const setMobileSearchOpen = (open) => {
+        if (!mSearchDrawer || !mSearchBtn) return;
+        mSearchDrawer.classList.toggle("is-open", open);
+        mSearchBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && mSearchInp) setTimeout(() => mSearchInp.focus(), 80);
+      };
+
+      if (searchInp) searchInp.addEventListener("input", () => {
+        if (mSearchInp) mSearchInp.value = searchInp.value;
+        runSearch(searchInp.value);
+      });
+      if (mSearchInp) mSearchInp.addEventListener("input", () => {
+        if (searchInp) searchInp.value = mSearchInp.value;
+        runSearch(mSearchInp.value);
+      });
+      if (mSearchBtn) mSearchBtn.addEventListener("click", () => {
+        setMobileSearchOpen(!mSearchDrawer.classList.contains("is-open"));
+      });
+      if (closeMSearchBtn) closeMSearchBtn.addEventListener("click", () => {
+        setMobileSearchOpen(false);
+      });
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        if (searchInp) searchInp.value = "";
+        if (mSearchInp) mSearchInp.value = "";
+        searchBox.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          drawerEl.classList.add("hidden");
+          setMobileSearchOpen(false);
+        } else if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || "")) {
+          e.preventDefault();
+          if (window.innerWidth >= 1024 && searchInp) searchInp.focus();
+          else setMobileSearchOpen(true);
+        }
+      });
+
+      const _curtainFace = document.getElementById("curtainFaceImg");
+      const _headerFace = document.getElementById("headerFaceImg");
+      if (_curtainFace && _headerFace && _curtainFace.src) _headerFace.src = _curtainFace.src;
+
+      renderChapter();
+
+      // Heirloom Garbhagriha Sanctum Doors controller (fast 1.1s GPU slide, zero glow/residue)
+      (function initSanctumDoors() {
+        const overlay = document.getElementById("sanctumCurtain");
+        if (!overlay) return;
+        let holdTimer = 0;
+        let hideTimer = 0;
+        let fallbackTimer = 0;
+
+        function prefersReducedMotion() {
+          try {
+            return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          } catch (_) { return false; }
+        }
+        function clearTimers() {
+          clearTimeout(holdTimer);
+          clearTimeout(hideTimer);
+          clearTimeout(fallbackTimer);
+        }
+        function openDoors(instant = false) {
+          if (!instant && overlay.classList.contains("is-open")) return;
+          clearTimers();
+          if (instant || prefersReducedMotion()) {
+            overlay.classList.add("is-open", "is-done");
+            return;
+          }
+          overlay.classList.add("is-open");
+          hideTimer = setTimeout(() => {
+            overlay.classList.add("is-done");
+          }, 800);
+        }
+        function playDoors() {
+          clearTimers();
+          if (prefersReducedMotion()) { openDoors(true); return; }
+          overlay.classList.remove("is-done", "is-open");
+          void overlay.offsetWidth;
+          holdTimer = setTimeout(() => openDoors(false), 380);
+        }
+
+        overlay.addEventListener("click", () => openDoors(false));
+        overlay.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+            if (e.key === " ") e.preventDefault();
+            openDoors(false);
+          }
+        });
+        const replayBtn = document.getElementById("replayCurtainBtn");
+        if (replayBtn) replayBtn.addEventListener("click", playDoors);
+        const mDoorsBtn = document.getElementById("mobileDoorsBtn");
+        if (mDoorsBtn) mDoorsBtn.addEventListener("click", () => {
+          const dr = document.getElementById("mobileDrawer");
+          if (dr) dr.classList.add("hidden");
+          playDoors();
+        });
+
+        if (document.readyState === "complete") {
+          playDoors();
+        } else {
+          window.addEventListener("load", playDoors, { once: true });
+          fallbackTimer = setTimeout(() => {
+            if (!overlay.classList.contains("is-open")) openDoors(false);
+          }, 1400);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
