@@ -3045,6 +3045,9 @@
         frag.appendChild(buildCoverHero());
         const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-7");
 
+        // Animated Upcoming Releases Poster Carousel (first element on Overview)
+        body.appendChild(buildReleasePosterCarousel());
+
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         U().kpisOverview.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
         body.appendChild(stats);
@@ -3054,9 +3057,6 @@
 
         // Live IST Upcoming Booking Release Countdown Board
         body.appendChild(buildReleaseTimerBoard());
-
-        // Animated Upcoming Releases Poster Carousel (6 release posters)
-        body.appendChild(buildReleasePosterCarousel());
 
         body.appendChild(makeOrnament(t("dirLabel")));
 
@@ -4085,7 +4085,7 @@
         board.setAttribute("aria-label", "Upcoming TTD Release Posters");
 
         let activeIndex = 0;
-        let intervalMs = 3500;
+        const intervalMs = 3000;
         let isPlaying = true;
         let isHoverPaused = false;
         let isLightboxOpen = false;
@@ -4111,21 +4111,6 @@
         head.appendChild(hl);
 
         const controls = el("div", "rp-controls");
-        const speedSeg = el("div", "rp-seg");
-        speedSeg.setAttribute("role", "group");
-        speedSeg.setAttribute("aria-label", "Auto-slide speed");
-        const speedBtns = [3000, 3500, 4000].map((ms) => {
-          const b = el("button", "rp-seg-btn" + (ms === intervalMs ? " is-active" : ""), (ms / 1000) + "s");
-          b.type = "button";
-          b.addEventListener("click", () => {
-            intervalMs = ms;
-            speedBtns.forEach(({ ms: m, el: btn }) => btn.classList.toggle("is-active", m === ms));
-            restartTimer();
-          });
-          speedSeg.appendChild(b);
-          return { ms, el: b };
-        });
-
         const playBtn = el("button", "rp-play-btn");
         playBtn.type = "button";
         const playIcon = el("span", "", "❚❚");
@@ -4144,7 +4129,6 @@
         modeSeg.appendChild(modeSliderBtn);
         modeSeg.appendChild(modeGridBtn);
 
-        controls.appendChild(speedSeg);
         controls.appendChild(playBtn);
         controls.appendChild(modeSeg);
         head.appendChild(controls);
@@ -4195,8 +4179,6 @@
         const dockWrap = el("div", "rp-dock-wrap");
         const dockHead = el("div", "rp-dock-head");
         dockHead.appendChild(el("span", "", "All 6 upcoming releases"));
-        const timerReadout = el("span", "rp-dock-timer", "Auto: 3.5s");
-        dockHead.appendChild(timerReadout);
         const dock = el("div", "rp-dock");
         dockWrap.appendChild(dockHead);
         dockWrap.appendChild(dock);
@@ -4329,9 +4311,6 @@
             progFill.style.animationDuration = intervalMs + "ms";
             progFill.classList.add("is-running");
             slideTimer = setTimeout(() => goToPoster(activeIndex + 1), intervalMs);
-            timerReadout.textContent = "Auto: " + (intervalMs / 1000) + "s";
-          } else {
-            timerReadout.textContent = "Paused";
           }
         }
 
@@ -4373,15 +4352,30 @@
           restartTimer();
         });
 
-        sliderWrap.addEventListener("pointerenter", (e) => {
+        stage.addEventListener("pointerover", (e) => {
           if (e.pointerType && e.pointerType !== "mouse") return;
-          isHoverPaused = true;
-          restartTimer();
+          const cardHit = e.target && e.target.closest ? e.target.closest(".rp-card") : null;
+          if (!cardHit || !stage.contains(cardHit)) return;
+          if (!isHoverPaused) {
+            isHoverPaused = true;
+            restartTimer();
+          }
         });
-        sliderWrap.addEventListener("pointerleave", (e) => {
+        stage.addEventListener("pointerout", (e) => {
           if (e.pointerType && e.pointerType !== "mouse") return;
-          isHoverPaused = false;
-          restartTimer();
+          const nextHit = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".rp-card") : null;
+          if (nextHit && stage.contains(nextHit)) return;
+          if (isHoverPaused) {
+            isHoverPaused = false;
+            restartTimer();
+          }
+        });
+        stage.addEventListener("pointerleave", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          if (isHoverPaused) {
+            isHoverPaused = false;
+            restartTimer();
+          }
         });
 
         stage.addEventListener("pointerdown", (e) => {
