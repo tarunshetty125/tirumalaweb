@@ -1544,6 +1544,481 @@
       .rt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; }
       .rt-card { padding: 9px 10px; }
     }
+
+    /* Animated Upcoming Releases Poster Carousel */
+    .rp-board {
+      border-radius: 18px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      overflow: hidden;
+      box-shadow: 0 16px 36px -22px rgba(24, 6, 8, 0.36);
+    }
+    .rp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      background: var(--paper-soft);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .rp-head-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rp-kicker {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .rp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rp-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper);
+    }
+    .rp-seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-mut);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .rp-seg-btn:hover { color: var(--ink); }
+    .rp-seg-btn.is-active {
+      background: var(--gold-foil);
+      color: #1F120A;
+    }
+    .rp-play-btn {
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 160ms ease;
+    }
+    .rp-play-btn:hover { background: var(--gold-soft); }
+    .rp-stage-wrap {
+      position: relative;
+      padding: 12px 10px 6px;
+      background:
+        radial-gradient(ellipse 65% 65% at 50% 45%, var(--gold-soft), transparent 74%),
+        var(--paper);
+    }
+    .rp-stage {
+      position: relative;
+      height: 368px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .rp-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 232px;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 1.5px solid var(--gold-line-hi);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper-elev);
+      cursor: pointer;
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition:
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 520ms ease,
+        filter 520ms ease;
+    }
+    .rp-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .rp-card[data-pos="0"] {
+      z-index: 30;
+      opacity: 1;
+      transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+      border-color: var(--gold-foil);
+      box-shadow: 0 22px 44px -18px rgba(24, 6, 8, 0.56), 0 0 0 1px rgba(200, 155, 60, 0.4);
+      filter: brightness(1);
+    }
+    .rp-card[data-pos="-1"] {
+      z-index: 20;
+      opacity: 0.72;
+      transform: translate(-50%, -50%) translate3d(-64%, 0, 0) scale(0.82);
+      box-shadow: 0 14px 30px -18px rgba(24, 6, 8, 0.42);
+      filter: brightness(0.86);
+    }
+    .rp-card[data-pos="1"] {
+      z-index: 20;
+      opacity: 0.72;
+      transform: translate(-50%, -50%) translate3d(64%, 0, 0) scale(0.82);
+      box-shadow: 0 14px 30px -18px rgba(24, 6, 8, 0.42);
+      filter: brightness(0.86);
+    }
+    .rp-card[data-pos="-2"] {
+      z-index: 10;
+      opacity: 0;
+      transform: translate(-50%, -50%) translate3d(-118%, 0, 0) scale(0.68);
+      pointer-events: none;
+    }
+    .rp-card[data-pos="2"] {
+      z-index: 10;
+      opacity: 0;
+      transform: translate(-50%, -50%) translate3d(118%, 0, 0) scale(0.68);
+      pointer-events: none;
+    }
+    .rp-card[data-pos="hidden"] {
+      z-index: 1;
+      opacity: 0;
+      transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.6);
+      pointer-events: none;
+    }
+    .rp-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      color: var(--crimson);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.42);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+    .rp-nav:hover { background: var(--gold-soft); }
+    .rp-nav-prev { left: 10px; }
+    .rp-nav-next { right: 10px; }
+    .rp-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--gold-line);
+      background: var(--paper-elev);
+    }
+    .rp-meta-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .rp-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-line-hi);
+    }
+    .rp-active-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rp-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rp-badge-ok { color: var(--ok); background: var(--ok-bg); border: 1px solid rgba(25, 94, 54, 0.28); }
+    .rp-badge-warn { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(168, 102, 18, 0.30); }
+    .rp-active-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--ink-sec);
+    }
+    .rp-zoom-btn {
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease;
+    }
+    .rp-zoom-btn:hover { background: var(--gold-soft); }
+    .rp-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--gold-soft);
+      overflow: hidden;
+    }
+    @keyframes rpProgressFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .rp-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-foil));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .rp-progress-fill.is-running {
+      animation-name: rpProgressFill;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+    .rp-dock-wrap {
+      padding: 10px 14px 12px;
+      background: var(--paper-soft);
+      border-top: 1px solid var(--gold-line);
+    }
+    .rp-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--ink-mut);
+    }
+    .rp-dock-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .rp-dock {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rp-thumb {
+      text-align: left;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-line);
+      background: var(--paper-elev);
+      cursor: pointer;
+      opacity: 0.78;
+      min-width: 0;
+      transition: opacity 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .rp-thumb:hover { opacity: 1; transform: translateY(-1px); }
+    .rp-thumb.is-active {
+      opacity: 1;
+      border: 2px solid var(--gold-foil);
+      box-shadow: 0 0 0 1px var(--gold-soft);
+    }
+    .rp-thumb-img {
+      aspect-ratio: 3 / 4;
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--paper);
+      margin-bottom: 4px;
+    }
+    .rp-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rp-thumb-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rp-thumb-dt {
+      font-size: 10px;
+      color: var(--ink-mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+      background: var(--paper);
+    }
+    @keyframes rpFadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .rp-gcard {
+      text-align: left;
+      padding: 0;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--gold-line);
+      background: var(--paper-elev);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      animation: rpFadeUp 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .rp-gcard:hover { border-color: var(--gold-foil); transform: translateY(-2px); }
+    .rp-gcard-img { aspect-ratio: 3 / 4; width: 100%; overflow: hidden; background: var(--paper); }
+    .rp-gcard-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rp-gcard-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .rp-gcard-t { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .rp-gcard-d { font-size: 11px; color: var(--ink-mut); }
+    .rp-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(12, 5, 6, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .rp-lb.hidden { display: none; }
+    .rp-lb-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.72);
+    }
+    .rp-lb-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper-elev);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rp-lb-media {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+    .rp-lb-media img {
+      width: 100%;
+      max-height: 68dvh;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .rp-lb-foot {
+      flex-shrink: 0;
+      padding: 11px 14px;
+      border-top: 1px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rp-lb-navs { display: flex; gap: 6px; flex-shrink: 0; }
+    .rp-lb-navbtn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-line-hi);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .rp-stage { height: 432px; }
+      .rp-card { width: 274px; }
+      .rp-card[data-pos="-1"] { transform: translate(-50%, -50%) translate3d(-86%, 0, 0) scale(0.84); }
+      .rp-card[data-pos="1"] { transform: translate(-50%, -50%) translate3d(86%, 0, 0) scale(0.84); }
+      .rp-card[data-pos="-2"] {
+        opacity: 0.36;
+        transform: translate(-50%, -50%) translate3d(-154%, 0, 0) scale(0.69);
+        filter: brightness(0.72);
+        pointer-events: auto;
+      }
+      .rp-card[data-pos="2"] {
+        opacity: 0.36;
+        transform: translate(-50%, -50%) translate3d(154%, 0, 0) scale(0.69);
+        filter: brightness(0.72);
+        pointer-events: auto;
+      }
+      .rp-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 639px) {
+      .rp-head { padding: 10px 12px; gap: 8px; }
+      .rp-controls { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: nowrap; }
+      .rp-seg-btn { padding: 4px 7px; font-size: 10.5px; }
+      .rp-play-btn { padding: 4px 8px; font-size: 10.5px; gap: 4px; white-space: nowrap; }
+      .rp-stage-wrap { padding: 10px 6px 4px; }
+      .rp-stage { height: clamp(296px, 84vw, 356px); }
+      .rp-card { width: clamp(198px, 60vw, 244px); border-radius: 12px; }
+      .rp-card[data-pos="-1"] { transform: translate(-50%, -50%) translate3d(-58%, 0, 0) scale(0.8); }
+      .rp-card[data-pos="1"] { transform: translate(-50%, -50%) translate3d(58%, 0, 0) scale(0.8); }
+      .rp-nav { width: 32px; height: 32px; font-size: 18px; opacity: 0.92; backdrop-filter: blur(4px); }
+      .rp-nav-prev { left: 4px; }
+      .rp-nav-next { right: 4px; }
+      .rp-meta-bar { padding: 10px 12px; gap: 8px; }
+      .rp-active-title { font-size: 14px; }
+      .rp-active-sub { font-size: 11.5px; line-height: 1.35; }
+      .rp-zoom-btn { width: 100%; text-align: center; padding: 8px 12px; }
+      .rp-dock-wrap { padding: 9px 10px 10px; }
+      .rp-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .rp-thumb { padding: 3px; border-radius: 9px; }
+      .rp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px; }
+      .rp-gcard-body { padding: 8px 9px 9px; }
+      .rp-lb { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+      .rp-lb-foot { padding: 10px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rp-card, .rp-gcard, .rp-progress-fill { transition: none; animation: none; }
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -2580,6 +3055,9 @@
         // Live IST Upcoming Booking Release Countdown Board
         body.appendChild(buildReleaseTimerBoard());
 
+        // Animated Upcoming Releases Poster Carousel (6 release posters)
+        body.appendChild(buildReleasePosterCarousel());
+
         body.appendChild(makeOrnament(t("dirLabel")));
 
         const grid = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4");
@@ -3486,6 +3964,496 @@
         return board;
       }
 
+      const RELEASE_POSTERS = [
+        {
+          src: "assets/releases/01-srivari-seva-feb-2027.webp",
+          title: "Srivari Seva (Free) – Feb 2027",
+          shortLabel: "Srivari Seva",
+          shortDate: "28 Dec",
+          release: "28 Dec 2026 · 11:00 AM IST",
+          status: "Confirmed",
+          note: "Official TTD notice • General, Navaneeta & Parakamani",
+        },
+        {
+          src: "assets/releases/02-arjitha-seva-apr-2027.webp",
+          title: "Srivari Arjitha Seva – Apr 2027",
+          shortLabel: "Arjitha Seva",
+          shortDate: "22 Jan",
+          release: "22 Jan 2027 · 10:00 AM IST",
+          status: "Expected",
+          note: "Pending mid-Jan notice • Kalyanotsavam, Unjal & more",
+        },
+        {
+          src: "assets/releases/03-angapradakshinam-apr-2027.webp",
+          title: "Angapradakshinam – Apr 2027",
+          shortLabel: "Angapradakshinam",
+          shortDate: "23 Jan",
+          release: "23 Jan 2027 · 10:00 AM IST",
+          status: "Expected",
+          note: "Pending mid-Jan notice • Free Seva (₹0) • Vaikuntam-1",
+        },
+        {
+          src: "assets/releases/04-sed-300-apr-2027.webp",
+          title: "Special Entry Darshan (₹300) – Apr 2027",
+          shortLabel: "SED ₹300",
+          shortDate: "24 Jan",
+          release: "24 Jan 2027 · 10:00 AM IST",
+          status: "Expected",
+          note: "Pending mid-Jan notice • Max 6 pilgrims • 1 Free Laddu",
+        },
+        {
+          src: "assets/releases/05-accommodation-apr-2027.webp",
+          title: "Accommodation (Rooms) – Apr 2027",
+          shortLabel: "Rooms",
+          shortDate: "24 Jan",
+          release: "24 Jan 2027 · 3:00 PM IST",
+          status: "Expected",
+          note: "Pending mid-Jan notice • Tirumala & Tirupati • D-1 / D",
+        },
+        {
+          src: "assets/releases/06-divyaanugraha-homam-feb-2027.webp",
+          title: "Divyaanugraha Homam – Feb 2027",
+          shortLabel: "Homam",
+          shortDate: "25 Jan",
+          release: "25 Jan 2027 · 10:00 AM IST",
+          status: "Confirmed",
+          note: "₹1,600 per couple • Includes ₹300 SED • Alipiri SGPS",
+        },
+      ];
+
+      let stopActivePosterCarousel = null;
+
+      function ensurePosterLightbox() {
+        let lb = document.getElementById("rpLightbox");
+        if (lb) return lb;
+        lb = el("div", "rp-lb hidden");
+        lb.id = "rpLightbox";
+        lb.setAttribute("role", "dialog");
+        lb.setAttribute("aria-modal", "true");
+        lb.setAttribute("aria-label", "Full poster preview");
+
+        const dialog = el("div", "rp-lb-dialog");
+        const closeBtn = el("button", "rp-lb-close", "✕");
+        closeBtn.type = "button";
+        closeBtn.id = "rpLbClose";
+        closeBtn.setAttribute("aria-label", "Close preview");
+
+        const media = el("div", "rp-lb-media");
+        const img = document.createElement("img");
+        img.id = "rpLbImg";
+        img.alt = "";
+        media.appendChild(img);
+
+        const foot = el("div", "rp-lb-foot");
+        const info = el("div", "min-w-0");
+        const top = el("div", "flex flex-wrap items-center gap-1.5");
+        const tEl = el("div", "rp-active-title", "");
+        tEl.id = "rpLbTitle";
+        const bEl = el("span", "rp-badge rp-badge-ok", "");
+        bEl.id = "rpLbBadge";
+        top.appendChild(tEl);
+        top.appendChild(bEl);
+        const sEl = el("div", "rp-active-sub", "");
+        sEl.id = "rpLbSub";
+        info.appendChild(top);
+        info.appendChild(sEl);
+
+        const navs = el("div", "rp-lb-navs");
+        const pBtn = el("button", "rp-lb-navbtn", "‹");
+        pBtn.type = "button";
+        pBtn.id = "rpLbPrev";
+        pBtn.setAttribute("aria-label", "Previous poster");
+        const nBtn = el("button", "rp-lb-navbtn", "›");
+        nBtn.type = "button";
+        nBtn.id = "rpLbNext";
+        nBtn.setAttribute("aria-label", "Next poster");
+        navs.appendChild(pBtn);
+        navs.appendChild(nBtn);
+
+        foot.appendChild(info);
+        foot.appendChild(navs);
+        dialog.appendChild(closeBtn);
+        dialog.appendChild(media);
+        dialog.appendChild(foot);
+        lb.appendChild(dialog);
+        document.body.appendChild(lb);
+        return lb;
+      }
+
+      function buildReleasePosterCarousel() {
+        const board = el("section", "rp-board");
+        board.setAttribute("aria-label", "Upcoming TTD Release Posters");
+
+        let activeIndex = 0;
+        let intervalMs = 3500;
+        let isPlaying = true;
+        let isHoverPaused = false;
+        let isLightboxOpen = false;
+        let viewMode = "slider";
+        let slideTimer = null;
+        let dragStartX = null;
+        let dragStartY = null;
+        let didSwipe = false;
+
+        const badgeClass = (status) => status === "Confirmed" ? "rp-badge rp-badge-ok" : "rp-badge rp-badge-warn";
+        const circularOffset = (idx, center, total) => {
+          let diff = idx - center;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+          return diff;
+        };
+
+        // Header
+        const head = el("div", "rp-head");
+        const hl = el("div", "rp-head-l");
+        hl.appendChild(el("span", "pf-live-dot"));
+        hl.appendChild(el("span", "rp-kicker", "Upcoming Release Posters"));
+        head.appendChild(hl);
+
+        const controls = el("div", "rp-controls");
+        const speedSeg = el("div", "rp-seg");
+        speedSeg.setAttribute("role", "group");
+        speedSeg.setAttribute("aria-label", "Auto-slide speed");
+        const speedBtns = [3000, 3500, 4000].map((ms) => {
+          const b = el("button", "rp-seg-btn" + (ms === intervalMs ? " is-active" : ""), (ms / 1000) + "s");
+          b.type = "button";
+          b.addEventListener("click", () => {
+            intervalMs = ms;
+            speedBtns.forEach(({ ms: m, el: btn }) => btn.classList.toggle("is-active", m === ms));
+            restartTimer();
+          });
+          speedSeg.appendChild(b);
+          return { ms, el: b };
+        });
+
+        const playBtn = el("button", "rp-play-btn");
+        playBtn.type = "button";
+        const playIcon = el("span", "", "❚❚");
+        const playLabel = el("span", "", "Pause");
+        playBtn.appendChild(playIcon);
+        playBtn.appendChild(playLabel);
+        playBtn.setAttribute("aria-label", "Pause auto-slide");
+
+        const modeSeg = el("div", "rp-seg");
+        modeSeg.setAttribute("role", "group");
+        modeSeg.setAttribute("aria-label", "Poster view mode");
+        const modeSliderBtn = el("button", "rp-seg-btn is-active", "Slider");
+        modeSliderBtn.type = "button";
+        const modeGridBtn = el("button", "rp-seg-btn", "All 6");
+        modeGridBtn.type = "button";
+        modeSeg.appendChild(modeSliderBtn);
+        modeSeg.appendChild(modeGridBtn);
+
+        controls.appendChild(speedSeg);
+        controls.appendChild(playBtn);
+        controls.appendChild(modeSeg);
+        head.appendChild(controls);
+        board.appendChild(head);
+
+        // Slider container
+        const sliderWrap = el("div", "");
+        const stageWrap = el("div", "rp-stage-wrap");
+        const prevBtn = el("button", "rp-nav rp-nav-prev", "‹");
+        prevBtn.type = "button";
+        prevBtn.setAttribute("aria-label", "Previous release poster");
+        const nextBtn = el("button", "rp-nav rp-nav-next", "›");
+        nextBtn.type = "button";
+        nextBtn.setAttribute("aria-label", "Next release poster");
+        const stage = el("div", "rp-stage");
+        stage.setAttribute("aria-live", "polite");
+        stageWrap.appendChild(prevBtn);
+        stageWrap.appendChild(nextBtn);
+        stageWrap.appendChild(stage);
+        sliderWrap.appendChild(stageWrap);
+
+        // Meta bar
+        const metaBar = el("div", "rp-meta-bar");
+        const metaLeft = el("div", "min-w-0");
+        const metaTop = el("div", "rp-meta-top");
+        const countEl = el("span", "rp-count", "1 / " + RELEASE_POSTERS.length);
+        const titleEl = el("span", "rp-active-title", "");
+        const statusEl = el("span", "rp-badge rp-badge-ok", "");
+        metaTop.appendChild(countEl);
+        metaTop.appendChild(titleEl);
+        metaTop.appendChild(statusEl);
+        const subEl = el("div", "rp-active-sub", "");
+        metaLeft.appendChild(metaTop);
+        metaLeft.appendChild(subEl);
+        const zoomBtn = el("button", "rp-zoom-btn", "View full poster");
+        zoomBtn.type = "button";
+        metaBar.appendChild(metaLeft);
+        metaBar.appendChild(zoomBtn);
+        sliderWrap.appendChild(metaBar);
+
+        // Progress bar
+        const progTrack = el("div", "rp-progress-track");
+        const progFill = el("div", "rp-progress-fill");
+        progTrack.appendChild(progFill);
+        sliderWrap.appendChild(progTrack);
+
+        // All 6 thumbnail dock
+        const dockWrap = el("div", "rp-dock-wrap");
+        const dockHead = el("div", "rp-dock-head");
+        dockHead.appendChild(el("span", "", "All 6 upcoming releases"));
+        const timerReadout = el("span", "rp-dock-timer", "Auto: 3.5s");
+        dockHead.appendChild(timerReadout);
+        const dock = el("div", "rp-dock");
+        dockWrap.appendChild(dockHead);
+        dockWrap.appendChild(dock);
+        sliderWrap.appendChild(dockWrap);
+        board.appendChild(sliderWrap);
+
+        // All 6 grid view
+        const grid = el("div", "rp-grid hidden");
+        board.appendChild(grid);
+
+        const cardEls = [];
+        const thumbEls = [];
+
+        // Lightbox hooks
+        const lb = ensurePosterLightbox();
+        const lbImg = document.getElementById("rpLbImg");
+        const lbTitle = document.getElementById("rpLbTitle");
+        const lbBadge = document.getElementById("rpLbBadge");
+        const lbSub = document.getElementById("rpLbSub");
+        const lbClose = document.getElementById("rpLbClose");
+        const lbPrev = document.getElementById("rpLbPrev");
+        const lbNext = document.getElementById("rpLbNext");
+
+        function syncLightbox() {
+          const p = RELEASE_POSTERS[activeIndex];
+          lbImg.src = p.src;
+          lbImg.alt = p.title;
+          lbTitle.textContent = p.title;
+          lbBadge.textContent = p.status;
+          lbBadge.className = badgeClass(p.status);
+          lbSub.textContent = p.release + "  •  " + p.note;
+        }
+
+        function openLightbox(idx) {
+          activeIndex = idx;
+          isLightboxOpen = true;
+          render();
+          syncLightbox();
+          lb.classList.remove("hidden");
+          restartTimer();
+        }
+
+        function closeLightbox() {
+          isLightboxOpen = false;
+          lb.classList.add("hidden");
+          restartTimer();
+        }
+
+        RELEASE_POSTERS.forEach((p, idx) => {
+          const card = el("button", "rp-card");
+          card.type = "button";
+          card.setAttribute("aria-label", p.title);
+          const img = document.createElement("img");
+          img.src = p.src;
+          img.alt = p.title;
+          img.draggable = false;
+          img.loading = idx < 3 ? "eager" : "lazy";
+          img.decoding = "async";
+          card.appendChild(img);
+          card.addEventListener("click", () => {
+            if (didSwipe) { didSwipe = false; return; }
+            if (idx === activeIndex) openLightbox(idx);
+            else goToPoster(idx);
+          });
+          stage.appendChild(card);
+          cardEls.push(card);
+
+          const thumb = el("button", "rp-thumb");
+          thumb.type = "button";
+          const tWrap = el("div", "rp-thumb-img");
+          const tImg = document.createElement("img");
+          tImg.src = p.src;
+          tImg.alt = p.shortLabel;
+          tImg.loading = "lazy";
+          tImg.decoding = "async";
+          tImg.draggable = false;
+          tWrap.appendChild(tImg);
+          thumb.appendChild(tWrap);
+          thumb.appendChild(el("div", "rp-thumb-lbl", p.shortLabel));
+          thumb.appendChild(el("div", "rp-thumb-dt", p.shortDate));
+          thumb.addEventListener("click", () => goToPoster(idx));
+          dock.appendChild(thumb);
+          thumbEls.push(thumb);
+
+          const gCard = el("button", "rp-gcard");
+          gCard.type = "button";
+          gCard.style.animationDelay = (idx * 65) + "ms";
+          const gWrap = el("div", "rp-gcard-img");
+          const gImg = document.createElement("img");
+          gImg.src = p.src;
+          gImg.alt = p.title;
+          gImg.loading = "lazy";
+          gImg.decoding = "async";
+          gWrap.appendChild(gImg);
+          const gBody = el("div", "rp-gcard-body");
+          gBody.appendChild(el("div", "rp-gcard-t", p.shortLabel));
+          gBody.appendChild(el("div", "rp-gcard-d", p.release));
+          const gPillWrap = el("div", "pt-0.5");
+          gPillWrap.appendChild(el("span", badgeClass(p.status), p.status));
+          gBody.appendChild(gPillWrap);
+          gCard.appendChild(gWrap);
+          gCard.appendChild(gBody);
+          gCard.addEventListener("click", () => openLightbox(idx));
+          grid.appendChild(gCard);
+        });
+
+        function render() {
+          const n = RELEASE_POSTERS.length;
+          cardEls.forEach((elNode, idx) => {
+            const off = circularOffset(idx, activeIndex, n);
+            elNode.setAttribute("data-pos", (off >= -2 && off <= 2) ? String(off) : "hidden");
+            elNode.setAttribute("aria-current", idx === activeIndex ? "true" : "false");
+          });
+          thumbEls.forEach((tNode, idx) => tNode.classList.toggle("is-active", idx === activeIndex));
+          const cur = RELEASE_POSTERS[activeIndex];
+          countEl.textContent = (activeIndex + 1) + " / " + n;
+          titleEl.textContent = cur.title;
+          statusEl.textContent = cur.status;
+          statusEl.className = badgeClass(cur.status);
+          subEl.textContent = "Release: " + cur.release + "  •  " + cur.note;
+        }
+
+        function restartTimer() {
+          clearTimeout(slideTimer);
+          progFill.classList.remove("is-running");
+          void progFill.offsetWidth;
+          const isReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          const run = isPlaying && !isHoverPaused && !isLightboxOpen && viewMode === "slider" && !isReducedMotion;
+          if (run) {
+            progFill.style.animationDuration = intervalMs + "ms";
+            progFill.classList.add("is-running");
+            slideTimer = setTimeout(() => goToPoster(activeIndex + 1), intervalMs);
+            timerReadout.textContent = "Auto: " + (intervalMs / 1000) + "s";
+          } else {
+            timerReadout.textContent = "Paused";
+          }
+        }
+
+        function goToPoster(idx) {
+          activeIndex = (idx + RELEASE_POSTERS.length) % RELEASE_POSTERS.length;
+          render();
+          if (isLightboxOpen) syncLightbox();
+          restartTimer();
+        }
+
+        const onPrev = () => goToPoster(activeIndex - 1);
+        const onNext = () => goToPoster(activeIndex + 1);
+        prevBtn.addEventListener("click", onPrev);
+        nextBtn.addEventListener("click", onNext);
+        zoomBtn.addEventListener("click", () => openLightbox(activeIndex));
+
+        playBtn.addEventListener("click", () => {
+          isPlaying = !isPlaying;
+          playIcon.textContent = isPlaying ? "❚❚" : "▶";
+          playLabel.textContent = isPlaying ? "Pause" : "Play";
+          playBtn.setAttribute("aria-label", isPlaying ? "Pause auto-slide" : "Resume auto-slide");
+          restartTimer();
+        });
+
+        modeSliderBtn.addEventListener("click", () => {
+          viewMode = "slider";
+          modeSliderBtn.classList.add("is-active");
+          modeGridBtn.classList.remove("is-active");
+          sliderWrap.classList.remove("hidden");
+          grid.classList.add("hidden");
+          restartTimer();
+        });
+        modeGridBtn.addEventListener("click", () => {
+          viewMode = "grid";
+          modeGridBtn.classList.add("is-active");
+          modeSliderBtn.classList.remove("is-active");
+          sliderWrap.classList.add("hidden");
+          grid.classList.remove("hidden");
+          restartTimer();
+        });
+
+        sliderWrap.addEventListener("pointerenter", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          isHoverPaused = true;
+          restartTimer();
+        });
+        sliderWrap.addEventListener("pointerleave", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          isHoverPaused = false;
+          restartTimer();
+        });
+
+        stage.addEventListener("pointerdown", (e) => {
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          didSwipe = false;
+        });
+        stage.addEventListener("pointerup", (e) => {
+          if (dragStartX === null) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - (dragStartY === null ? e.clientY : dragStartY);
+          dragStartX = null;
+          dragStartY = null;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            didSwipe = true;
+            goToPoster(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        });
+        stage.addEventListener("pointercancel", () => {
+          dragStartX = null;
+          dragStartY = null;
+        });
+
+        let lbDragX = null;
+        let lbDragY = null;
+        const onLbPointerDown = (e) => { lbDragX = e.clientX; lbDragY = e.clientY; };
+        const onLbPointerUp = (e) => {
+          if (lbDragX === null) return;
+          const dx = e.clientX - lbDragX;
+          const dy = e.clientY - (lbDragY === null ? e.clientY : lbDragY);
+          lbDragX = null;
+          lbDragY = null;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            goToPoster(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        };
+        const lbMedia = lb.querySelector(".rp-lb-media");
+        if (lbMedia) {
+          lbMedia.addEventListener("pointerdown", onLbPointerDown);
+          lbMedia.addEventListener("pointerup", onLbPointerUp);
+        }
+
+        const onLbBackdrop = (e) => { if (e.target === lb) closeLightbox(); };
+        const onKeydown = (e) => {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+          if (e.key === "ArrowRight") goToPoster(activeIndex + 1);
+          else if (e.key === "ArrowLeft") goToPoster(activeIndex - 1);
+          else if (e.key === "Escape" && isLightboxOpen) closeLightbox();
+        };
+        lbClose.onclick = closeLightbox;
+        lbPrev.onclick = onPrev;
+        lbNext.onclick = onNext;
+        lb.addEventListener("click", onLbBackdrop);
+        window.addEventListener("keydown", onKeydown);
+
+        stopActivePosterCarousel = () => {
+          clearTimeout(slideTimer);
+          lb.classList.add("hidden");
+          if (lbMedia) {
+            lbMedia.removeEventListener("pointerdown", onLbPointerDown);
+            lbMedia.removeEventListener("pointerup", onLbPointerUp);
+          }
+          lb.removeEventListener("click", onLbBackdrop);
+          window.removeEventListener("keydown", onKeydown);
+        };
+
+        render();
+        restartTimer();
+        return board;
+      }
+
       function renderChapter({ dir = 1, langSwitch = false } = {}) {
         if (typeof stopActivePaymentFlow === "function") {
           stopActivePaymentFlow();
@@ -3494,6 +4462,10 @@
         if (typeof stopActiveReleaseTimer === "function") {
           stopActiveReleaseTimer();
           stopActiveReleaseTimer = null;
+        }
+        if (typeof stopActivePosterCarousel === "function") {
+          stopActivePosterCarousel();
+          stopActivePosterCarousel = null;
         }
         const page = document.getElementById("chapterPage");
         const idx = CHAPTERS.findIndex((c) => c.id === activeId);
