@@ -3042,11 +3042,16 @@
 
       function buildOverview() {
         const frag = document.createDocumentFragment();
-        frag.appendChild(buildCoverHero());
-        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-7");
 
-        // Animated Upcoming Releases Poster Carousel (first element on Overview)
-        body.appendChild(buildReleasePosterCarousel());
+        // Animated Upcoming Releases Poster Carousel (first section on Overview)
+        const posterTop = el("div", "p-3.5 sm:p-8");
+        posterTop.appendChild(buildReleasePosterCarousel());
+        frag.appendChild(posterTop);
+
+        // Pilgrim Grantham hero placed below the sliding banners
+        frag.appendChild(buildCoverHero());
+
+        const body = el("div", "p-3.5 sm:p-8 space-y-5 sm:space-y-7");
 
         const stats = el("div", "grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5");
         U().kpisOverview.forEach(([l, v, c]) => stats.appendChild(makeMetric(l, v, c)));
