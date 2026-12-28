@@ -1473,7 +1473,7 @@
     }
     .rt-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       padding: 12px 14px;
     }
@@ -1493,7 +1493,7 @@
       box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.25);
     }
     .rt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .rt-card-time { font-size: 10.5px; font-weight: 700; color: var(--crimson); }
+    .rt-card-time { font-size: 10.5px; font-weight: 700; color: var(--crimson); white-space: nowrap; }
     .rt-badge-next {
       font-size: 8.5px;
       font-weight: 700;
@@ -3728,114 +3728,128 @@
         glider.style.transform = "translate3d(" + activeBtn.offsetLeft + "px," + activeBtn.offsetTop + "px,0)";
       }
 
-      // Verified March 2027 TTD quota dates (December 2026 IST releases — no e-DIP)
+      // Feb 2027 (Srivari Seva & Homam) & expected April 2027 TTD quota dates (IST — no e-DIP)
       const RELEASE_EVENTS = [
-        { id: "arjitha", iso: "2026-12-22T10:00:00+05:30", dateShort: "22 Dec · 10 AM" },
-        { id: "apd", iso: "2026-12-23T10:00:00+05:30", dateShort: "23 Dec · 10 AM" },
-        { id: "sed", iso: "2026-12-24T10:00:00+05:30", dateShort: "24 Dec · 10 AM" },
-        { id: "srivari", iso: null, dateShort: "TBA" },
+        { id: "srivari", chapterId: "srivari", iso: "2026-12-28T11:00:00+05:30", dateShort: "28 Dec · 11 AM" },
+        { id: "arjitha", chapterId: "arjitha", iso: "2027-01-22T10:00:00+05:30", dateShort: "22 Jan · 10 AM" },
+        { id: "apd", chapterId: "apd", iso: "2027-01-23T10:00:00+05:30", dateShort: "23 Jan · 10 AM" },
+        { id: "sed", chapterId: "sed", iso: "2027-01-24T10:00:00+05:30", dateShort: "24 Jan · 10 AM" },
+        { id: "rooms", chapterId: "rooms", iso: "2027-01-24T15:00:00+05:30", dateShort: "24 Jan · 3 PM" },
+        { id: "homam", chapterId: "arjitha", iso: "2027-01-25T10:00:00+05:30", dateShort: "25 Jan · 10 AM" },
       ];
 
       const RELEASE_TIMER_COPY = {
         en: {
-          heading: "March 2027 Quota Releases (IST)",
+          heading: "Feb & April 2027 Quota Releases (IST)",
           next: "NEXT DROP",
           open: "OPEN NOW",
-          tba: "DATE TBA",
-          allDone: "March 2027 Quota Live",
-          allDoneSub: "All listed dated drops have started. Check Srivari Seva official update.",
+          tba: "EXPECTED",
+          allDone: "All Listed Quotas Live",
+          allDoneSub: "All Feb & April 2027 drops have started. Verify final dates on tirumala.org.",
           units: ["DAYS", "HRS", "MIN", "SEC"],
-          foot: "Srivari Seva, Arjitha Seva, APD & SED ₹300 only (no e-DIP) · Verify final dates on tirumala.org.",
+          foot: "Srivari Seva & Homam (Feb confirmed) · Arjitha, APD, SED ₹300 & Rooms (April expected) · Verify on tirumala.org.",
           labels: {
-            arjitha: ["Arjitha Seva", "Kalyanotsavam, Unjal, Sahasra & more · General"],
-            apd: ["Angapradakshinam", "APD free tokens · Age 12+ · 1–2 pilgrims"],
-            sed: ["SED ₹300 Darshan", "Special Entry Darshan · 1–6 pilgrims"],
-            srivari: ["Srivari Seva", "7-day voluntary seva · Official date TBA"],
+            srivari: ["Srivari Seva (Feb)", "General, Navaneeta & Parakamani · Free seva"],
+            arjitha: ["Arjitha Seva (Apr)", "Kalyanotsavam, Unjal, Sahasra & more"],
+            apd: ["Angapradakshinam (Apr)", "APD free tokens · Age 12+ · 1–2 pilgrims"],
+            sed: ["SED ₹300 Darshan (Apr)", "Special Entry Darshan · 1–6 pilgrims"],
+            rooms: ["Rooms / Accom (Apr)", "Tirumala & Tirupati · D-1 / D check-in"],
+            homam: ["Divyaanugraha Homam (Feb)", "₹1,600 couple · Incl. ₹300 SED · Alipiri SGPS"],
           },
           tbaNote: "Official date TBA",
         },
         kn: {
-          heading: "ಮಾರ್ಚ್ 2027 ಕೋಟಾ ಬಿಡುಗಡೆ (IST)",
+          heading: "ಫೆಬ್ರವರಿ & ಏಪ್ರಿಲ್ 2027 ಕೋಟಾ ಬಿಡುಗಡೆ (IST)",
           next: "ಮುಂದಿನ ಸ್ಲಾಟ್",
           open: "ತೆರೆದಿದೆ",
-          tba: "ದಿನಾಂಕ TBA",
-          allDone: "ಮಾರ್ಚ್ 2027 ಕೋಟಾ ಪ್ರಾರಂಭವಾಗಿದೆ",
-          allDoneSub: "ಪಟ್ಟಿಮಾಡಿದ ಎಲ್ಲಾ ದಿನಾಂಕಗಳು ಪ್ರಾರಂಭವಾಗಿವೆ. ಶ್ರೀವಾರಿ ಸೇವಾ ಅಧಿಕೃತ ಅಪ್‌ಡೇಟ್ ನೋಡಿ.",
+          tba: "ನಿರೀಕ್ಷಿತ",
+          allDone: "ಎಲ್ಲಾ ಕೋಟಾಗಳು ಪ್ರಾರಂಭವಾಗಿವೆ",
+          allDoneSub: "ಪಟ್ಟಿಮಾಡಿದ ಫೆಬ್ರವರಿ & ಏಪ್ರಿಲ್ 2027 ಬಿಡುಗಡೆಗಳು ಆರಂಭವಾಗಿವೆ.",
           units: ["ದಿನ", "ಗಂ", "ನಿ", "ಸೆ"],
-          foot: "ಶ್ರೀವಾರಿ ಸೇವಾ, ಅರ್ಜಿತ ಸೇವಾ, APD ಮತ್ತು SED ₹300 ಮಾತ್ರ (e-DIP ಇಲ್ಲ) · ಅಂತಿಮ ದಿನಾಂಕ tirumala.org ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+          foot: "ಶ್ರೀವಾರಿ ಸೇವೆ & ಹೋಮ (ಫೆಬ್ರವರಿ) · ಆರ್ಜಿತ, APD, SED ₹300 & ಕೊಠಡಿ (ಏಪ್ರಿಲ್ ನಿರೀಕ್ಷಿತ) · tirumala.org ಪರಿಶೀಲಿಸಿ.",
           labels: {
-            arjitha: ["ಅರ್ಜಿತ ಸೇವಾ", "ಕಲ್ಯಾಣೋತ್ಸವಂ, ಊಂಜಲ್, ಸಹಸ್ರ · ಸಾಮಾನ್ಯ"],
-            apd: ["ಅಂಗಪ್ರದಕ್ಷಿಣಂ", "APD ಉಚಿತ ಟೋಕನ್ · 12+ · 1–2 ಭಕ್ತರು"],
-            sed: ["SED ₹300 ದರ್ಶನ", "ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ · 1–6 ಭಕ್ತರು"],
-            srivari: ["ಶ್ರೀವಾರಿ ಸೇವಾ", "7 ದಿನದ ಸ್ವಯಂಸೇವಾ · ಅಧಿಕೃತ ದಿನಾಂಕ TBA"],
+            srivari: ["ಶ್ರೀವಾರಿ ಸೇವೆ (ಫೆಬ್ರ)", "ಸಾಮಾನ್ಯ, ನವನೀತ & ಪರಕಾಮಣಿ · ಉಚಿತ"],
+            arjitha: ["ಆರ್ಜಿತ ಸೇವೆ (ಏಪ್ರಿ)", "ಕಲ್ಯಾಣೋತ್ಸವಂ, ಊಂಜಲ್, ಸಹಸ್ರ & ಇತರೆ"],
+            apd: ["ಅಂಗಪ್ರದಕ್ಷಿಣಂ (ಏಪ್ರಿ)", "APD ಉಚಿತ ಟೋಕನ್ · 12+ · 1–2 ಭಕ್ತರು"],
+            sed: ["SED ₹300 ದರ್ಶನ (ಏಪ್ರಿ)", "ವಿಶೇಷ ಪ್ರವೇಶ ದರ್ಶನ · 1–6 ಭಕ್ತರು"],
+            rooms: ["ಕೊಠಡಿ / ವಸತಿ (ಏಪ್ರಿ)", "ತಿರುಮಲ & ತಿರುಪತಿ · D-1 / D"],
+            homam: ["ದಿವ್ಯಾನುಗ್ರಹ ಹೋಮ (ಫೆಬ್ರ)", "₹1,600 ಜೋಡಿ · ₹300 SED ಸಹಿತ · ಅಲಿಪಿರಿ"],
           },
           tbaNote: "ಅಧಿಕೃತ ದಿನಾಂಕ TBA",
         },
         te: {
-          heading: "మార్చి 2027 కోటా విడుదలలు (IST)",
+          heading: "ఫిబ్రవరి & ఏప్రిల్ 2027 కోటా విడుదలలు (IST)",
           next: "తదుపరి స్లాట్",
           open: "తెరిచింది",
-          tba: "తేదీ TBA",
-          allDone: "మార్చి 2027 కోటా ప్రారంభమైంది",
-          allDoneSub: "జాబితాలోని అన్ని తేదీలు ప్రారంభమయ్యాయి. శ్రీవారి సేవ అధికారిక అప్‌డేట్ చూడండి.",
+          tba: "అంచనా",
+          allDone: "అన్ని కోటాలు ప్రారంభమయ్యాయి",
+          allDoneSub: "ఫిబ్రవరి & ఏప్రిల్ 2027 విడుదలలన్నీ ప్రారంభమయ్యాయి.",
           units: ["రోజు", "గం", "ని", "సె"],
-          foot: "శ్రీవారి సేవ, అర్జిత సేవ, APD & SED ₹300 మాత్రమే (e-DIP లేదు) · తుది తేదీలు tirumala.org లో చూడండి.",
+          foot: "శ్రీవారి సేవ & హోమం (ఫిబ్రవరి) · అర్జిత, APD, SED ₹300 & గదులు (ఏప్రిల్ అంచనా) · tirumala.org లో చూడండి.",
           labels: {
-            arjitha: ["అర్జిత సేవ", "కళ్యాణోత్సవం, ఊంజల్, సహస్ర · సాధారణ"],
-            apd: ["అంగప్రదక్షిణం", "APD ఉచిత టోకెన్లు · 12+ · 1–2 భక్తులు"],
-            sed: ["SED ₹300 దర్శనం", "ప్రత్యేక ప్రవేశ దర్శనం · 1–6 భక్తులు"],
-            srivari: ["శ్రీవారి సేవ", "7 రోజుల స్వచ్ఛంద సేవ · అధికారిక తేదీ TBA"],
+            srivari: ["శ్రీవారి సేవ (ఫిబ్ర)", "జనరల్, నవనీత & పరకామణి · ఉచితం"],
+            arjitha: ["అర్జిత సేవ (ఏప్రి)", "కళ్యాణోత్సవం, ఊంజల్, సహస్ర & మరిన్ని"],
+            apd: ["అంగప్రదక్షిణం (ఏప్రి)", "APD ఉచిత టోకెన్లు · 12+ · 1–2 భక్తులు"],
+            sed: ["SED ₹300 దర్శనం (ఏప్రి)", "ప్రత్యేక ప్రవేశ దర్శనం · 1–6 భక్తులు"],
+            rooms: ["గదులు / వసతి (ఏప్రి)", "తిరుమల & తిరుపతి · D-1 / D"],
+            homam: ["దివ్యానుగ్రహ హోమం (ఫిబ్ర)", "₹1,600 జంట · ₹300 SED తో · అలిపిరి"],
           },
           tbaNote: "అధికారిక తేదీ TBA",
         },
         hi: {
-          heading: "मार्च 2027 कोटा रिलीज़ (IST)",
+          heading: "फ़रवरी व अप्रैल 2027 कोटा रिलीज़ (IST)",
           next: "अगला स्लॉट",
           open: "खुल चुका है",
-          tba: "तिथि TBA",
-          allDone: "मार्च 2027 कोटा शुरू हो चुका है",
-          allDoneSub: "सभी निर्धारित रिलीज़ शुरू हो चुकी हैं। श्रीवारी सेवा की आधिकारिक तिथि देखें।",
+          tba: "संभावित",
+          allDone: "सभी कोटा शुरू हो चुके हैं",
+          allDoneSub: "फ़रवरी व अप्रैल 2027 की सभी रिलीज़ शुरू हो चुकी हैं।",
           units: ["दिन", "घं", "मि", "से"],
-          foot: "केवल श्रीवारी सेवा, अर्जित सेवा, APD व SED ₹300 (e-DIP नहीं) · अंतिम तिथियाँ tirumala.org पर देखें।",
+          foot: "श्रीवारी सेवा व होमम (फ़रवरी) · अर्जित, APD, SED ₹300 व कमरे (अप्रैल संभावित) · tirumala.org पर देखें।",
           labels: {
-            arjitha: ["अर्जित सेवा", "कल्याणोत्सवम, उंजल, सहस्र · सामान्य"],
-            apd: ["अंगप्रदक्षिणम", "APD निःशुल्क टोकन · 12+ · 1–2 श्रद्धालु"],
-            sed: ["SED ₹300 दर्शन", "विशेष प्रवेश दर्शन · 1–6 श्रद्धालु"],
-            srivari: ["श्रीवारी सेवा", "7 दिवसीय स्वयंसेवा · आधिकारिक तिथि TBA"],
+            srivari: ["श्रीवारी सेवा (फ़रव)", "जनरल, नवनीत व परकामणि · निःशुल्क"],
+            arjitha: ["अर्जित सेवा (अप्रै)", "कल्याणोत्सवम, उंजल, सहस्र व अन्य"],
+            apd: ["अंगप्रदक्षिणम (अप्रै)", "APD निःशुल्क टोकन · 12+ · 1–2 श्रद्धालु"],
+            sed: ["SED ₹300 दर्शन (अप्रै)", "विशेष प्रवेश दर्शन · 1–6 श्रद्धालु"],
+            rooms: ["कमरे / आवास (अप्रै)", "तिरुमला व तिरुपति · D-1 / D"],
+            homam: ["दिव्यानुग्रह होमम (फ़रव)", "₹1,600 युगल · ₹300 SED सहित · अलीपीरी"],
           },
           tbaNote: "आधिकारिक तिथि TBA",
         },
         mr: {
-          heading: "मार्च 2027 कोटा रिलीज (IST)",
+          heading: "फेब्रुवारी व एप्रिल 2027 कोटा रिलीज (IST)",
           next: "पुढील स्लॉट",
           open: "सुरू आहे",
-          tba: "तारीख TBA",
-          allDone: "मार्च 2027 कोटा सुरू झाला आहे",
-          allDoneSub: "सर्व निश्चित तारखा सुरू झाल्या आहेत. श्रीवारी सेवेची अधिकृत तारीख तपासा.",
+          tba: "अपेक्षित",
+          allDone: "सर्व कोटा सुरू झाले आहेत",
+          allDoneSub: "फेब्रुवारी व एप्रिल 2027 मधील सर्व रिलीज सुरू झाल्या आहेत.",
           units: ["दिवस", "तास", "मि", "से"],
-          foot: "फक्त श्रीवारी सेवा, अर्जित सेवा, APD व SED ₹300 (e-DIP नाही) · अंतिम तारखा tirumala.org वर पहा.",
+          foot: "श्रीवारी सेवा व होमम (फेब्रुवारी) · अर्जित, APD, SED ₹300 व खोल्या (एप्रिल अपेक्षित) · tirumala.org वर पहा.",
           labels: {
-            arjitha: ["अर्जित सेवा", "कल्याणोत्सवम, उंजल, सहस्र · सामान्य"],
-            apd: ["अंगप्रदक्षिणम", "APD मोफत टोकन · 12+ · 1–2 भाविक"],
-            sed: ["SED ₹300 दर्शन", "विशेष प्रवेश दर्शन · 1–6 भाविक"],
-            srivari: ["श्रीवारी सेवा", "7 दिवसांची स्वयंसेवा · अधिकृत तारीख TBA"],
+            srivari: ["श्रीवारी सेवा (फेब्रु)", "जनरल, नवनीत व परकामणी · मोफत"],
+            arjitha: ["अर्जित सेवा (एप्रि)", "कल्याणोत्सवम, उंजल, सहस्र व इतर"],
+            apd: ["अंगप्रदक्षिणम (एप्रि)", "APD मोफत टोकन · 12+ · 1–2 भाविक"],
+            sed: ["SED ₹300 दर्शन (एप्रि)", "विशेष प्रवेश दर्शन · 1–6 भाविक"],
+            rooms: ["खोल्या / निवास (एप्रि)", "तिरुमला व तिरुपती · D-1 / D"],
+            homam: ["दिव्यानुग्रह होमम (फेब्रु)", "₹1,600 जोडपे · ₹300 SED सह · अलिपिरी"],
           },
           tbaNote: "अधिकृत तारीख TBA",
         },
         ml: {
-          heading: "മാർച്ച് 2027 ക്വോട്ട റിലീസ് (IST)",
+          heading: "ഫെബ്രുവരി & ഏപ്രിൽ 2027 ക്വോട്ട റിലീസ് (IST)",
           next: "അടുത്ത സ്ലോട്ട്",
           open: "തുറന്നു",
-          tba: "തീയതി TBA",
-          allDone: "മാർച്ച് 2027 ക്വോട്ട ആരംഭിച്ചു",
-          allDoneSub: "ലിസ്റ്റ് ചെയ്ത തീയതികളെല്ലാം ആരംഭിച്ചു. ശ്രീവാരി സേവ അപ്‌ഡേറ്റ് പരിശോധിക്കുക.",
+          tba: "പ്രതീക്ഷിതം",
+          allDone: "എല്ലാ ക്വോട്ടകളും ആരംഭിച്ചു",
+          allDoneSub: "ഫെബ്രുവരി & ഏപ്രിൽ 2027 റിലീസുകളെല്ലാം ആരംഭിച്ചു.",
           units: ["ദിവ", "മണി", "മി", "സെ"],
-          foot: "ശ്രീവാരി സേവ, അർജിത സേവ, APD, SED ₹300 മാത്രം (e-DIP ഇല്ല) · tirumala.org-ൽ സ്ഥിരീകരിക്കുക.",
+          foot: "ശ്രീവാരി സേവ & ഹോമം (ഫെബ്രു) · അർജിത, APD, SED ₹300 & മുറികൾ (ഏപ്രിൽ പ്രതീക്ഷിതം) · tirumala.org-ൽ പരിശോധിക്കുക.",
           labels: {
-            arjitha: ["അർജിത സേവ", "കല്യാണോത്സവം, ഊഞ്ചൽ, സഹസ്ര · ജനറൽ"],
-            apd: ["അംഗപ്രദക്ഷിണം", "APD സൗജന്യ ടോക്കൺ · 12+ · 1–2 പേർ"],
-            sed: ["SED ₹300 ദർശനം", "പ്രത്യേക പ്രവേശന ദർശനം · 1–6 പേർ"],
-            srivari: ["ശ്രീവാരി സേവ", "7 ദിവസത്തെ സന്നദ്ധ സേവ · തീയതി TBA"],
+            srivari: ["ശ്രീവാരി സേവ (ഫെബ്രു)", "ജനറൽ, നവനീത & പരകാമണി · സൗജന്യം"],
+            arjitha: ["അർജിത സേവ (ഏപ്രി)", "കല്യാണോത്സവം, ഊഞ്ചൽ, സഹസ്ര"],
+            apd: ["അംഗപ്രദക്ഷിണം (ഏപ്രി)", "APD സൗജന്യ ടോക്കൺ · 12+ · 1–2 പേർ"],
+            sed: ["SED ₹300 ദർശനം (ഏപ്രി)", "പ്രത്യേക പ്രവേശന ദർശനം · 1–6 പേർ"],
+            rooms: ["മുറികൾ / താമസം (ഏപ്രി)", "തിരുമല & തിരുപ്പതി · D-1 / D"],
+            homam: ["ദിവ്യാനുഗ്രഹ ഹോമം (ഫെബ്രു)", "₹1,600 ദമ്പതികൾ · ₹300 SED ഉൾപ്പെടെ · അലിപിരി"],
           },
           tbaNote: "ഔദ്യോഗിക തീയതി TBA",
         },
@@ -3903,7 +3917,7 @@
           const [lbl, desc] = copy.labels[ev.id] || [ev.id, ""];
           const btn = el("button", "rt-card");
           btn.type = "button";
-          btn.addEventListener("click", () => goTo(ev.id));
+          btn.addEventListener("click", () => goTo(ev.chapterId || ev.id));
           const top = el("div", "rt-card-top");
           top.appendChild(el("span", "rt-card-time", ev.dateShort));
           const tag = el("span", ev.iso ? "rt-badge-next hidden" : "rt-badge-tba", ev.iso ? copy.next : copy.tba);
